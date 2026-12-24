@@ -87,14 +87,14 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
 <tr><td>March 1, 2027</td><td><a href="https://knowledge.digicert.com/alerts/sunsetting-client-authentication-eku-from-digicert-public-tls-certificates">DigiCert</a></td></tr>
 <tr><td>March 15, 2027</td><td><a href="https://googlechrome.github.io/chromerootprogram/crp/policy">Chrome's deadline</a> for public CAs that Chrome trusts</td></tr>
 </tbody></table>
-<p>A certificate you already have keeps working until it expires. The surprise comes at renewal.</p>
+<p>A certificate you already have keeps working until it expires. The problem comes at renewal.</p>
 <h2>Which roles are affected?</h2>
 <table class="ib-table"><thead><tr><th>Product</th><th>Where it opens mutual TLS</th><th>What to do</th></tr></thead><tbody>
 <tr><td>CUBE</td><td>SIP trunks it calls out on, if the peer checks</td><td>Internal CA, or a separate client certificate from IOS XE 26.1.1 (not available for ISR 4000). <a href="https://iptbuzz.blogspot.com/2026/12/public-ca-certificates-are-losing.html">CUBE guide</a></td></tr>
 <tr><td>Expressway-C</td><td>The traversal zone and SSH tunnels that MRA needs</td><td>Internal client certificate on X15.5. <a href="https://iptbuzz.blogspot.com/2026/12/cisco-expressway-and-client.html">Expressway guide</a></td></tr>
 <tr><td>Expressway-E</td><td>B2B, federation and neighbor zones. Before X15.5, MRA also needs it</td><td>Upgrade both Expressways to X15.5 or later first and keep a public server certificate. Then use an internal client certificate, or have the peer ignore the usage</td></tr>
 <tr><td>CUCM, Unity Connection, Emergency Responder</td><td>SIP trunks, LDAP, secure integrations</td><td>Internal CA. 15SU5 adds separate client certificates</td></tr>
-<tr><td>IM and Presence</td><td>SIP to CUCM and XMPP federation</td><td>The same</td></tr>
+<tr><td>IM and Presence</td><td>SIP to CUCM and XMPP federation</td><td>Same as CUCM</td></tr>
 <tr><td>UCCX and Finesse</td><td>Cisco says they are affected, but not where</td><td>Internal CA. Cisco plans separate certificates in 15.0(1)SU2</td></tr>
 <tr><td>Meeting Server</td><td>Call Bridge and the database client</td><td>Internal CA. From 3.13 it no longer enforces the usage itself</td></tr>
 </tbody></table>
@@ -106,7 +106,7 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
 <p>It reads the certificates only. It does not verify their signatures, connect to your server, check revocation, look into trust stores, or know what the other side enforces. When you paste command output instead of the certificate, it knows only what the output shows.</p>
 <p>It has no roles for Meeting Server TURN, Web Admin, Recorder and Streamer.</p>
 <h2>How I tested it</h2>
-<p>I compared its reading with OpenSSL on 73 certificates, among them the live chains of eight large public sites. I made sure it also reads the text my own CUBE prints, and I checked the rules with 311 crafted cases and the real certificates in my lab. Rules were read from the linked documents on December 23, 2026.</p>
+<p>I compared what it reads with OpenSSL, using the certificates in my lab and the live chains of eight large public sites. It also reads the text my own CUBE prints. The vendor rules change now and then. I last went through the linked documents on December 23, 2026.</p>
 <h2>Read a certificate yourself</h2>
 <pre><code>openssl x509 -in certificate.pem -noout -subject -issuer -enddate -ext extendedKeyUsage,subjectAltName</code></pre>
 <h2>Related guides</h2>
@@ -353,7 +353,7 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
     var c = ch ? ch.leaf : csrs[0] || items[0], now = opt.now || new Date(), rel = opt.rel || 0, out = [], csr = c.kind === 'csr';
     function add(level, title, text, src) { out.push({ level: level, title: title, text: text || '', src: src ? SRC[src] : null }); }
     var need = R.e(rel), S = has(c, SERVER), K = has(c, CLIENT), names = c.dns.concat(c.cn && c.dns.indexOf(c.cn) < 0 ? [c.cn] : []), pub = !csr && publicCa(c), src0 = R.src[0], both = need.c !== 'no';
-    if (csrs.length > 1 && csr) { add('info', 'Your paste holds ' + csrs.length + ' requests', 'I checked only the first, ' + (c.cn || c.dns[0] || 'without a name') + '. Paste the others alone.'); }
+    if (csrs.length > 1 && csr) { add('info', 'Your paste holds ' + csrs.length + ' requests', 'Only the first one was checked: ' + (c.cn || c.dns[0] || 'without a name') + '. Paste the others one at a time.'); }
     if (c.text && (R.pub || (R.capf && !c.ku))) { add('warn', 'The output does not show enough for this role', R.pub ? 'It does not show whether a public CA issued this. Paste the certificate itself.' : 'Paste the certificate itself, or the output with verbose.'); }
     if (R.capf && !csr && !(c.text && !c.ku)) {
       var kuT = (c.ku || []).join('|'); if (!c.ca || !/Certificate Sign/.test(kuT) || !/Digital Signature/.test(kuT)) { add('fail', 'This cannot be a CAPF certificate', 'CAPF signs phone certificates, so Cisco asks for CA:TRUE and for Digital Signature and Certificate Sign in Key Usage. Without them phones cannot get their certificates and TLS fails. ' + (c.ca ? 'Key Usage here: ' + ((c.ku || []).join(', ') || 'none') + '.' : 'This one is a normal server certificate.'), 'cucmSec'); }
@@ -391,26 +391,26 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
       else if (R.exp) { add('warn', 'Self-signed', 'Cisco says self-signed certificates do not work in Unified Communications deployments such as MRA.', 'expCert'); }
       else { add('info', 'Self-signed', 'Every peer has to import this exact certificate, and again after each renewal.'); }
     } else if (!csr && R.pub && !pub && !c.text) { (BRAND.test(dnText(c.issuer)) ? add('info', 'Check that this CA is on the list', 'The issuer is a known public CA name, but the certificate lacks the usual public CA marks.', src0) : add('warn', 'This does not look like a public CA certificate', 'This service only trusts certificates from its own list of public CAs.', src0)); }
-    if (R.pub && !csr && pub) { add('info', 'Check the root too', R.noms ? 'Microsoft accepts only CAs in its Trusted Root Program. GCC High and DoD accept fewer. I do not compare the root with that list.' : 'Webex accepts only the CAs on its own list. I do not compare the root with it, apart from the ones it removed.', R.noms ? 'teams' : 'wbxList'); }
+    if (R.pub && !csr && pub) { add('info', 'Check the root too', R.noms ? 'Microsoft accepts only CAs in its Trusted Root Program. GCC High and DoD accept fewer. The checker does not compare the root with that list.' : 'Webex accepts only the CAs on its own list. The checker does not compare the root with it, apart from the ones it removed.', R.noms ? 'teams' : 'wbxList'); }
     if (R.roots && ch && ch.path.concat(ch.extra).some(function (x) { return R.roots.test(dnText(x.subject)) || R.roots.test(dnText(x.issuer)); })) { add('fail', 'Webex Calling no longer trusts this root', 'It removed emSign G3 roots and AAA Certificate Services after an October 2026 incident. Some Sectigo chains end there. Ask your CA for a chain to another root.', 'wbxCa'); }
     var chainAll = ch ? ch.path.concat(ch.extra) : [c], emu = chainAll.some(function (x) { return EMU.test(dnText(x.subject)) || EMU.test(dnText(x.issuer)); });
     if (emu && !R.roots) { add('warn', 'Vendors are removing this CA (eMudhra, emSign)', 'Cisco and others stopped trusting emSign roots after an October 2026 incident. Peers and phones with current software may refuse it. Replace it with a certificate from another CA.', 'emu'); }
-    if (R.roots && !c.text && /Sectigo|USERTRUST/i.test(dnText(c.issuer)) && !(ch && ch.complete)) { add('warn', 'Paste the full chain your router sends', 'Some Sectigo chains end at AAA Certificate Services, which Webex removed. I cannot tell from this certificate alone.', 'wbxCa'); }
+    if (R.roots && !c.text && /Sectigo|USERTRUST/i.test(dnText(c.issuer)) && !(ch && ch.complete)) { add('warn', 'Paste the full chain your router sends', 'Some Sectigo chains end at AAA Certificate Services, which Webex removed. This certificate alone does not show whether yours does.', 'wbxCa'); }
     if (R.edge && !csr && !pub && !c.self && !c.text && !BRAND.test(dnText(c.issuer))) { add('warn', 'Cisco expects a public CA here', 'This looks like an internal CA. Phones and Webex apps outside your network, and other companies, do not trust it.', 'fnExp'); }
-    if (R.exp && need.s !== 'no') { add('info', 'I cannot check your MRA names', R.edge ? 'Expressway-E needs every registration domain, or its collab-edge name, in the SAN.' : 'Expressway-C needs the names of the secure phone profiles in the SAN and, in a cluster, the cluster name.', 'expCert'); }
+    if (R.exp && need.s !== 'no') { add('info', 'Your MRA names are not checked', R.edge ? 'Expressway-E needs every registration domain, or its collab-edge name, in the SAN.' : 'Expressway-C needs the names of the secure phone profiles in the SAN and, in a cluster, the cluster name.', 'expCert'); }
     /* names */
     var wild = names.filter(function (n) { return n.indexOf('*') >= 0; });
     if (wild.length) {
       if (R.w === 'no') { add('fail', 'Wildcard names are not supported here', wild.join(', ') + '. Ask for a certificate with the full name.', R.exp ? 'expCert' : R.lower ? 'wbxWild' : R.g === 'CUCM' ? 'cucmSec' : R.id === 'ccx' ? 'ccx' : src0); }
       else if (R.w === 'yes') { add('ok', 'Wildcards are allowed here', 'One level only: *.example.com covers sbc.example.com, not sbc.voice.example.com.', src0); }
-      else if (R.w === 's2s') { add('info', 'Wildcard in a federation certificate', 'That can be right. Cisco asks for *.domain when group chat is federated over TLS.', 'imp'); }
+      else if (R.w === 's2s') { add('info', 'Wildcard in a federation certificate', 'That can be correct. Cisco asks for *.domain when group chat is federated over TLS.', 'imp'); }
       else if (R.w === 'cms') { add('info', 'Wildcard on Meeting Server', 'Cisco\'s FAQ allows it except with Lync or Skype for Business. Its design guide recommends a normal certificate.', 'cmsFaq'); }
       else if (R.w === 'mixed') { add('warn', 'Wildcard names are risky here', wild.join(', ') + '. Cisco\'s design guide says its collaboration products do not support them.', 'design'); }
       else { add('info', 'Cisco does not say whether wildcards work here', wild.join(', ') + '. Test before you rely on it.'); }
     }
     if (R.exp) {
       var badN = c.ips.concat(c.dns.filter(function (n) { return isIp(n) || n.indexOf('.') < 0; })); if (c.cn && (isIp(c.cn) || c.cn.indexOf('.') < 0)) { badN.push('CN=' + c.cn); }
-      if (badN.length) { var cl = R.e(0).s === 'no'; add(cl ? 'warn' : 'fail', cl ? 'Expressway may reject this name' : 'Expressway rejects this name', badN.join(', ') + '. Every name must be a full domain name, not an IP address or a short host name.' + (cl ? ' Cisco states this for the server certificate. Follow it here too.' : rel === 1 ? ' That is from the X15 guides. I did not find it for X14.' : ''), 'expCert'); }
+      if (badN.length) { var cl = R.e(0).s === 'no'; add(cl ? 'warn' : 'fail', cl ? 'Expressway may reject this name' : 'Expressway rejects this name', badN.join(', ') + '. Every name must be a full domain name, not an IP address or a short host name.' + (cl ? ' Cisco states this for the server certificate. Follow it here too.' : rel === 1 ? ' That is from the X15 guides. The X14 guides do not seem to mention it.' : ''), 'expCert'); }
       if (!c.cn) { add('warn', 'There is no common name', 'Cisco says some services, MRA among them, do not work without it.', 'expCert'); }
       if (c.key.type === 'RSA' && c.key.bits && c.key.bits !== 2048 && c.key.bits !== 4096) { add('warn', 'RSA ' + c.key.bits + ' is not on Expressway\'s list', 'Cisco lists RSA 2048 and 4096.', 'expCert'); }
       if (c.key.type === 'EC') { add('info', 'ECDSA key', 'Supported from X14.3, but Cisco recommends RSA.', 'expCert'); }
@@ -425,7 +425,7 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
     if (!c.dns.length && !c.ips.length && !R.cnIs && !R.capf && !c.brief) { add('warn', 'No Subject Alternative Name', 'Browsers and many TLS clients look only there and ignore the common name.'); }
     if (R.lower && !out.some(function (x) { return x.title === 'Capital letters in the name'; }) && names.some(function (n) { return n !== n.toLowerCase(); })) { add('warn', 'Use lowercase names only', 'Webex stores the trunk name in lowercase. A certificate with capital letters in that name stops the trunk from registering.', 'wbx'); }
     /* key and signature */
-    if (c.key.type && !/^(RSA|EC)$/.test(c.key.type)) { add(R.exp || R.g === 'CUCM' ? 'fail' : 'warn', c.key.type === 'Unknown' ? 'I do not know this key type' : 'The key type is ' + c.key.type, 'Cisco documents only RSA and ECDSA keys here.', R.exp ? 'expCert' : R.g === 'CUCM' ? 'cucmSec' : null); }
+    if (c.key.type && !/^(RSA|EC)$/.test(c.key.type)) { add(R.exp || R.g === 'CUCM' ? 'fail' : 'warn', c.key.type === 'Unknown' ? 'Unknown key type' : 'The key type is ' + c.key.type, 'Cisco documents only RSA and ECDSA keys here.', R.exp ? 'expCert' : R.g === 'CUCM' ? 'cucmSec' : null); }
     if (/PSS/i.test(c.sig)) { add(R.g === 'CUCM' ? 'fail' : 'warn', 'Signed with RSA-PSS', R.g === 'CUCM' ? 'Cisco says no CUCM version supports this signature, and there is no workaround. Have the CA sign with SHA-256 and classic RSA (PKCS #1 v1.5).' : 'CUCM does not support this signature at all, and other Cisco products may not either. Classic RSA with SHA-256 is safer.', 'pss'); }
     if (!csr && !R.cms && !R.capf && c.ku && c.ku.length && c.ku.indexOf('Digital Signature') < 0) { add('warn', 'Digital Signature is missing from Key Usage', 'Modern TLS needs it: the usual ciphers and all of TLS 1.3 sign with this key.'); }
     if (R.exp && c.to && c.to >= Date.UTC(2050, 0, 1)) { add('warn', 'It expires after 2049', 'Cisco\'s Expressway certificate guide warns about such dates. Use a shorter lifetime.', 'expCert'); }
@@ -440,14 +440,14 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
     if ((R.g === 'CUCM' || R.g === 'IM and Presence') && !csr && !c.text && !R.capf && (!c.ku || c.ku.indexOf('Data Encipherment') < 0)) { add('info', 'Compare Key Usage with your CSR', 'Cisco says the CA should keep what the CSR asks for, including Data Encipherment. This one ' + (c.ku ? 'has ' + c.ku.join(', ') : 'lists none') + '.', 'cucmSec'); }
     if (/^cms-db/.test(R.id)) { add(pub ? 'warn' : 'info', 'Use a CA that signs nothing else', 'Cisco\'s guide warns that each database cluster needs its own dedicated root. Anyone with a certificate from the same root could connect to the database.', 'cms'); }
     if (R.itl) { add('info', 'Plan the replacement', 'Replacing this certificate restarts services and phones. Use a maintenance window and take a backup. Replace CallManager and TVS one at a time: on releases before 12.0, doing both together can break phone trust. In a mixed mode cluster, update the CTL too.', 'regen'); }
-    if (ch && ch.others.length) { add('info', 'Your paste holds ' + (ch.others.length + 1) + ' device certificates', 'I checked only the first, ' + (c.cn || c.dns[0] || 'without a name') + '. Paste the other' + (ch.others.length > 1 ? 's' : '') + ' alone to check: ' + ch.others.map(function (x) { return x.cn || x.dns[0] || 'without a name'; }).slice(0, 5).join(', ') + '.'); }
+    if (ch && ch.others.length) { add('info', 'Your paste holds ' + (ch.others.length + 1) + ' device certificates', 'Only the first one was checked: ' + (c.cn || c.dns[0] || 'without a name') + '. Paste the other' + (ch.others.length > 1 ? 's' : '') + ' separately to check: ' + ch.others.map(function (x) { return x.cn || x.dns[0] || 'without a name'; }).slice(0, 5).join(', ') + '.'); }
     /* the CA certificates in the paste */
     var badCa = 0; if (ch && !csr) { ch.path.slice(1).forEach(function (x) {
       var nm = x.cn || dnText(x.subject) || 'A CA', usage = function (id) { return x.eku && !has(x, id) && x.eku.indexOf(ANY) < 0; };
       function ca(level, title, text, sr) { badCa++; add(level, title, text, sr); }
       if (x.to && x.to < now) { ca('fail', 'A CA in this chain has expired', nm + ' expired on ' + day(x.to) + '. Replace the chain, not only this certificate.'); } else if (x.from && x.from > now) { ca('fail', 'A CA in this chain is not valid yet', nm + ' starts on ' + day(x.from) + '.'); }
       if (x.key.type === 'RSA' && x.key.bits && x.key.bits < 2048) { ca(R.rsa || R.pub ? 'fail' : 'warn', 'A CA in this chain has a ' + x.key.bits + ' bit key', nm + '. ' + (R.rsa ? 'From UCCX 15.0(1)SU1 the root and intermediate keys must be 2048 bits or more too. The upload may succeed, but Cisco Web Proxy Service and Cisco Identity Service then do not start.' : 'Modern software may refuse it.'), R.rsa ? 'ccx' : null); }
-      if (/PSS/i.test(x.sig)) { ca(R.g === 'CUCM' ? 'fail' : 'warn', 'A CA in this chain is signed with RSA-PSS', nm + '. CUCM supports this signature in no version.', 'pss'); }
+      if (/PSS/i.test(x.sig)) { ca(R.g === 'CUCM' ? 'fail' : 'warn', 'A CA in this chain is signed with RSA-PSS', nm + '. No CUCM version supports this signature.', 'pss'); }
       if (!x.self && /MD5|SHA-1\b/.test(x.sig)) { ca(R.pub ? 'fail' : 'warn', 'A CA in this chain is signed with ' + x.sig, nm + '. Modern software may refuse it.'); }
       if (!x.text && !x.ca) { ca('fail', 'A CA in this chain is not marked as a CA', nm + ' has no Basic Constraints with CA:TRUE, so TLS software refuses the chain.', R.exp ? 'expCert' : null); }
       if (need.s !== 'no' && usage(SERVER) && S) { ca('fail', 'A CA in this chain may not issue server certificates', nm + ' is limited to other usages.'); }
@@ -456,7 +456,7 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
     /* chain */
     if (ch && !csr && !c.text && !c.self) {
       if (!ch.complete) { add(ch.path.length < 2 && items.length > 1 && ch.extra.some(function (x) { return x.ca; }) ? 'warn' : 'info', ch.path.length > 1 ? 'The chain stops before the root' : ch.extra.some(function (x) { return x.ca; }) ? 'None of the other certificates issued this one' : 'You pasted only one certificate', 'Next in line is: ' + ch.missing + '. Load every CA up to the root on each device that has to trust this certificate.'); }
-      else if (!badCa) { add('ok', 'The chain is complete', ch.path.length + ' certificates, up to ' + (ch.path[ch.path.length - 1].cn || 'the root') + '. I matched names, dates, keys and usages. I did not verify the signatures.'); }
+      else if (!badCa) { add('ok', 'The chain is complete', ch.path.length + ' certificates, up to ' + (ch.path[ch.path.length - 1].cn || 'the root') + '. The checker compared names, dates, keys and usages. It did not verify the signatures.'); }
       if (!ch.ordered) { add('info', 'The certificates are not in order', 'Some products want the server certificate first, then each issuer.'); }
     }
     return done();
@@ -547,7 +547,7 @@ var TK = (function () {
   function reveal(e) { if (!e || !e.firstChild) { return; } var t = e.getBoundingClientRect().top; if (t > window.innerHeight * 0.55 || t < 0) { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
   // redraw a part of the page and put the keyboard back where it was. Elements are found again by data-k
   function keep(fn) { var a = document.activeElement, k = a && a.getAttribute && a.getAttribute('data-k'), y = window.pageYOffset, p = null; try { p = a && a.selectionStart; } catch (e) { p = null; } fn(); if (k) { var b = document.querySelector('[data-k="' + k.replace(/"/g, '') + '"]'); if (b && b !== document.activeElement) { b.focus({ preventScroll: true }); if (p !== null && p !== undefined && b.setSelectionRange) { try { b.setSelectionRange(p, p); } catch (e) { /* not a text field */ } } } window.scrollTo(window.pageXOffset, y); } }
-  function guard(out, fn) { return function () { try { fn.apply(null, arguments); } catch (e) { clear(out); out.appendChild(verdict('bad', 'I could not read this text', 'Something in it surprised me, so I show nothing rather than something wrong. Check that you pasted the complete text. (' + String(e && e.message || e).slice(0, 120) + ')')); } }; }
+  function guard(out, fn) { return function () { try { fn.apply(null, arguments); } catch (e) { clear(out); out.appendChild(verdict('bad', 'This text could not be read', 'The tool stopped here instead of showing a wrong answer. Check that you pasted the complete text. (' + String(e && e.message || e).slice(0, 120) + ')')); } }; }
   function lock(e) { e.appendChild(icon('lock')); e.appendChild(document.createTextNode('Stays in your browser. Nothing is uploaded.')); }
   return { copyTable: copyTable, excelBtn: excelBtn, xlsx: xlsx, csv: csv, reveal: reveal, keep: keep, guard: guard, pasteBtn: pasteBtn, files: files, save: save, saveBtn: saveBtn, code: code, lock: lock, h: h, s: s, add: add, icon: icon, rich: rich, copyBtn: copyBtn, verdict: verdict, row: row, card: card, tag: tag, clear: clear, input: input };
 }());
@@ -568,15 +568,15 @@ var CERT_EX="-----BEGIN CERTIFICATE-----\nMIIDdTCCAl2gAwIBAgIUXbxK3hQ+uCypQWowCs
   }
   function run() {
     TK.clear(out); var inp = bytes || box.value; if (!bytes && !box.value.trim()) { return; } var L = CertTool.load(inp);
-    if (!L.items.length) { out.appendChild(TK.verdict(L.key ? 'bad' : 'warn', L.key ? 'Stop: that is a private key' : 'I could not read that', L.error)); if (L.key) { box.value = ''; } return; }
+    if (!L.items.length) { out.appendChild(TK.verdict(L.key ? 'bad' : 'warn', L.key ? 'Stop: that is a private key' : 'That could not be read', L.error)); if (L.key) { box.value = ''; } return; }
     var RL = CertTool.role($('role').value).rel || [];
-    if (RL.length > 1 && $('rel').value === '') { out.appendChild(TK.verdict('info', 'Which release do you run?', 'The rules changed between releases, so the answer depends on it.', h('div', { cls: 'tk-bar' }, RL.map(function (x, i) { return h('button', { type: 'button', text: x, on: { click: function () { $('rel').value = String(i); run(); } } }); })))); return; }
+    if (RL.length > 1 && $('rel').value === '') { out.appendChild(TK.verdict('info', 'Which release do you run?', 'The rules changed between releases, so the result depends on it.', h('div', { cls: 'tk-bar' }, RL.map(function (x, i) { return h('button', { type: 'button', text: x, on: { click: function () { $('rel').value = String(i); run(); } } }); })))); return; }
     var opt = { rel: +$('rel').value || 0, name: $('name').value }, R = CertTool.evaluate(L.items, $('role').value, opt), c = R.cert, bad = R.level === 'fail';
     var line = (c.kind === 'csr' ? 'Request for ' : 'Certificate for ') + (c.cn || c.dns[0] || 'an unnamed subject') + ', checked as ' + full(R.role) + (R.role.rel ? ', ' + R.role.rel[opt.rel] : '') + '.';
     out.appendChild(TK.verdict(R.level, R.title, line + (R.note ? ' ' + R.note : '')));
     if (L.error) { out.appendChild(h('p', { cls: 'tk-foot', text: L.error })); }
-    if (c.text) { out.appendChild(h('p', { cls: 'tk-foot', text: 'You pasted command output, so I can check only what it shows. Paste the certificate itself for a full check.' })); }
-    out.appendChild(TK.card('What I checked', null, h('ul', { cls: 'tk-list' }, R.checks.map(function (x) { return TK.row(x.level, x.title, x.text, src(x.src)); }))));
+    if (c.text) { out.appendChild(h('p', { cls: 'tk-foot', text: 'You pasted command output, so only what it shows can be checked. Paste the certificate itself for a full check.' })); }
+    out.appendChild(TK.card('What was checked', null, h('ul', { cls: 'tk-list' }, R.checks.map(function (x) { return TK.row(x.level, x.title, x.text, src(x.src)); }))));
     // every role at a glance
     var tb = h('tbody'), last = ''; CertTool.ROLES.forEach(function (r) { (r.rel || ['']).forEach(function (rl, i) { var e = CertTool.evaluate(L.items, r.id, { rel: i }), top = e.checks.filter(function (x) { return x.level === 'fail' || x.level === 'warn'; }).filter(function (x) { return !/pasted only|None of the other|^Expire|^Not valid|root too/.test(x.title); }), f = top.filter(function (x) { return x.level === 'fail'; }), lv = f.length ? 'fail' : top.length ? 'warn' : 'ok'; tb.appendChild(h('tr', null, h('td', { 'data-l': 'Product', style: 'font-weight:600', text: r.g }), h('td', { 'data-l': 'Role' }, h('button', { type: 'button', cls: 'sm', style: 'text-align:left;white-space:normal', 'aria-label': 'Check as ' + r.g + ' ' + r.n + ' ' + rl, on: { click: function () { $('role').value = r.id; rels(); $('rel').value = String(i); run(); out.scrollIntoView({ block: 'start' }); } }, text: r.n + (rl ? ', ' + rl : '') })), h('td', { 'data-l': 'Fit' }, TK.tag(lv, { ok: 'Fits', warn: 'Check', fail: 'No' }[lv])), h('td', { 'data-l': 'Why', text: (f[0] || top[0] || { title: '' }).title }))); }); });
     out.appendChild(h('details', null, h('summary', { text: 'Where else could this certificate be used?' }), h('div', null, h('p', { cls: 'tk-sub', text: 'Usages, names, key and issuer only. Expiry and your expected name are left out here. Select a role for the full check.' }), h('div', { cls: 'tk-wrap' }, h('table', { cls: 'tk-t stack' }, h('thead', null, h('tr', null, ['Product', 'Role', 'Fit', 'Why'].map(function (x) { return h('th', { text: x }); }))), tb)))));
