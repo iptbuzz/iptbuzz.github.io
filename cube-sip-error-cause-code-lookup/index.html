@@ -27,12 +27,12 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
   <textarea id="cel-q" rows="3" style="width:100%;box-sizing:border-box;margin:.5rem 0;padding:.6rem;font:14px/1.4 Consolas,monospace;border:1px solid #9aa5b1;border-radius:8px" placeholder="488   or   No suitable trustpoints found   or   paste part of a debug"></textarea>
   <button type="button" id="cel-c" style="padding:.45rem .9rem;border:1px solid #9aa5b1;border-radius:8px;background:#fff;cursor:pointer">Show everything</button> <button type="button" id="cel-l" style="padding:.45rem .9rem;border:1px solid #9aa5b1;border-radius:8px;background:#fff;cursor:pointer">Copy link to this search</button>
   <span id="cel-r" role="status" aria-live="polite" style="margin-left:.6rem"></span> <a id="cel-j" href="#cel-t" style="display:none">Go to matches</a>
-  <p style="margin:.6rem 0 0;font-size:.9em">For a cause code from a CUCM call record, use the <a href="/cucm-cdr-cause-codes/">CDR cause code list</a>. Have a whole debug? Use the <a href="/cube-sip-debug-analyzer/">CUBE SIP debug analyzer</a>. The search runs in your browser. Nothing you paste is sent anywhere.</p>
+  <p style="margin:.6rem 0 0;font-size:.9em">For a cause code from a CUCM call record, use the <a href="/cucm-cdr-cause-codes/">CDR cause code list</a>. If you have a whole debug, use the <a href="/cube-sip-debug-analyzer/">CUBE SIP debug analyzer</a> instead. The search runs in your browser, and nothing you paste is sent anywhere.</p>
 </div>
 
 <div class="callout">
-  <strong>First, answer one question: did an INVITE leave CUBE?</strong>
-  <p>Run <code>debug ccsip messages</code> on a quiet router and make one call. If no outbound INVITE appears, <strong>CUBE refused the call or could not connect (TLS)</strong>. If one did, <strong>the far end refused it or never answered</strong>. The same 403, 404, 488 or 503 means something different in each case. Finish with <code>undebug all</code>.</p>
+  <strong>Before you search: did an INVITE leave CUBE?</strong>
+  <p>Run <code>debug ccsip messages</code> on a quiet router and make one call. If you don't see an outbound INVITE, <strong>CUBE refused the call or could not connect (TLS)</strong>. If you do see one, <strong>the far end refused it or never answered</strong>. You need to know which, because the same 403, 404, 488 or 503 means something different in each case. Run <code>undebug all</code> when you're done.</p>
 </div>
 
 <h2 id="cel-t">CUBE errors, causes and fixes</h2>
@@ -63,7 +63,7 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
 <tr data-k="unknown ca untrusted" data-s="No suitable trustpoints found"><td data-l="What you see"><code>No suitable trustpoints found</code> on CUBE</td><td data-l="What it means">CUBE lacks the CA behind the peer's certificate, or the peer does not send its intermediate CA</td><td data-l="Confirm it"><code>debug crypto pki validation</code></td><td data-l="Fix">Load the right CA, and have the peer send its full chain. <a href="https://iptbuzz.blogspot.com/2026/12/cube-sip-tls-handshake-failure-find.html">TLS guide</a></td></tr>
 <tr data-s="write:fatal:bad certificate|write:fatal:unknown ca" data-k="unknown ca refused"><td data-l="What you see"><code>SSL3 alert write:fatal:bad certificate</code></td><td data-l="What it means">CUBE refused the certificate the peer sent. This line does not say why</td><td data-l="Confirm it"><code>debug crypto pki validation</code>, then look for the lines just before it</td><td data-l="Fix">It depends on the reason: an unknown CA, a missing intermediate, an expired certificate, an old CA copy, or a certificate without Client Authentication when <code>match eku client-auth</code> is set (look for <code>EKU mismatch</code>, <a href="https://iptbuzz.blogspot.com/2026/12/public-ca-certificates-are-losing.html">EKU guide</a>). <a href="https://iptbuzz.blogspot.com/2026/12/cube-sip-tls-handshake-failure-find.html">TLS guide</a></td></tr>
 <tr data-s="CERTIFICATE_INVALID_EXPIRED"><td data-l="What you see"><code>%PKI-3-CERTIFICATE_INVALID_EXPIRED</code></td><td data-l="What it means">The peer's certificate has expired</td><td data-l="Confirm it">The serial number is in the message</td><td data-l="Fix">The peer renews it. <a href="https://iptbuzz.blogspot.com/2026/12/cube-sip-tls-handshake-failure-find.html">TLS guide</a></td></tr>
-<tr data-s="CERTIFICATE_INVALID:|CRYPTO_INVALID_CERT"><td data-l="What you see"><code>%PKI-3-CERTIFICATE_INVALID</code>: <code>Certificate chain validation has failed</code></td><td data-l="What it means">The peer's certificate did not pass validation. In my test CUBE held a CA with the right name but an old key</td><td data-l="Confirm it">Compare the CA serial number and dates in <code>show crypto pki certificates</code></td><td data-l="Fix">Load the current CA certificates, including any intermediate. The same line appears for or a certificate without Client Authentication when <code>match eku client-auth</code> is set (look for <code>EKU mismatch</code>, <a href="https://iptbuzz.blogspot.com/2026/12/public-ca-certificates-are-losing.html">EKU guide</a>). <a href="https://iptbuzz.blogspot.com/2026/12/cube-sip-tls-handshake-failure-find.html">TLS guide</a></td></tr>
+<tr data-s="CERTIFICATE_INVALID:|CRYPTO_INVALID_CERT"><td data-l="What you see"><code>%PKI-3-CERTIFICATE_INVALID</code>: <code>Certificate chain validation has failed</code></td><td data-l="What it means">The peer's certificate did not pass validation. In my test CUBE held a CA with the right name but an old key</td><td data-l="Confirm it">Compare the CA serial number and dates in <code>show crypto pki certificates</code></td><td data-l="Fix">Load the current CA certificates, including any intermediate. You also get this line for a certificate without Client Authentication when <code>match eku client-auth</code> is set (look for <code>EKU mismatch</code>, <a href="https://iptbuzz.blogspot.com/2026/12/public-ca-certificates-are-losing.html">EKU guide</a>). <a href="https://iptbuzz.blogspot.com/2026/12/cube-sip-tls-handshake-failure-find.html">TLS guide</a></td></tr>
 <tr data-k="unknown ca" data-s="read:fatal:bad certificate|read:fatal:unknown ca|read:fatal:certificate unknown"><td data-l="What you see"><code>SSL3 alert read:fatal:bad certificate</code> and nothing else on CUBE</td><td data-l="What it means">The <strong>peer</strong> refused yours: it lacks your CA, or your name is not what it expects</td><td data-l="Confirm it">The reason is only in the peer's log</td><td data-l="Fix">Load your CA there, or correct the certificate name. <a href="https://iptbuzz.blogspot.com/2026/12/cube-sip-tls-handshake-failure-find.html">TLS guide</a></td></tr>
 <tr data-s="Server identity check: Verification failed|certificate unknown"><td data-l="What you see"><code>Server identity check: Verification failed</code></td><td data-l="What it means">The name in <code>session target dns:</code> is not in the peer certificate</td><td data-l="Confirm it">Compare the two names</td><td data-l="Fix">Use the name that is in the certificate. <a href="https://iptbuzz.blogspot.com/2026/12/cube-sip-tls-handshake-failure-find.html">TLS guide</a></td></tr>
 <tr data-s="Invalid trustpoint label"><td data-l="What you see"><code>Invalid trustpoint label</code></td><td data-l="What it means">No <code>crypto signaling</code> line covers this peer</td><td data-l="Confirm it"><code>show run | section sip-ua</code></td><td data-l="Fix">Bind a trustpoint for that address. <a href="https://iptbuzz.blogspot.com/2026/12/cube-sip-tls-handshake-failure-find.html">TLS guide</a></td></tr>
@@ -106,7 +106,7 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
 
 
 <h3 id="far">Other answers from the far end, by definition</h3>
-<p>These come from the SIP standards. First check that CUBE <strong>received</strong> the code. CUBE can also send 480, 502 and 580 itself when it translates a cause (see the mapping table below). The standards tell you what a code means, not why the far end chose it. Read the <code>Reason</code> and <code>Warning</code> headers too.</p>
+<p>These come from the SIP standards. Make sure CUBE actually <strong>received</strong> the code first, because it can also send 480, 502 and 580 itself when it translates a cause (see the mapping table below). The standards tell you what a code means. They can't tell you why the far end picked it, so read the <code>Reason</code> and <code>Warning</code> headers too.</p>
 <div class="ibx"><table class="ib-table cel">
   <thead><tr><th>What you see</th><th>What it means</th><th>Look at</th><th>Source</th></tr></thead>
   <tbody>
@@ -143,7 +143,7 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
 </table></div>
 
 <h2>SIP to Q.850 mapping: my router and Cisco's table disagree</h2>
-<p>CUBE translates between SIP codes and Q.850 causes. Cisco prints the defaults in its <a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/vcr4/vcr4-cr-book/vcr-s2.html">command reference</a>. My CUBE on IOS XE 17.12.5a shows different defaults for nine of them:</p>
+<p>CUBE translates between SIP codes and Q.850 causes, and Cisco prints the defaults in its <a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/vcr4/vcr4-cr-book/vcr-s2.html">command reference</a>. I compared that with my CUBE on IOS XE 17.12.5a, and nine of them are different:</p>
 <div class="ibx"><table class="ib-table">
   <thead><tr><th>Direction</th><th>Code</th><th>Cisco's table</th><th>My router</th></tr></thead>
   <tbody>
@@ -158,24 +158,24 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
     <tr><td data-l="Direction">SIP to Q.850</td><td data-l="Code">580 Precondition Failed</td><td data-l="Cisco&#x27;s table">47</td><td data-l="My router">49</td></tr>
   </tbody>
 </table></div>
-<p>So do not trust a printed table, including this one. Ask your own router:</p>
+<p>So I wouldn't trust any printed table, including this one. Ask your own router:</p>
 <pre><code>show sip-ua map sip-pstn
 show sip-ua map pstn-sip</code></pre>
-<p>CUBE also has its own habits that no mapping table shows. When it refuses a codec itself it sends 488 with cause 65, although 65 maps to 501.</p>
+<p>Even that won't tell you everything. When CUBE refuses a codec itself, it sends 488 with cause 65, although 65 maps to 501.</p>
 
-<h2>Lines that look bad but are not</h2>
-<p>These also appear in healthy calls on 17.12.5a, so do not chase them: <code>ws_info is NULL !!!</code>, <code>Freeing NULL pointer!</code>, <code>Invalid deferredQueue</code> and <code>SIP Message incomplete, trashed</code>.</p>
+<h2>Lines that look bad but aren't</h2>
+<p>These show up in healthy calls on 17.12.5a too, so don't waste your time on them: <code>ws_info is NULL !!!</code>, <code>Freeing NULL pointer!</code>, <code>Invalid deferredQueue</code> and <code>SIP Message incomplete, trashed</code>.</p>
 
 <h2>FAQ</h2>
 <h3>Which debug should I start with?</h3>
-<p><code>debug ccsip messages</code>. Add <code>debug ccsip error</code> if CUBE refuses the call itself, and <code>debug ccsip non-call</code> for registration. For TLS use <code>debug crypto pki validation</code> and <code>debug ssl openssl errors</code>. My <a href="https://iptbuzz.blogspot.com/2026/12/how-to-read-cube-sip-debugs-follow-call.html">SIP debug guide</a> reads one call line by line.</p>
+<p>Start with <code>debug ccsip messages</code>. Add <code>debug ccsip error</code> if CUBE is the one refusing the call, and <code>debug ccsip non-call</code> for registration. For TLS, use <code>debug crypto pki validation</code> and <code>debug ssl openssl errors</code>. My <a href="https://iptbuzz.blogspot.com/2026/12/how-to-read-cube-sip-debugs-follow-call.html">SIP debug guide</a> goes through one call line by line.</p>
 <h3>What does an IEC number mean?</h3>
-<p>It is Cisco's Internal Error Code, such as <code>IEC=1.1.228.3.31.0</code> for a toll fraud rejection. It says which part of the router refused the call.</p>
+<p>It's Cisco's Internal Error Code, and it tells you which part of the router refused the call. For a toll fraud rejection, for example, you get <code>IEC=1.1.228.3.31.0</code>.</p>
 <h3>Why does the caller hear a different error from the one the provider sent?</h3>
-<p>CUBE is two separate calls joined together. It turns the provider's SIP code into a Q.850 cause and then into a new SIP code for your side. A 488 from the provider becomes a 500 for the caller.</p>
+<p>Because CUBE is running two separate calls and joining them. It turns the provider's SIP code into a Q.850 cause, then turns that cause into a new SIP code for your side. That's how a 488 from the provider ends up as a 500 for the caller.</p>
 
 <h2>How I tested this</h2>
-<p>CUBE was a Catalyst 8000V on IOS XE 17.12.5a. The neighbor was a second one on 17.15.6, and the calls came from SIP phones on my test PC. I caused each fault on purpose and copied the lines from the debugs. Other releases can word a line differently. Not covered: hardware ISR routers, SIP over TCP, CUCM phones and live carrier trunks. Last checked December 22, 2026.</p>
+<p>My CUBE was a Catalyst 8000V on IOS XE 17.12.5a, with a second one on 17.15.6 as the neighbor and SIP phones on my test PC making the calls. I caused each failure on purpose and copied the lines straight from the debugs. Other releases can word a line differently. I didn't cover hardware ISR routers, SIP over TCP, CUCM phones or live carrier trunks. Last checked December 22, 2026.</p>
 
 <h2>More free tools</h2>
 <ul>
