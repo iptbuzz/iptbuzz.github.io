@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cisco CUBE Config Checker: Toll Fraud, Audio and TLS Gaps</title><meta name="description" content="Paste your Cisco CUBE configuration. Find toll fraud gaps, one-way audio, TLS mistakes and known bugs, with commands to fix them."><link rel="canonical" href="https://iptbuzz.github.io/cube-config-health-check/">
-<meta property="og:type" content="website"><meta property="og:title" content="Cisco CUBE Config Checker: Toll Fraud, Audio and TLS Gaps"><meta property="og:description" content="Paste your Cisco CUBE configuration. Find toll fraud gaps, one-way audio, TLS mistakes and known bugs, with commands to fix them."><meta property="og:url" content="https://iptbuzz.github.io/cube-config-health-check/"><meta property="og:image" content="https://iptbuzz.github.io/logo.png"><meta name="twitter:card" content="summary">
+<title>Cisco CUBE Configuration Checker: Toll Fraud, Audio and TLS</title><meta name="description" content="Paste your Cisco CUBE configuration. Find toll fraud gaps, one-way audio, TLS mistakes and known bugs, with commands to fix them."><link rel="canonical" href="https://iptbuzz.github.io/cube-config-health-check/">
+<meta property="og:type" content="website"><meta property="og:title" content="Cisco CUBE Configuration Checker: Toll Fraud, Audio and TLS"><meta property="og:description" content="Paste your Cisco CUBE configuration. Find toll fraud gaps, one-way audio, TLS mistakes and known bugs, with commands to fix them."><meta property="og:url" content="https://iptbuzz.github.io/cube-config-health-check/"><meta property="og:image" content="https://iptbuzz.github.io/logo.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/logo.png"><style>:root{--night2:#10243a;--line:#dbe3eb;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#1b2836;font:400 1.04rem/1.65 var(--sans)}
 .top{background:#0a1424}.top div,main,footer{max-width:900px;margin:0 auto;padding:0 1.1rem}
@@ -13,11 +13,12 @@ pre{background:#0f1c2a;color:#e4edf5;padding:1rem;border-radius:10px;overflow:au
 main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-radius:4px;overflow-wrap:anywhere}
 .ib-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45;background:#fff;display:block;overflow-x:auto}
 .ib-table th,.ib-table td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ib-table th{background:var(--night2);color:#fff}
+.callout{border-left:4px solid #0b6e75;background:#fff;padding:.8rem 1rem;margin:1.2rem 0}.callout p{margin:.4rem 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:.9rem;padding:0;list-style:none}.cards li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
 .cards a{font-weight:700;display:block;margin-bottom:.25rem}footer{border-top:1px solid var(--line);color:#516273;font-size:.92rem;padding-top:1rem;padding-bottom:2rem}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CUBE Config Health Check", "url": "https://iptbuzz.github.io/cube-config-health-check/", "description": "Paste your Cisco CUBE configuration. Find toll fraud gaps, one-way audio, TLS mistakes and known bugs, with commands to fix them.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "IPT Buzz", "url": "https://iptbuzz.blogspot.com/"}}</script></head>
 <body><header class="top"><div><a href="/">Cisco Voice Tools</a><a href="https://iptbuzz.blogspot.com/p/guides.html">Guides</a><a href="https://github.com/iptbuzz/iptbuzz.github.io">Source</a></div></header>
-<main><h1>Cisco CUBE Config Checker: Toll Fraud, Audio and TLS Gaps</h1>
+<main><h1>Cisco CUBE Configuration Checker: Toll Fraud, Audio and TLS</h1>
 <style>.tk{--g:#0b7a53;--gb:#e9f8f1;--gl:#a9dfc7;--r:#b42318;--rb:#fef1f0;--rl:#f6c1bc;--y:#9a4a04;--yb:#fff7ea;--yl:#f2d19c;--b:#1d4f91;--bb:#eef5fd;--bl:#bcd5f2;font:400 1rem/1.6 var(--sans,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);color:#1b2836;margin:0 0 2rem}
 .tk *{box-sizing:border-box}.tk p{margin:.35rem 0}.tk h3,.tk h4{margin:0;color:#14202e;letter-spacing:-.01em}.tk h3{font-size:1.08rem}.tk h4{font-size:.95rem}
 .tk-app{border:1px solid #d3dde7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,36,58,.06),0 12px 32px -18px rgba(16,36,58,.35);overflow:hidden}
@@ -168,7 +169,7 @@ sip-ua
   <li><a href="/cucm-sql-query-builder/">CUCM SQL Query Builder</a> builds safe reports with run sql.</li>
   <li><a href="/cucm-dbreplication-runtimestate/">CUCM Replication Status Reader</a> explains dbreplication runtimestate and the next step.</li>
   <li><a href="/cisco-uc-certificate-checker/">Cisco UC Certificate Checker</a> checks usages, names and chain for each UC role.</li>
-  <li><a href="https://iptbuzz.blogspot.com/2026/12/cube-error-lookup-sip-codes-q850-causes.html">CUBE Error Lookup</a> explains a SIP code, cause number or log line.</li>
+  <li><a href="/cube-sip-error-cause-code-lookup/">CUBE Error Lookup</a> explains a SIP code, cause number or log line.</li>
 </ul>
 <p>Not sure which one you need? See <a href="/">all free Cisco voice tools</a>.</p>
 <script>//<![CDATA[

@@ -13,6 +13,7 @@ pre{background:#0f1c2a;color:#e4edf5;padding:1rem;border-radius:10px;overflow:au
 main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-radius:4px;overflow-wrap:anywhere}
 .ib-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45;background:#fff;display:block;overflow-x:auto}
 .ib-table th,.ib-table td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ib-table th{background:var(--night2);color:#fff}
+.callout{border-left:4px solid #0b6e75;background:#fff;padding:.8rem 1rem;margin:1.2rem 0}.callout p{margin:.4rem 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:.9rem;padding:0;list-style:none}.cards li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
 .cards a{font-weight:700;display:block;margin-bottom:.25rem}footer{border-top:1px solid var(--line);color:#516273;font-size:.92rem;padding-top:1rem;padding-bottom:2rem}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CUBE SIP Debug Analyzer", "url": "https://iptbuzz.github.io/cube-sip-debug-analyzer/", "description": "Paste a CUBE SIP debug. See the call as a ladder, who ended or refused it, and what to fix. Free, runs in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "IPT Buzz", "url": "https://iptbuzz.blogspot.com/"}}</script></head>
@@ -104,7 +105,7 @@ show logging</code></pre></li>
 <h2>Is it safe to paste a debug here?</h2>
 <p>The tool does all the work in your browser. It never sends or stores what you paste, and it keeps working if you disconnect from the network after the page loads. A debug still holds phone numbers and addresses, so use <strong>Copy without private data</strong> before you share one with anyone else. It keeps the SIP messages and known debug words. Addresses, phone numbers, names and host names get a stand-in, the same one every time, and passwords, keys and router config lines are removed. No tool catches everything, so read the result before you post it.</p>
 <h2>Related guides</h2>
-<ul><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-error-lookup-sip-codes-q850-causes.html">CUBE error lookup</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/how-to-read-cube-sip-debugs-follow-call.html">How to read CUBE SIP debugs yourself</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-calls-drop-after-30-seconds-or-15.html">CUBE calls drop after 30 seconds, 15 or 30 minutes</a></li></ul>
+<ul><li><a href="/cube-sip-error-cause-code-lookup/">CUBE error lookup</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/how-to-read-cube-sip-debugs-follow-call.html">How to read CUBE SIP debugs yourself</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-calls-drop-after-30-seconds-or-15.html">CUBE calls drop after 30 seconds, 15 or 30 minutes</a></li></ul>
 <h2>More free tools</h2>
 <ul>
   <li><a href="/cube-dial-peer-tester/">CUBE Dial-Peer Tester</a> shows which dial-peer a number matches.</li>
@@ -115,7 +116,7 @@ show logging</code></pre></li>
   <li><a href="/cucm-sql-query-builder/">CUCM SQL Query Builder</a> builds safe reports with run sql.</li>
   <li><a href="/cucm-dbreplication-runtimestate/">CUCM Replication Status Reader</a> explains dbreplication runtimestate and the next step.</li>
   <li><a href="/cisco-uc-certificate-checker/">Cisco UC Certificate Checker</a> checks usages, names and chain for each UC role.</li>
-  <li><a href="https://iptbuzz.blogspot.com/2026/12/cube-error-lookup-sip-codes-q850-causes.html">CUBE Error Lookup</a> explains a SIP code, cause number or log line.</li>
+  <li><a href="/cube-sip-error-cause-code-lookup/">CUBE Error Lookup</a> explains a SIP code, cause number or log line.</li>
 </ul>
 <p>Not sure which one you need? See <a href="/">all free Cisco voice tools</a>.</p>
 <script>//<![CDATA[

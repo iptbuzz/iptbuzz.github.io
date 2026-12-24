@@ -13,6 +13,7 @@ pre{background:#0f1c2a;color:#e4edf5;padding:1rem;border-radius:10px;overflow:au
 main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-radius:4px;overflow-wrap:anywhere}
 .ib-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45;background:#fff;display:block;overflow-x:auto}
 .ib-table th,.ib-table td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ib-table th{background:var(--night2);color:#fff}
+.callout{border-left:4px solid #0b6e75;background:#fff;padding:.8rem 1rem;margin:1.2rem 0}.callout p{margin:.4rem 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:.9rem;padding:0;list-style:none}.cards li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
 .cards a{font-weight:700;display:block;margin-bottom:.25rem}footer{border-top:1px solid var(--line);color:#516273;font-size:.92rem;padding-top:1rem;padding-bottom:2rem}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CUCM CDR and Cause Code Reader", "url": "https://iptbuzz.github.io/cucm-cdr-cause-codes/", "description": "Look up any CUCM CDR cause code, or paste call records and read them in plain words: who called, who hung up and why it failed.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "IPT Buzz", "url": "https://iptbuzz.blogspot.com/"}}</script></head>
@@ -250,7 +251,7 @@ file get activelog cm/cdr_repository/processed/20261223/*</code></pre>
 <h2>Is it safe to paste?</h2>
 <p>Call records are private data. They stay in this browser tab. The tool never sends or stores them. Use <em>Hide numbers, names and addresses</em> before you copy a table for someone else.</p>
 <h2>Related guides</h2>
-<ul><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-error-lookup-sip-codes-q850-causes.html">CUBE error lookup: SIP codes and Q.850 causes</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-one-way-audio-wrong-sip-bind-media.html">CUBE one-way audio</a></li></ul>
+<ul><li><a href="/cube-sip-error-cause-code-lookup/">CUBE error lookup: SIP codes and Q.850 causes</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-one-way-audio-wrong-sip-bind-media.html">CUBE one-way audio</a></li></ul>
 <h2>More free tools</h2>
 <ul>
   <li><a href="/cube-sip-debug-analyzer/">CUBE SIP Debug Analyzer</a> shows a call as a ladder and names the side that broke it.</li>
@@ -261,7 +262,7 @@ file get activelog cm/cdr_repository/processed/20261223/*</code></pre>
   <li><a href="/cucm-sql-query-builder/">CUCM SQL Query Builder</a> builds safe reports with run sql.</li>
   <li><a href="/cucm-dbreplication-runtimestate/">CUCM Replication Status Reader</a> explains dbreplication runtimestate and the next step.</li>
   <li><a href="/cisco-uc-certificate-checker/">Cisco UC Certificate Checker</a> checks usages, names and chain for each UC role.</li>
-  <li><a href="https://iptbuzz.blogspot.com/2026/12/cube-error-lookup-sip-codes-q850-causes.html">CUBE Error Lookup</a> explains a SIP code, cause number or log line.</li>
+  <li><a href="/cube-sip-error-cause-code-lookup/">CUBE Error Lookup</a> explains a SIP code, cause number or log line.</li>
 </ul>
 <p>Not sure which one you need? See <a href="/">all free Cisco voice tools</a>.</p>
 <script>//<![CDATA[

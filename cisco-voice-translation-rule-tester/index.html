@@ -13,6 +13,7 @@ pre{background:#0f1c2a;color:#e4edf5;padding:1rem;border-radius:10px;overflow:au
 main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-radius:4px;overflow-wrap:anywhere}
 .ib-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45;background:#fff;display:block;overflow-x:auto}
 .ib-table th,.ib-table td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ib-table th{background:var(--night2);color:#fff}
+.callout{border-left:4px solid #0b6e75;background:#fff;padding:.8rem 1rem;margin:1.2rem 0}.callout p{margin:.4rem 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:.9rem;padding:0;list-style:none}.cards li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
 .cards a{font-weight:700;display:block;margin-bottom:.25rem}footer{border-top:1px solid var(--line);color:#516273;font-size:.92rem;padding-top:1rem;padding-bottom:2rem}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Voice Translation Rule Tester", "url": "https://iptbuzz.github.io/cisco-voice-translation-rule-tester/", "description": "Test Cisco voice translation rules online. Paste rules and numbers, see which rule matches and the new number. With examples to copy.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "IPT Buzz", "url": "https://iptbuzz.blogspot.com/"}}</script></head>
@@ -159,7 +160,7 @@ Original number plan: none	Translated number plan: none</code></pre>
   <li><a href="/cucm-sql-query-builder/">CUCM SQL Query Builder</a> builds safe reports with run sql.</li>
   <li><a href="/cucm-dbreplication-runtimestate/">CUCM Replication Status Reader</a> explains dbreplication runtimestate and the next step.</li>
   <li><a href="/cisco-uc-certificate-checker/">Cisco UC Certificate Checker</a> checks usages, names and chain for each UC role.</li>
-  <li><a href="https://iptbuzz.blogspot.com/2026/12/cube-error-lookup-sip-codes-q850-causes.html">CUBE Error Lookup</a> explains a SIP code, cause number or log line.</li>
+  <li><a href="/cube-sip-error-cause-code-lookup/">CUBE Error Lookup</a> explains a SIP code, cause number or log line.</li>
 </ul>
 <p>Not sure which one you need? See <a href="/">all free Cisco voice tools</a>.</p>
 <script>//<![CDATA[
@@ -640,5 +641,54 @@ var TK = (function () {
   TK.lock($('priv')); fields();
 }());
 //]]></script>
+<script>
+/* "Copy link to this test" for the rule tester. Only on iptbuzz.github.io (added by pages_site.py), not on the blog.
+   The test sits behind the # of the address. Browsers do not send that part to the web server. */
+var RuleShare = (function () {
+  'use strict';
+  var MAX = 6000;
+  function enc(o) { var b = new TextEncoder().encode(JSON.stringify(o)), s = '', i; for (i = 0; i < b.length; i++) { s += String.fromCharCode(b[i]); } return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function dec(t) {
+    try {
+      if (t.length > MAX * 2) { return null; }
+      var s = atob(t.replace(/-/g, '+').replace(/_/g, '/')), b = new Uint8Array(s.length), i; for (i = 0; i < s.length; i++) { b[i] = s.charCodeAt(i); }
+      var o = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(b)); if (!o || typeof o.r !== 'string' || typeof o.n !== 'string') { return null; }
+      return { r: o.r, n: o.n, t: typeof o.t === 'string' ? o.t : '', p: typeof o.p === 'string' ? o.p : '' };
+    } catch (e) { return null; }
+  }
+  // only the rules of one set: never the rest of a pasted config, and never the router name in front of a line
+  function rules(X, text, id) {
+    var c = X.parse(text), s = c.sets.filter(function (x) { return x.id === id; })[0] || c.sets[0]; if (!s || !s.rules.length) { return ''; }
+    if (c.show) { return X.config(s).replace(/\x16/g, ''); }
+    var L = s.rules.map(function (r) { return [r.line, r.raw]; }).concat(c.skipped.filter(function (x) { return x.inSet === s.id && /^\s*(?:\S+[#>]\s*)?rule\b/i.test(x.text); }).map(function (x) { return [x.line, x.text.replace(/^\s*\S+[#>]\s*/, '')]; }));
+    return 'voice translation-rule ' + s.id + '\n' + L.sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return ' ' + x[1].trim(); }).join('\n');
+  }
+  return { enc: enc, dec: dec, rules: rules, MAX: MAX };
+}());
+if (typeof module !== 'undefined') { module.exports = RuleShare; }
+if (typeof document !== 'undefined') { (function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById('tr-' + i); }; if (!$('in')) { return; }
+  var h = TK.h, note = h('p', { cls: 'tk-foot', role: 'status' }), btn = h('button', { type: 'button', text: 'Copy link to this test' }), bar = $('go').parentNode;
+  bar.insertBefore(btn, $('clr')); bar.parentNode.insertBefore(note, bar.nextSibling);
+  function say(t) { note.textContent = t; }
+  function link() { var o = { r: RuleShare.rules(Xlate, $('in').value, $('set').value), n: $('num').value.trim() }; if (!o.r) { return null; } if ($('type').value !== 'unknown') { o.t = $('type').value; o.p = $('plan').value; } return location.origin + location.pathname + '#t=' + RuleShare.enc(o); }
+  btn.addEventListener('click', function () {
+    var u = link(); if (!u) { say('Put a rule in first. Then the link opens this page with your rules and numbers.'); return; }
+    if (u.length > RuleShare.MAX) { say('This test is too long for a link. Use fewer rules or numbers.'); return; }
+    function ok() { say('Link copied. Anyone who has it can read these rules and numbers, so take out real phone numbers first.'); }
+    function old() { var x = h('textarea', { cls: 'tk-sr' }), k = false; x.value = u; document.body.appendChild(x); x.select(); try { k = document.execCommand('copy'); } catch (e) { k = false; } x.remove(); if (k) { ok(); } else { TK.clear(note); note.appendChild(document.createTextNode('Copy this link: ')); note.appendChild(h('a', { href: u, text: u, style: 'overflow-wrap:anywhere' })); } }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(u).then(ok, old); } else { old(); }
+  });
+  function open() {
+    var m = /^#t=([A-Za-z0-9_-]+)$/.exec(location.hash); if (!m) { if (/^#t=/.test(location.hash)) { say('This link is damaged. Ask for it again.'); } return; }
+    var o = RuleShare.dec(m[1]); if (!o) { say('This link is damaged. Ask for it again.'); return; }
+    $('in').value = o.r; $('num').value = o.n; $('go').click();
+    if (o.t) { $('type').value = o.t; if (!$('type').value) { $('type').value = 'unknown'; } $('type').dispatchEvent(new Event('change')); if (o.p) { $('plan').value = o.p; if (!$('plan').value) { $('plan').value = 'isdn'; } $('plan').dispatchEvent(new Event('change')); } }
+    say('Opened from a link. You can change the rules and numbers. The link itself stays as it was.');
+  }
+  window.addEventListener('hashchange', open); open();
+}()); }
+</script>
 
 </main><footer><p>Free, with no ads, no tracking and no sign-up. What you paste stays in your browser.</p><p>Made by <a href="https://iptbuzz.blogspot.com/">IPT Buzz</a>, a blog with lab-tested fixes for CUBE, CUCM and Expressway. Found a wrong answer? <a href="https://github.com/iptbuzz/iptbuzz.github.io/issues">Open an issue</a>, and leave out real names, numbers and addresses. Not affiliated with or endorsed by Cisco.</p></footer></body></html>
