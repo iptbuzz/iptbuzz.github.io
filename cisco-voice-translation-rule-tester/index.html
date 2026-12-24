@@ -147,11 +147,13 @@ Original number plan: none	Translated number plan: none</code></pre>
 <h2>Is it safe to paste?</h2>
 <p>Your text stays in this browser tab. The tool never sends or stores it.</p>
 <h2>Related guides</h2>
-<ul><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-matches-wrong-dial-peer-488-or.html">CUBE matches the wrong dial-peer</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-403-forbidden-on-forwarded-or.html">CUBE 403 on forwarded or outbound calls: caller ID and PAI</a></li></ul>
+<p>Want to change one SIP header only, for example the caller ID in From? A translation rule cannot do that. Use the <a href="/cube-sip-profile-tester/">SIP Profile Tester</a>.</p>
+<ul><li><a href="https://iptbuzz.blogspot.com/2026/12/cisco-voice-translation-rules-explained.html">Cisco voice translation rules explained: examples, syntax and mistakes</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-translation-profile-incoming-vs.html">Incoming or outgoing translation profile: what really changes</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-911-emergency-dial-peer.html">CUBE emergency calls: a dial-peer only for 911</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-matches-wrong-dial-peer-488-or.html">CUBE matches the wrong dial-peer</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-403-forbidden-on-forwarded-or.html">CUBE 403 on forwarded or outbound calls: caller ID and PAI</a></li></ul>
 <h2>More free tools</h2>
 <ul>
   <li><a href="/cube-sip-debug-analyzer/">CUBE SIP Debug Analyzer</a> shows a call as a ladder and names the side that broke it.</li>
   <li><a href="/cube-dial-peer-tester/">CUBE Dial-Peer Tester</a> shows which dial-peer a number matches.</li>
+  <li><a href="/cube-sip-profile-tester/">CUBE SIP Profile Tester</a> shows what a SIP profile changes in a message, and why a rule does nothing.</li>
   <li><a href="/cube-config-health-check/">CUBE Config Health Check</a> finds weak spots in a running config.</li>
   <li><a href="/cucm-cdr-cause-codes/">CUCM CDR and Cause Code Reader</a> turns call records into plain words.</li>
   <li><a href="/cucm-sql-query-builder/">CUCM SQL Query Builder</a> builds safe reports with run sql.</li>
@@ -464,7 +466,11 @@ Original number plan: none	Translated number plan: none</code></pre>
       L.forEach(function (x) { var y = clean(x), odd = !uri && /\d\s+\d/.test(x) && x.trim()[0] !== '+' && [7, 10, 11].indexOf(howMany(x)) < 0 && !/^(00|011)/.test(y); if (y) { out.push({ n: y, want: w === null ? null : WORD.test(w) ? w.toLowerCase().replace(/^(rejected|block|blocked)$/, 'reject').replace(/^(no change|same)$/, 'unchanged') : clean(w) }); if (odd) { out[out.length - 1].joined = x.trim(); } } });
     }); return out;
   }
-  return { parse: parse, translate: translate, compile: compile, compileTo: compileTo, rule: rule, explain: explain, recipes: RECIPES, recipe: recipe, config: config, commands: commands, tests: tests, clean: clean, valid: valid, types: TYPES, plans: PLANS };
+  // what the set does to emergency numbers. A prefix in front (9911) or taking it off again (911) is normal, everything else is a warning
+  function emergency(set) {
+    return ['911', '112', '999'].map(function (n) { var r = translate(set, n, { type: 'unknown', plan: 'unknown' }); return { n: n, out: r.out, rule: r.rule, s: r.status }; }).filter(function (x) { return x.s === 'reject' || (x.s === 'match' && x.out !== x.n && x.out !== '9' + x.n); });
+  }
+  return { emergency: emergency, parse: parse, translate: translate, compile: compile, compileTo: compileTo, rule: rule, explain: explain, recipes: RECIPES, recipe: recipe, config: config, commands: commands, tests: tests, clean: clean, valid: valid, types: TYPES, plans: PLANS };
 }));
 /* shared page helpers. Everything is built with textContent, so pasted text can never run as code. */
 var TK = (function () {
@@ -586,6 +592,8 @@ var TK = (function () {
     else if (want.length) { out.appendChild(TK.verdict(bad.length ? 'bad' : 'ok', bad.length ? score.replace(/\.$/, '') : want.length === 1 ? 'Right: ' + R[0].t.n + ' gives the result you want' : 'All ' + want.length + ' expected results are right', bad.length ? 'The marked numbers below are open and show why.' : '')); }
     else if (R.length === 1) { var o = R[0].r; out.appendChild(TK.verdict(o.status === 'match' ? 'ok' : o.status === 'none' ? 'info' : 'bad', o.status === 'match' ? (o.out === R[0].t.n ? 'The number stays the same: ' : R[0].t.n + ' becomes ') + (o.out || 'an empty number') : o.status === 'none' ? 'No rule matches ' + R[0].t.n : o.status === 'reject' ? 'Rule ' + o.rule.n + ' rejects ' + R[0].t.n : 'Rule ' + o.rule.n + ' matches, but the router cannot use the result', o.status === 'none' ? 'The number goes on unchanged.' : o.status === 'error' ? o.why + ' The number stays ' + o.out + ', and later rules are not tried.' : 'By rule ' + o.rule.n + '.')); }
     else if (!R.length) { out.appendChild(TK.verdict('info', 'I read ' + cur.rules.length + ' rule' + (cur.rules.length === 1 ? '' : 's') + '. Now type a number', 'Put one or more phone numbers into the second box.')); }
+    var EM = Xlate.emergency(cur), ways = {}; Object.keys(cfg.profiles).forEach(function (k) { Object.keys(cfg.profiles[k]).forEach(function (w) { if (cfg.profiles[k][w] === cur.id) { ways[w] = 1; } }); }); if (Object.keys(ways).length && !ways.called) { EM = []; } EM = EM.filter(function (x) { return x.s !== 'reject' || ways.called; });
+    if (EM.length) { out.appendChild(TK.verdict('warn', 'Check emergency calls: ' + EM.map(function (x) { return x.n + (x.s === 'reject' ? ' is rejected' : ' becomes ' + (x.out || 'empty')); }).join(', '), 'This matters when you use the set for called numbers. ' + (EM.length === 1 || EM.every(function (x) { return x.rule === EM[0].rule; }) ? 'Rule ' + EM[0].rule.n + ' does it. ' : '') + 'Let the rule check the length too. For example, `/^9\\(1[2-9]..[2-9]......\\)$/ /\\1/` removes a 9 only from a long number. Never test with a real emergency call.')); }
     if (R.length) {
       var body = h('div'), rows = R.slice(0, 200).map(function (x) {
         var r = x.r, ok = passed(x.t, r), lv = ok === false ? 'bad' : r.status === 'match' ? 'ok' : r.status === 'none' ? 'none' : 'bad', d = h('details', { style: 'margin-bottom:.5rem' }), s = h('summary', null, h('span', { style: 'display:inline-flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center;max-width:calc(100% - 1.4rem);vertical-align:middle;font-weight:400' }, r.hit ? seg(r) : h('span', { cls: 'tk-seg', text: x.t.n }), h('span', { text: '\u2192', 'aria-label': 'becomes' }), r.status === 'match' ? segOut(r) : r.status === 'reject' ? h('strong', { text: 'rejected' }) : h('span', { cls: 'tk-seg' }, r.out, ' ', h('small', { text: r.status === 'error' ? '(unchanged, result not usable)' : '(unchanged)' })), TK.tag(lv, r.rule ? 'rule ' + r.rule.n : 'no rule'), ok === null ? null : TK.tag(ok ? 'ok' : 'bad', ok ? 'as expected' : 'expected ' + x.t.want)));

@@ -163,6 +163,7 @@ sip-ua
   <li><a href="/cube-sip-debug-analyzer/">CUBE SIP Debug Analyzer</a> shows a call as a ladder and names the side that broke it.</li>
   <li><a href="/cube-dial-peer-tester/">CUBE Dial-Peer Tester</a> shows which dial-peer a number matches.</li>
   <li><a href="/cisco-voice-translation-rule-tester/">Voice Translation Rule Tester</a> shows what a rule does to a number.</li>
+  <li><a href="/cube-sip-profile-tester/">CUBE SIP Profile Tester</a> shows what a SIP profile changes in a message, and why a rule does nothing.</li>
   <li><a href="/cucm-cdr-cause-codes/">CUCM CDR and Cause Code Reader</a> turns call records into plain words.</li>
   <li><a href="/cucm-sql-query-builder/">CUCM SQL Query Builder</a> builds safe reports with run sql.</li>
   <li><a href="/cucm-dbreplication-runtimestate/">CUCM Replication Status Reader</a> explains dbreplication runtimestate and the next step.</li>
@@ -797,7 +798,11 @@ sip-ua
       L.forEach(function (x) { var y = clean(x), odd = !uri && /\d\s+\d/.test(x) && x.trim()[0] !== '+' && [7, 10, 11].indexOf(howMany(x)) < 0 && !/^(00|011)/.test(y); if (y) { out.push({ n: y, want: w === null ? null : WORD.test(w) ? w.toLowerCase().replace(/^(rejected|block|blocked)$/, 'reject').replace(/^(no change|same)$/, 'unchanged') : clean(w) }); if (odd) { out[out.length - 1].joined = x.trim(); } } });
     }); return out;
   }
-  return { parse: parse, translate: translate, compile: compile, compileTo: compileTo, rule: rule, explain: explain, recipes: RECIPES, recipe: recipe, config: config, commands: commands, tests: tests, clean: clean, valid: valid, types: TYPES, plans: PLANS };
+  // what the set does to emergency numbers. A prefix in front (9911) or taking it off again (911) is normal, everything else is a warning
+  function emergency(set) {
+    return ['911', '112', '999'].map(function (n) { var r = translate(set, n, { type: 'unknown', plan: 'unknown' }); return { n: n, out: r.out, rule: r.rule, s: r.status }; }).filter(function (x) { return x.s === 'reject' || (x.s === 'match' && x.out !== x.n && x.out !== '9' + x.n); });
+  }
+  return { emergency: emergency, parse: parse, translate: translate, compile: compile, compileTo: compileTo, rule: rule, explain: explain, recipes: RECIPES, recipe: recipe, config: config, commands: commands, tests: tests, clean: clean, valid: valid, types: TYPES, plans: PLANS };
 }));
 /* Checks a whole CUBE running-config. Uses the dial-peer engine (DialTool) and the translation rule engine (Xlate). */
 (function (root, make) { if (typeof module === 'object' && module.exports) { module.exports = make(require('./dialpeer.js'), require('./xlate.js')); } else { root.Health = make(root.DialTool, root.Xlate); } }(typeof self !== 'undefined' ? self : this, function (D, X) {

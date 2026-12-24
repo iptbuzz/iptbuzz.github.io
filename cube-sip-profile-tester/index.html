@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cisco CUBE SIP Profile Tester (Online, Free)</title><meta name="description" content="Paste a Cisco CUBE SIP profile and a SIP message. See the message before and after, what each rule did, and why a rule did not match."><link rel="canonical" href="https://iptbuzz.github.io/cube-sip-profile-tester/">
+<meta property="og:type" content="website"><meta property="og:title" content="Cisco CUBE SIP Profile Tester (Online, Free)"><meta property="og:description" content="Paste a Cisco CUBE SIP profile and a SIP message. See the message before and after, what each rule did, and why a rule did not match."><meta property="og:url" content="https://iptbuzz.github.io/cube-sip-profile-tester/"><meta property="og:image" content="https://iptbuzz.github.io/logo.png"><meta name="twitter:card" content="summary">
+<link rel="icon" href="/logo.png"><style>:root{--night2:#10243a;--line:#dbe3eb;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#1b2836;font:400 1.04rem/1.65 var(--sans)}
+.top{background:#0a1424}.top div,main,footer{max-width:900px;margin:0 auto;padding:0 1.1rem}
+.top div{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;align-items:center;padding-top:.8rem;padding-bottom:.8rem}
+.top a{color:#cfe0ee;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{color:#fff;font-weight:700;margin-right:auto}
+main{padding-top:1.4rem;padding-bottom:2rem}h1{font-size:clamp(1.5rem,4.5vw,2.05rem);line-height:1.2;letter-spacing:-.02em;color:#0f1c2a;margin:.2rem 0 .8rem}
+h2{font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .6rem;color:#0f1c2a}h3{line-height:1.35}a{color:#0b6e75}img,svg{max-width:100%}
+pre{background:#0f1c2a;color:#e4edf5;padding:1rem;border-radius:10px;overflow:auto;font-size:.88rem;line-height:1.5}code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-radius:4px;overflow-wrap:anywhere}
+.ib-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45;background:#fff;display:block;overflow-x:auto}
+.ib-table th,.ib-table td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ib-table th{background:var(--night2);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:.9rem;padding:0;list-style:none}.cards li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.cards a{font-weight:700;display:block;margin-bottom:.25rem}footer{border-top:1px solid var(--line);color:#516273;font-size:.92rem;padding-top:1rem;padding-bottom:2rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CUBE SIP Profile Tester", "url": "https://iptbuzz.github.io/cube-sip-profile-tester/", "description": "Paste a Cisco CUBE SIP profile and a SIP message. See the message before and after, what each rule did, and why a rule did not match.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "IPT Buzz", "url": "https://iptbuzz.blogspot.com/"}}</script></head>
+<body><header class="top"><div><a href="/">Cisco Voice Tools</a><a href="https://iptbuzz.blogspot.com/p/guides.html">Guides</a><a href="https://github.com/iptbuzz/iptbuzz.github.io">Source</a></div></header>
+<main><h1>Cisco CUBE SIP Profile Tester (Online, Free)</h1>
+<style>.tk{--g:#0b7a53;--gb:#e9f8f1;--gl:#a9dfc7;--r:#b42318;--rb:#fef1f0;--rl:#f6c1bc;--y:#9a4a04;--yb:#fff7ea;--yl:#f2d19c;--b:#1d4f91;--bb:#eef5fd;--bl:#bcd5f2;font:400 1rem/1.6 var(--sans,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);color:#1b2836;margin:0 0 2rem}
+.tk *{box-sizing:border-box}.tk p{margin:.35rem 0}.tk h3,.tk h4{margin:0;color:#14202e;letter-spacing:-.01em}.tk h3{font-size:1.08rem}.tk h4{font-size:.95rem}
+.tk-app{border:1px solid #d3dde7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,36,58,.06),0 12px 32px -18px rgba(16,36,58,.35);overflow:hidden}
+.tk-head{display:flex;gap:.9rem;align-items:center;padding:1.05rem 1.25rem;background:radial-gradient(520px 200px at 92% -40%,rgba(45,212,191,.32),transparent 65%),linear-gradient(135deg,#0a1424,#10243a);color:#fff}
+.tk-head svg{width:42px;height:42px;flex:none}.tk-head strong{display:block;font-size:1.16rem;line-height:1.25;letter-spacing:-.01em}.tk-head span{color:#b9cbdd;font-size:.9rem;line-height:1.4;display:block}
+.tk-in{padding:1.1rem 1.25rem 1.2rem;background:linear-gradient(#f8fafc,#fff);border-bottom:1px solid #e3eaf1}
+.tk-lab{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin:0 0 .4rem;font-weight:700;font-size:.92rem;color:#14202e}.tk-lab small{font-weight:400;color:#516273;font-size:.82rem}
+.tk textarea,.tk input[type=text],.tk select{width:100%;border:1px solid #b9c6d3;border-radius:10px;background:#fff;color:#14202e;font:inherit;padding:.6rem .75rem;transition:border-color .15s,box-shadow .15s}
+.tk textarea{font:400 .8rem/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);min-height:9.5rem;resize:vertical;tab-size:2}
+.tk textarea:focus,.tk input:focus,.tk select:focus{outline:0;border-color:#0b6e75;box-shadow:0 0 0 3px rgba(45,212,191,.35)}.tk .drop{border-color:#0b6e75;background:#effcf9}
+.tk-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 0}
+.tk button{font:600 .9rem/1.2 inherit;font-family:inherit;border:1px solid #b9c6d3;background:#fff;color:#14202e;border-radius:9px;padding:.58rem .95rem;cursor:pointer;transition:background .15s,border-color .15s}
+.tk button:hover{border-color:#0b6e75;background:#f1fbf9}.tk button.go{background:#0b6e75;border-color:#0b6e75;color:#fff}.tk button.go:hover{background:#084f55}.tk button.sm{padding:.3rem .6rem;font-size:.78rem;border-radius:7px}.tk button:focus-visible,.tk a:focus-visible,.tk summary:focus-visible,.tk [tabindex]:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}
+.tk-ex{width:auto!important;padding:.5rem .7rem!important;font-size:.88rem!important;max-width:100%}
+.tk-priv{display:flex;gap:.4rem;align-items:center;margin-left:auto;color:#3d4b5a;font-size:.82rem}.tk-priv svg{width:15px;height:15px;flex:none;color:#0b7a53}
+.tk-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.tk-f label{display:block;font-weight:600;font-size:.84rem;margin:0 0 .25rem}.tk-f small{display:block;color:#516273;font-size:.78rem;line-height:1.4;margin:.2rem 0 0}
+.tk-out{padding:1.2rem 1.25rem 1.4rem}.tk-out:empty{display:none}.tk-out>*+*{margin-top:1rem}
+.tk-v{display:flex;gap:.85rem;border:1px solid var(--l);border-left:5px solid var(--c);background:var(--k);border-radius:12px;padding:.9rem 1.05rem}.tk-v>svg{width:26px;height:26px;flex:none;color:var(--c);margin-top:.1rem}.tk-v h3{font-size:1.14rem;color:var(--c)}.tk-v p{color:#24323f}
+.lv-ok{--c:var(--g);--k:var(--gb);--l:var(--gl)}.lv-bad,.lv-fail,.lv-cause{--c:var(--r);--k:var(--rb);--l:var(--rl)}.lv-warn{--c:var(--y);--k:var(--yb);--l:var(--yl)}.lv-info,.lv-wait{--c:var(--b);--k:var(--bb);--l:var(--bl)}
+.tk-c{border:1px solid #dde4ec;border-radius:12px;background:#fff;padding:.95rem 1.05rem}.tk-c>h3+*{margin-top:.6rem}.tk-sub{color:#516273;font-size:.86rem}
+.tk-do{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:.8rem}.tk-do>div{background:rgba(255,255,255,.75);border:1px solid var(--l,#dde4ec);border-radius:10px;padding:.65rem .8rem}.tk-do b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#516273;margin-bottom:.15rem}
+.tk code,.tk .mono{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);font-size:.86em}.tk p code,.tk li code,.tk td code{background:#eef2f6;border:1px solid #dde4ec;border-radius:5px;padding:.05em .35em;overflow-wrap:anywhere}
+.tk-tag{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--l,#d3dde7);background:var(--k,#f1f5f8);color:var(--c,#3d4b5a);border-radius:99px;font-size:.76rem;font-weight:700;padding:.1rem .6rem;white-space:nowrap}
+.tk-tabs{display:flex;gap:.5rem;overflow-x:auto;padding:.15rem .1rem .5rem;scrollbar-width:thin}.tk-tabs button{flex:0 0 auto;text-align:left;min-width:12.5rem;max-width:18rem;padding:.6rem .8rem;border-radius:11px;white-space:normal}.tk-tabs button[aria-selected=true]{border-color:#0b6e75;box-shadow:inset 0 0 0 1px #0b6e75;background:#effcf9}.tk-tabs i{display:block;font-style:normal;font-weight:400;font-size:.79rem;color:#516273;line-height:1.35;margin-top:.15rem}
+.tk-list{list-style:none;margin:0;padding:0}.tk-list>li{display:flex;gap:.7rem;padding:.65rem 0;border-top:1px solid #e8eef4}.tk-list>li:first-child{border-top:0;padding-top:.1rem}.tk-list>li>svg{width:20px;height:20px;flex:none;color:var(--c);margin-top:.15rem}.tk-list strong{color:#14202e}.tk-list div{min-width:0;flex:1}.tk-list p{font-size:.93rem;color:#33424f}
+.tk ol.tk-steps{counter-reset:s;list-style:none;margin:0;padding:0}.tk ol.tk-steps li{counter-increment:s;position:relative;padding:.35rem 0 .35rem 2.3rem}.tk ol.tk-steps li::before{content:counter(s);position:absolute;left:0;top:.38rem;width:1.6rem;height:1.6rem;border-radius:50%;background:#0b6e75;color:#fff;font:700 .8rem/1.6rem var(--sans,sans-serif);text-align:center}
+.tk-t{width:100%;border-collapse:collapse;font-size:.89rem}.tk-t th{background:none!important;color:#516273!important;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:.35rem .6rem;border:0;border-bottom:1px solid #d3dde7}.tk-t td{padding:.5rem .6rem;border:0;border-bottom:1px solid #edf1f5;vertical-align:top;background:none}.tk-wrap{overflow-x:auto}
+.tk details{border:1px solid #dde4ec;border-radius:12px;background:#fff}.tk summary{cursor:pointer;padding:.75rem 1.05rem;font-weight:700;color:#14202e}.tk details>div{padding:0 1.05rem 1rem}
+.tk-raw{background:#0f1720;color:#e6edf3;border-radius:10px;padding:.9rem 1rem;font:400 .78rem/1.55 var(--mono,Consolas,monospace);white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;margin:0}
+.tk pre.tk-raw{padding-top:.9rem!important}.tk-raw mark{background:#3b3208;color:#ffe08a;border-radius:3px;padding:0 .15em}
+.tk-foot{color:#516273;font-size:.84rem}.tk-hide{display:none!important}.tk-wide{grid-column:1/-1}.lv-none{--c:#3d4b5a;--k:#f1f5f8;--l:#d3dde7}.tk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:640px){.tk-head{padding:.9rem 1rem}.tk-in,.tk-out{padding-left:.9rem;padding-right:.9rem}.tk-priv{margin-left:0;width:100%}.tk button.go{flex:1 1 9rem}.tk-ex{flex:1 1 100%}.tk-app{border-radius:12px}.tk-c{padding:.8rem .85rem}
+.tk-t.stack thead{display:none}.tk-t.stack,.tk-t.stack tbody,.tk-t.stack tr,.tk-t.stack td{display:block;width:auto}.tk-t.stack tr{border-bottom:1px solid #d3dde7;padding:.45rem 0}.tk-t.stack td{border:0;padding:.15rem 0}.tk-t.stack td:empty{display:none}.tk-t.stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:#516273;font-size:.8rem}}
+@media print{.tk-in,.tk-tabs,.tk button{display:none!important}.tk-app{box-shadow:none}}
+.tk-code{border-radius:10px;overflow:hidden;background:#0f1720}.tk-codebar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem .6rem;background:#1c2733}.tk .tk-code pre.tk-raw{border-radius:0;margin:0}
+.tk-2{display:grid;gap:1rem;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}@media(max-width:760px){.tk-2{grid-template-columns:minmax(0,1fr)}}
+.tk-seg{font-family:var(--mono,Consolas,monospace);font-size:1rem;overflow-wrap:anywhere}.tk-seg i{font-style:normal;border-radius:4px;padding:.05em .1em}.tk-seg .a{background:#ffe3a3}.tk-seg .b{background:#b9ecd6}.tk-seg .c{color:#6b7b8b}
+.tk-kpi{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.tk-kpi>div{border:1px solid var(--l,#dde4ec);background:var(--k,#fff);border-radius:10px;padding:.55rem .75rem}.tk-kpi b{display:block;font-size:1.25rem;color:var(--c,#14202e);line-height:1.3}.tk-kpi span{font-size:.78rem;color:#516273}
+.tk-chips{display:flex;flex-wrap:wrap;gap:.4rem}.tk-chips button{padding:.35rem .75rem;border-radius:99px;font-size:.82rem}.tk .tk-chips button[aria-pressed=true]{background:#0b6e75!important;border-color:#0b6e75!important;color:#fff!important}
+.tk-scroll{overflow:auto;max-height:32rem;border:1px solid #dde4ec;border-radius:10px}.tk-scroll table{margin:0}.tk-scroll th{position:sticky;top:0;background:#f4f7fa!important;white-space:nowrap}.tk-scroll td{white-space:nowrap}
+.tk-row{cursor:pointer}.tk-row:hover td{background:#f1fbf9}.tk label.ck{display:inline-flex;gap:.4rem;align-items:center;font-size:.88rem;font-weight:400;margin:0 .9rem .35rem 0}.tk input[type=checkbox]{width:1rem;height:1rem;accent-color:#0b6e75}
+.tk input[type=number],.tk input[type=search]{width:100%;border:1px solid #b9c6d3;border-radius:10px;background:#fff;color:#14202e;font:inherit;padding:.6rem .75rem}.tk .tk-short{min-height:5.5rem}
+@media(max-width:640px){.tk button.sm{min-height:2.6rem;padding:.45rem .85rem;font-size:.86rem}}</style>
+<p>Paste a CUBE SIP profile and a SIP message. You see the message before and after, what each rule did, and why a rule did nothing.</p>
+<style>#sp p code,#sp strong code{white-space:pre-wrap}.sp-diff{background:#0f1720;color:#c9d4df;border-radius:10px;padding:.6rem 0;margin:.8rem 0 0;font:400 .8rem/1.6 var(--mono,Consolas,monospace);overflow-wrap:anywhere;max-height:34rem;overflow-y:auto}.sp-diff>div{display:grid;grid-template-columns:1.6rem minmax(0,1fr);padding:.05rem .7rem .05rem .3rem;white-space:pre-wrap}.sp-diff b{text-align:center;font-weight:700}.sp-d{background:#3a1c21;color:#ffd9d9}.sp-a{background:#113326;color:#d5f7e6}.sp-diff i{font-style:normal;border-radius:3px;padding:0 .1em}.sp-dd{background:#8f2f3a;color:#fff}.sp-aa{background:#1c7a55;color:#fff}.sp-diff .sp-gap{display:block;color:#8496a8;padding:0 .7rem}.tk .sp-l{font-family:var(--mono,Consolas,monospace);font-size:.82rem;overflow-wrap:anywhere;white-space:pre-wrap}.sp-l .b{font-style:normal;background:#b9ecd6;border-radius:4px;padding:.05em .1em}.sp-pair{display:grid;gap:.1rem}.sp-arrow{color:#0b6e75;font-weight:700;line-height:1.1}.tk code.sp-rule{display:block;background:#f1f5f8;border:1px solid #dde4ec;border-radius:7px;padding:.35rem .55rem;font-size:.82rem;overflow-wrap:anywhere;color:#14202e}.sp-note{border-left:3px solid var(--c,#8f5b00);padding:.1rem 0 .1rem .7rem;margin:.6rem 0 0}.sp-fix{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-start;margin-top:.45rem}.tk .sp-fix pre,.tk pre.sp-pre{flex:1 1 16rem;min-width:0;margin:0;background:#e9f7f1;border:1px solid #b5e0cd;color:#123c2d;border-radius:8px;padding:.5rem .65rem!important;font:400 .8rem/1.55 var(--mono,Consolas,monospace);white-space:pre-wrap;overflow-wrap:anywhere}.tk pre.sp-pre{margin-top:.5rem}.tk pre.sp-pre::before,.tk .sp-fix pre::before,.tk pre.sp-pre::after{content:none!important}#sp .tk-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#sp .tk-2 textarea{min-height:15rem}@media(max-width:760px){#sp .tk-2{grid-template-columns:minmax(0,1fr)}#sp .tk-2 textarea{min-height:10rem}}</style>
+<div class="tk" id="sp"><div class="tk-app">
+  <div class="tk-head"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6e75"/><path d="M11 14h26M11 24h12M11 34h26" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M28 24h9m-4-4 4 4-4 4" stroke="#2dd4bf" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>SIP Profile Tester</strong><span>See what a profile does to a message before you put it on CUBE.</span></div></div>
+  <div class="tk-in">
+    <p style="margin:0 0 .8rem">Paste a profile you have, or <button type="button" class="sm" id="sp-tomake">make a rule</button> if you have none.</p>
+    <div class="tk-2">
+      <div><label class="tk-lab" for="sp-in"><span>SIP profile</span><small>Or your whole running config.</small></label>
+      <textarea id="sp-in" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="voice class sip-profiles 1&#10; rule 1 request ANY sip-header From modify &quot;1001&quot; &quot;2002&quot;"></textarea></div>
+      <div><label class="tk-lab" for="sp-msg"><span>SIP message</span><small>From <code>debug ccsip messages</code>. One or many.</small></label>
+      <textarea id="sp-msg" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="INVITE sip:+14155550188@198.51.100.20:5060 SIP/2.0&#10;Via: ...&#10;&#10;Leave this empty and I use a sample INVITE."></textarea></div>
+    </div>
+    <div class="tk-bar"><button type="button" class="go" id="sp-go">Test the profile</button><span id="sp-paste"></span><select class="tk-ex" id="sp-ex" aria-label="Load an example"><option value="">Try an example...</option></select><button type="button" id="sp-clr">Clear</button><span class="tk-priv" id="sp-priv"></span></div>
+    <div class="tk-grid tk-hide" id="sp-opt" style="margin-top:.8rem">
+      <div class="tk-f"><label for="sp-prof">Profile</label><select id="sp-prof"></select></div>
+      <div class="tk-f"><label for="sp-pick">Message</label><select id="sp-pick"></select></div>
+      <div class="tk-f"><label for="sp-way">Direction</label><select id="sp-way"><option value="out">Outbound: CUBE sends it</option><option value="in">Inbound: CUBE receives it</option></select><small>Inbound profiles have the word <code>inbound</code> on the dial-peer.</small></div>
+    </div>
+    <details style="margin-top:.8rem" id="sp-peerw"><summary>Message from the other side of the call (only for peer-header)</summary><div><label class="tk-sr" for="sp-peer">Message from the other side of the call</label><textarea id="sp-peer" class="tk-short" spellcheck="false" autocomplete="off" placeholder="The INVITE that CUBE received for the same call"></textarea></div></details>
+    <details style="margin-top:.6rem" id="sp-make"><summary>Make a rule for me</summary><div>
+      <div class="tk-grid"><div class="tk-f"><label for="sp-rec">What should happen?</label><select id="sp-rec"></select></div><div class="tk-f tk-hide" id="sp-f0"><label for="sp-v0"></label><input type="text" id="sp-v0" autocomplete="off"></div><div class="tk-f tk-hide" id="sp-f1"><label for="sp-v1"></label><input type="text" id="sp-v1" autocomplete="off"></div></div>
+      <div id="sp-prev" style="margin-top:.8rem"></div>
+      <div class="tk-bar"><button type="button" class="go" id="sp-add">Add it to my profile</button><button type="button" id="sp-new">Start a new profile with it</button></div>
+    </div></details>
+  </div>
+  <div class="tk-out" id="sp-out" aria-live="polite"></div>
+</div></div>
+<h2>How to read a SIP profile rule</h2>
+<p>A SIP profile changes the text of a SIP message, line by line. Each rule says which message, which line, and what to do with it.</p>
+<pre><code>voice class sip-profiles 100
+ rule 1 request ANY sip-header From modify "@.*&gt;" "@sip.example.com&gt;"
+!
+dial-peer voice 200 voip
+ voice-class sip profiles 100</code></pre>
+<table class="ib-table"><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>request ANY</code></td><td>Every request of the call. <code>INVITE</code> is only the first message, and <code>REINVITE</code> the later ones, for example on hold</td></tr>
+<tr><td><code>sip-header From</code></td><td>The line that starts with <code>From:</code></td></tr>
+<tr><td><code>modify</code></td><td>Find a text and replace it. The others are <code>add</code>, <code>copy</code> and <code>remove</code></td></tr>
+<tr><td><code>"@.*&gt;"</code></td><td>What to find: from the first <code>@</code> to the last <code>&gt;</code></td></tr>
+<tr><td><code>"@sip.example.com&gt;"</code></td><td>What stands there afterwards</td></tr>
+</tbody></table>
+<h2>Why does my SIP profile do nothing?</h2>
+<p>The router accepts most mistakes without a word. These are common ones, and the tool above warns about each of them.</p>
+<ul>
+<li><strong>The plus sign.</strong> <code>"sip:+1"</code> never finds <code>sip:+1</code>. A plus means "one or more of the character before". Write <code>"sip:\+1"</code>.</li>
+<li><strong>Short forms from other languages.</strong> <code>\d</code> means the letter d here. Write <code>[0-9]</code>. <code>{4}</code> and <code>.*?</code> do not work either.</li>
+<li><strong>A variable in an add rule.</strong> <code>add "X: \u01"</code> sends the text <code>\u01</code>. Add a placeholder, then change it with <code>modify</code>.</li>
+<li><strong>The dollar sign in SDP.</strong> <code>"a=ptime:20$"</code> never matches, because a hidden line end stands in front of the <code>$</code>.</li>
+<li><strong>The wrong word after <code>request</code>.</strong> Hold is a later INVITE. A rule for <code>INVITE</code> never sees it.</li>
+<li><strong>The hang-up.</strong> An inbound rule for <code>INVITE</code> changes the request line, but the CANCEL keeps the old one. CUBE answers 481, and the other phone is never told that the caller hung up. Use <code>ANY</code>.</li>
+<li><strong>Two places.</strong> A profile on the dial-peer replaces the one of the tenant and the global one. CUBE does not add them together.</li>
+<li><strong>Inbound without the switch.</strong> An inbound profile needs <code>sip-profiles inbound</code> under <code>voice service voip</code>, <code>sip</code>.</li>
+</ul>
+<h2>How to test a SIP profile on the router</h2>
+<p>IOS has no command that tests a SIP profile without a call. Place one test call with this debug. It shows every try, with the text and the pattern. The name is surprising, but translation rules and SIP profiles share the same code.</p>
+<pre><code>debug voice translation</code></pre>
+<p>A rule that misses looks like this in my lab:</p>
+<pre><code>RXRULE/sed_subst: No match!
+ number=From: "Lab User" &lt;sip:2025550100@192.0.2.10&gt;;tag=1521AC-1344
+ matchPattern=sip:\d+@ replacePattern=sip:2025550199@</code></pre>
+<p>And one that works:</p>
+<pre><code>RXRULE/sed_subst: Successful substitution;
+ pattern=P-Asserted-Identity: "Lab User" &lt;sip:2025550100@192.0.2.10&gt;
+ matchPattern=sip:[0-9]+@ replacePattern=sip:2025550199@
+ replaced pattern=P-Asserted-Identity: "Lab User" &lt;sip:2025550199@192.0.2.10&gt;</code></pre>
+<p>To see the finished message, use <code>debug ccsip messages</code>. A message marked <em>Sent</em> is printed after the profile ran. A message marked <em>Received</em> is printed before an inbound profile runs. Stop both with <code>undebug all</code>.</p>
+<h2>How I tested this tool</h2>
+<p>I compared it with real calls through two CUBEs (Catalyst 8000V, IOS XE 17.12.5a and 17.15.6). I placed SIP calls and compared the INVITE that left the router with the one the tool makes. The set has more than 650 profiles and more than 1,800 single patterns. Every answer is now the same as on the router. Older releases may differ.</p>
+<h2>What the tool cannot see</h2>
+<ul>
+<li>It tests one message at a time, not the whole call.</li>
+<li>It does not know whether your provider accepts the result.</li>
+<li>It does not test SIP messages with several bodies, such as SIPREC.</li>
+</ul>
+<h2>Is it safe to paste?</h2>
+<p>Your text stays in this browser tab. The tool never sends or stores it.</p>
+<h2>Related guides</h2>
+<ul><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-911-emergency-dial-peer.html">CUBE emergency calls: a dial-peer only for 911</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cisco-cube-sip-profile-examples.html">CUBE SIP profile examples</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-sip-profiles-explained.html">CUBE SIP profiles explained</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-403-forbidden-on-forwarded-or.html">CUBE 403 on forwarded or outbound calls: caller ID and PAI</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/how-to-read-cube-sip-debugs-follow-call.html">How to read CUBE SIP debugs</a></li></ul>
+<h2>More free tools</h2>
+<ul>
+  <li><a href="/cube-sip-debug-analyzer/">CUBE SIP Debug Analyzer</a> shows a call as a ladder and names the side that broke it.</li>
+  <li><a href="/cube-dial-peer-tester/">CUBE Dial-Peer Tester</a> shows which dial-peer a number matches.</li>
+  <li><a href="/cisco-voice-translation-rule-tester/">Voice Translation Rule Tester</a> shows what a rule does to a number.</li>
+  <li><a href="/cube-config-health-check/">CUBE Config Health Check</a> finds weak spots in a running config.</li>
+  <li><a href="/cucm-cdr-cause-codes/">CUCM CDR and Cause Code Reader</a> turns call records into plain words.</li>
+  <li><a href="/cucm-sql-query-builder/">CUCM SQL Query Builder</a> builds safe reports with run sql.</li>
+  <li><a href="/cucm-dbreplication-runtimestate/">CUCM Replication Status Reader</a> explains dbreplication runtimestate and the next step.</li>
+  <li><a href="/cisco-uc-certificate-checker/">Cisco UC Certificate Checker</a> checks usages, names and chain for each UC role.</li>
+</ul>
+<script>//<![CDATA[
+/* Cisco CUBE SIP profiles. Behaviour measured on Catalyst 8000V routers with IOS XE 17.12.5a and 17.15.6. Runs in a browser or in Node. Nothing is sent anywhere. */
+(function (root, make) { if (typeof module === 'object' && module.exports) { module.exports = make(); } else { root.SipProf = make(); } }(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var SIPH = 'Accept-Contact Accept-Encoding Accept-Header Accept-Language Accept-Resource-Priority Alert-Info Allow-Events Allow-Header Also Authorization CC-Diversion CC-Redirect CSeq Call-ID Call-Info Cisco-Gcid Cisco-Guid Contact Content-Disposition Content-Encoding Content-Id Content-Length Content-Type Date Diversion Event Expires From History-Info Location MIME-Version Max-Forwards Min-Expires Min-SE Orig-dial-plan P-Asserted-Identity P-Preferred-Identity P-RTP-Stat Privacy Proxy-Authenticate Proxy-Authorization Proxy-Require Rack Reason Record-Route Refer-To Referred-By Reject-Contact Remote-Party-ID Replaces Request-Disposition Requested-By Require Resource-Priority Retry-After Route Rseq SIP-ETag SIP-If-Match SIP-Req-URI SIP-StatusLine Server Session-Expires Session-Header Session-ID Subscription-State Supported Term-dial-plan Timestamp To Unsupported User-Agent Via WWW-Authenticate Warning'.split(' ');
+  var REAL = { 'Accept-Header': 'Accept', 'Allow-Header': 'Allow', 'Session-Header': 'Session' }, KEEP = ['CSeq', 'Call-ID', 'From', 'Max-Forwards', 'SIP-Req-URI', 'SIP-StatusLine', 'To', 'Via'];
+  var SDPS = { 'Attribute': 'a', 'Bandwidth-Key': 'b', 'Connection-Info': 'c', 'Email-Address': 'e', 'Encrypt-Key': 'k', 'Phone-Number': 'p', 'Repeat-Times': 'r', 'Session-Info': 'i', 'Session-Name': 's', 'Session-Owner': 'o', 'Time-Adjust-Key': 'z', 'Time-Header': 't', 'Url-Descriptor': 'u', 'Version': 'v' };
+  var SDPM = { 'Attribute': 'a', 'Bandwidth-Info': 'b', 'Connection-Info': 'c', 'Encryption-Key': 'k', 'Media': 'm', 'Session-Info': 'i' }, SDPH = Object.keys(SDPS).concat(Object.keys(SDPM).map(function (k) { return 'Audio-' + k; }), Object.keys(SDPM).map(function (k) { return 'Video-' + k; }), ['mline-index']);
+  var SDPKEEP = ['Audio-Media', 'Video-Media', 'Session-Name', 'Session-Owner', 'Time-Header', 'Version'];
+  var METHODS = 'ACK ANY BYE CANCEL COMET INFO INVITE NOTIFY OPTIONS PRACK PUBLISH REFER REGISTER REINVITE SUBSCRIBE UPDATE'.split(' ');
+  var CODES = '100 180 181 182 183 200 202 300 301 302 305 380 400 401 402 403 404 405 406 407 408 409 410 412 413 414 415 416 417 420 421 422 423 480 481 482 483 484 485 486 487 488 489 491 493 500 501 502 503 504 505 513 580 600 603 604 606 ANY'.split(' ');
+  var SHORT = { a: 'Accept-Contact', b: 'Referred-By', c: 'Content-Type', e: 'Content-Encoding', f: 'From', i: 'Call-ID', k: 'Supported', l: 'Content-Length', m: 'Contact', o: 'Event', r: 'Refer-To', s: 'Subject', t: 'To', u: 'Allow-Events', v: 'Via', x: 'Session-Expires' };
+  var MAXLINE = 253;
+
+  /* ---------- the pattern: Henry Spencer's old regular expressions, as IOS uses them ---------- */
+  function esc(c) { return c.replace(/[\\^$.*+?()[\]{}|\/\-]/g, '\\$&').replace(/\r/g, '\\r').replace(/\n/g, '\\n'); }
+  function shown(s) { return String(s).replace(/\r/g, '\u240d').replace(/\n/g, '\u240a'); }
+  // A matcher of its own, because the one of the browser can hang for minutes on a pattern such as `.*.*.*.*!`. Same choices in the same order (first match, longest first),
+  // but no place in the text is tried twice for the same place in the pattern. With a back reference that shortcut is not allowed, so there the number of steps is limited.
+  function matcher(alts) {
+    var P = [], back = false;
+    function seq(L) { L.forEach(node); }
+    function either(A) { var ends = []; A.forEach(function (b, i) { if (i < A.length - 1) { var s = P.push({ o: 'split' }) - 1; P[s].a = P.length; seq(b.list); ends.push(P.push({ o: 'jmp' }) - 1); P[s].b = P.length; } else { seq(b.list); } }); ends.forEach(function (e) { P[e].a = P.length; }); }
+    function node(x) {
+      var s; if (x.t === 'lit') { P.push({ o: 'c', c: x.c }); } else if (x.t === 'any') { P.push({ o: 'any' }); } else if (x.t === 'set') { P.push({ o: 'set', re: new RegExp('^' + x.js), m: {} }); } else if (x.t === 'start') { P.push({ o: 'start' }); } else if (x.t === 'end') { P.push({ o: 'end' }); }
+      else if (x.t === 'und') { P.push({ o: 'und' }); } else if (x.t === 'back') { if (!/^\(\?:\)$/.test(x.js)) { back = true; P.push({ o: 'back', n: x.n }); } } else if (x.t === 'group') { P.push({ o: 'save', n: 2 * x.n }); either(x.alts); P.push({ o: 'save', n: 2 * x.n + 1 }); }
+      else if (x.q === '?') { s = P.push({ o: 'split' }) - 1; P[s].a = P.length; node(x.of); P[s].b = P.length; } else if (x.q === '*') { s = P.push({ o: 'split' }) - 1; P[s].a = P.length; node(x.of); P.push({ o: 'jmp', a: s }); P[s].b = P.length; }
+      else { s = P.length; node(x.of); P.push({ o: 'split', a: s, b: P.length + 1 }); }
+    }
+    either(alts); P.push({ o: 'end!' }); var W = P.length;
+    function exec(t) {
+      t = String(t); var N = t.length + 1, seen = back ? null : new Uint8Array(W * N), left = 400000, from, S, pc, at, cap, q, k, r, u;
+      for (from = 0; from < N; from++) {
+        S = [[0, from]]; cap = [];
+        while (S.length) {
+          q = S.pop(); if (q[0] < 0) { cap[q[1]] = q[2]; continue; } pc = q[0]; at = q[1];
+          for (;;) {
+            if (seen) { k = pc * N + at; if (seen[k]) { break; } seen[k] = 1; } else if (--left < 0) { api.heavy = true; return null; }
+            q = P[pc]; if (q.o === 'end!') { r = [t.slice(from, at)]; for (k = 2; k < cap.length; k += 2) { r[k / 2] = cap[k + 1] === undefined ? undefined : t.slice(cap[k], cap[k + 1]); } r.index = from; return r; }
+            if (q.o === 'jmp') { pc = q.a; continue; } if (q.o === 'split') { S.push([q.b, at]); pc = q.a; continue; } if (q.o === 'save') { S.push([-1, q.n, cap[q.n]]); cap[q.n] = at; pc++; continue; }
+            if (q.o === 'start') { if (at) { break; } pc++; continue; } if (q.o === 'end') { if (at < t.length) { break; } pc++; continue; }
+            if (q.o === 'und') { if (at < t.length && ' ,{}_'.indexOf(t[at]) >= 0) { if (at === 0) { S.push([pc + 1, at + 1]); } else { at++; } pc++; continue; } if (at === 0 || at === t.length) { pc++; continue; } break; }
+            if (q.o === 'back') { u = cap[2 * q.n + 1] === undefined ? '' : t.slice(cap[2 * q.n], cap[2 * q.n + 1]); if (t.substr(at, u.length) !== u) { break; } at += u.length; pc++; continue; }
+            if (at >= t.length) { break; } u = t[at]; if (q.o === 'c' ? u !== q.c : q.o === 'set' ? !(u in q.m ? q.m[u] : (q.m[u] = q.re.test(u))) : false) { break; } at++; pc++;
+          }
+        }
+      } return null;
+    }
+    var api = { exec: exec, test: function (t) { return !!exec(t); }, heavy: false }; return api;
+  }
+  function compile(p) {
+    var i = 0, groups = 0, dead = {}, open = [];
+    function bad(router, why, fix) { return { router: router, why: why, fix: fix || '' }; }
+    function cls() { // [ ... ]: a backslash is an ordinary character here
+      var neg = false, L = {}, n = 0, start = i, a, b, list = ''; i++; if (p[i] === '^') { neg = true; i++; } if (p[i] === ']' || p[i] === '-') { L[p.charCodeAt(i)] = 1; i++; }
+      while (i < p.length && p[i] !== ']') {
+        if (p[i] === '-') { i++; if (p[i] === ']' || i >= p.length) { L[45] = 1; } else { a = p.charCodeAt(i - 2) + 1; b = p.charCodeAt(i); if (a > b + 1) { throw bad('invalid [] range', 'The range `' + p.slice(i - 2, i + 1) + '` runs backwards.', 'Write the lower value first.'); } for (; a <= b; a++) { L[a] = 1; } i++; } }
+        else { L[p.charCodeAt(i)] = 1; i++; }
+      }
+      if (i >= p.length) { throw bad('unmatched []', 'The `[` has no closing `]`.', 'Add the `]`. For a real bracket write `\\[`.'); } i++;
+      Object.keys(L).forEach(function (c) { list += '\\u' + ('000' + (+c).toString(16)).slice(-4); n++; }); return { t: 'set', js: '[' + (neg ? '^' : '') + list + ']', raw: p.slice(start, i), neg: neg, wide: true };
+    }
+    function atom() {
+      var c = p[i], s = i, x;
+      if (c === '^') { i++; return { t: 'start', js: '^', raw: c, wide: false }; } if (c === '$') { i++; return { t: 'end', js: '$', raw: c, wide: false }; } if (c === '.') { i++; return { t: 'any', js: '[\\s\\S]', raw: c, wide: true }; }
+      if (c === '[') { return cls(); }
+      if (c === '(') { i++; groups++; if (groups > 9) { throw bad('too many ()', 'A pattern can hold nine groups.', 'Remove the brackets you do not need.'); } var n = groups; open.push(n); x = alt(true); open.pop(); return { t: 'group', n: n, last: groups, js: '(' + x.js + ')', raw: p.slice(s, i), wide: x.wide, alts: x.alts }; }
+      if (c === '?' || c === '+' || c === '*') { throw bad('?+* follows nothing', '`' + c + '` has nothing before it to repeat.', c === '+' ? 'For a real plus sign write `\\+`.' : 'For the character itself write `\\' + c + '`. For any text write `.*`.'); }
+      if (c === '\\') {
+        c = p[i + 1]; if (c === undefined) { throw bad('trailing \\', 'The pattern ends with a backslash.', 'Remove it.'); } i += 2;
+        if (/[1-9]/.test(c) && +c <= groups && open.indexOf(+c) < 0) { return { t: 'back', n: +c, js: dead[c] ? '(?:)' : '(?:\\' + c + ')', raw: '\\' + c, wide: true }; }
+        if (/[1-9]/.test(c)) { throw bad('', '`\\' + c + '` stands in the pattern, and there is no group ' + c + ' in front of it.', 'In a pattern write the digit without the backslash.'); }
+        return { t: 'lit', c: c, js: esc(c), raw: '\\' + c, wide: true };
+      }
+      if (c === '_') { i++; return { t: 'und', js: '(?:^|$|[ ,{}_])', raw: c, wide: false }; } // as in BGP patterns
+      i++; return { t: 'lit', c: c, js: esc(c), raw: c, wide: true };
+    }
+    function piece() {
+      var a = atom(), q = p[i], k; if (q !== '*' && q !== '+' && q !== '?') { return a; }
+      if (!a.wide && q !== '?') { throw bad('*+ operand could be empty', 'The part before `' + q + '` can be empty, so the router cannot repeat it.', a.t === 'start' && q === '+' ? 'For a real plus sign write `^\\+`.' : 'Put the `' + q + '` either inside or outside the brackets, not both.'); }
+      i++; if (/[*+?]/.test(p[i] || '')) { throw bad('nested *?+', 'Two repeat signs stand in a row' + (p[i] === '?' ? '. IOS has no lazy matching such as `' + q + '?`' : '') + '.', p[i] === '?' ? 'Say what may not follow instead, for example `[^>]*>`.' : 'Keep one of them.'); }
+      if (a.t === 'group' && q !== '?') { for (k = a.n; k <= a.last; k++) { dead[k] = 1; } }
+      return { t: 'rep', q: q, of: a, js: a.js + q, raw: a.raw + q, wide: q === '+' };
+    }
+    function branch(inside) { var L = [], js = '', wide = false, x; while (i < p.length && p[i] !== '|' && p[i] !== ')') { x = piece(); L.push(x); js += x.js; wide = wide || x.wide; } return { list: L, js: js, wide: wide }; }
+    function alt(inside) {
+      var A = [branch(inside)]; while (p[i] === '|') { i++; A.push(branch(inside)); }
+      if (inside) { if (p[i] !== ')') { throw bad('unmatched ()', 'A `(` is not closed.', 'Add the `)`. For a real bracket write `\\(`.'); } i++; } else if (i < p.length) { throw bad('unmatched ()', 'There is a `)` without a `(` before it.', 'Remove it. For a real bracket write `\\)`.'); }
+      return { js: A.map(function (a) { return a.js; }).join('|'), wide: A.every(function (a) { return a.wide; }), alts: A };
+    }
+    try { var t = alt(false); return { re: matcher(t.alts), alts: t.alts, groups: groups, dead: dead, src: p }; } catch (e) { if (e && e.why) { return { error: e }; } return { error: bad('', 'I cannot read this pattern.', '') }; }
+  }
+  // Returns the parts of a replacement. Order of escapes as on the router: variable, group, \\ and \&, everything else stays as typed
+  function parts(r) {
+    var out = [], i, c, d; function lit(s) { if (out.length && out[out.length - 1].s !== undefined) { out[out.length - 1].s += s; } else { out.push({ s: s }); } }
+    for (i = 0; i < r.length; i++) {
+      c = r[i]; d = r[i + 1];
+      if (c === '&') { out.push({ g: 0, amp: true }); } else if (c !== '\\' || d === undefined) { lit(c); }
+      else if (/[uU]/.test(d) && /^\d\d$/.test(r.substr(i + 2, 2)) && r.substr(i + 2, 2) !== '00') { out.push({ v: r.substr(i + 2, 2) }); i += 3; }
+      else if (/\d/.test(d)) { out.push({ g: +d }); i++; } else if (d === '\\' || d === '&' || d === '"') { lit(d); i++; } else { lit('\\'); }
+    }
+    return out;
+  }
+  function sub(re, rp, text, vars) { // one match per line, like the router
+    if (re.error) { return null; } var m = re.re.exec(text); if (!m) { return null; }
+    var put = rp.map(function (x) { return x.s !== undefined ? x.s : x.v ? (vars && vars[x.v] !== undefined ? vars[x.v] : '') : x.g === 0 ? m[0] : re.dead[x.g] ? '' : m[x.g] || ''; }).join('');
+    return { text: text.slice(0, m.index) + put + text.slice(m.index + m[0].length), at: m.index, len: m[0].length, put: put, groups: m };
+  }
+  // Why does a pattern not match? Finds the longest beginning of the pattern that still fits and names what comes next.
+  function whyNot(c, text) {
+    if (c.error) { return { bad: true, text: c.error.why + ' The router takes the rule without a word, and it never matches.', fix: c.error.fix }; }
+    if (c.alts.length > 1) { return { text: 'None of the ' + c.alts.length + ' choices between the `|` signs is in this line.' }; }
+    var L = c.alts[0].list, k, m; for (k = L.length - 1; k > 0; k--) {
+      m = matcher([{ list: L.slice(0, k) }]).exec(text);
+      if (m) { // among all places where the beginning fits, take the last one reached
+        var got = L.slice(0, k).map(function (x) { return x.raw; }).join(''), at = m.index + m[0].length, need = L[k], rest = text.slice(at, at + 12);
+        if (!m[0].length) { return { text: 'The line has no ' + name(need) + '.', need: need.raw }; }
+        return { text: '`' + shown(got) + '` fits, then the pattern wants ' + name(need) + (rest === '' ? ', but the line ends there.' : ', and the line goes on with `' + shown(rest) + '`.'), got: got, need: need.raw, at: at, from: m.index };
+      }
+    }
+    return { text: 'The line has no ' + name(L[0]) + '.', need: L.length ? L[0].raw : '' };
+  }
+  function name(x) { if (!x) { return 'more text'; } if (x.t === 'lit') { return /^\\[a-z]$/i.test(x.raw) ? 'the letter `' + x.c + '`' : x.c === ' ' ? 'a space' : '`' + shown(x.c) + '`'; } if (x.t === 'end') { return 'the end of the line'; } if (x.t === 'start') { return 'the start of the line'; } if (x.t === 'any') { return 'one more character'; } if (x.t === 'und') { return 'a space, a comma, `_`, `{`, `}` or the start or end of the line'; } return 'something that fits `' + x.raw + '`'; }
+
+  /* ---------- reading the profile ---------- */
+  function pick(w, list) { // the CLI takes unique short forms, in any case
+    var l = String(w || '').toLowerCase(), e = list.filter(function (x) { return x.toLowerCase() === l; })[0], m; if (e) { return { hit: e }; } m = list.filter(function (x) { return x.toLowerCase().indexOf(l) === 0; }); return m.length === 1 ? { hit: m[0] } : m.length ? { many: m } : {};
+  }
+  function tokens(s) {
+    var out = [], i = 0, j, open; while (i < s.length) {
+      if (/\s/.test(s[i])) { i++; continue; }
+      if (s[i] === '"') { j = i + 1; open = true; while (j < s.length) { if (s[j] === '\\') { j += 2; continue; } if (s[j] === '"') { open = false; break; } j++; } if (!open && s[j - 1] === '\\' && j > i + 1 && !s.slice(j + 1).trim()) { open = true; j = s.length; } if (j > s.length) { j = s.length; } out.push({ s: s.slice(i + 1, Math.min(j, s.length)), q: true, open: open, at: i }); i = j + 1; }
+      else { j = i; while (j < s.length && !/\s/.test(s[j])) { j++; } out.push({ s: s.slice(i, j), at: i }); i = j; }
+    } return out;
+  }
+  function hex(s) { return s.replace(/\\(?:x([0-9a-f]{2})|[\s\S])/gi, function (z, h) { return h ? String.fromCharCode(parseInt(h, 16)) : z; }); }
+  function rule(line) {
+    var o = { raw: line.trim(), error: null, tag: null }, T = tokens(o.raw), w, x; function fail(router, why, fix) { o.error = { router: router, why: why, fix: fix || '' }; return o; }
+    if (/[\u201c\u201d\u2018\u2019\u00ab\u00bb]/.test(o.raw)) { fail('% Invalid input', 'The line has curly quotes. They come from Word, Outlook or a web page, and the router does not know them.', o.raw.replace(/[\u201c\u201d\u00ab\u00bb]/g, '"').replace(/[\u2018\u2019]/g, "'")); o.curly = true; return o; }
+    function next() { return T.shift(); }
+    if (T[0] && pick(T[0].s, ['request', 'response', 'rule', 'no', 'description']).hit === 'rule') { next(); w = next(); if (w && pick(w.s, ['before']).hit && !/^\d/.test(w.s)) { o.before = true; w = next(); } if (!w || !/^\d+$/.test(w.s) || +w.s < 1 || +w.s > 1073741823) { return fail('% Invalid input', 'After `rule` comes a number from 1 to 1073741823.'); } o.tag = +w.s; }
+    w = next(); x = w && pick(w.s, ['request', 'response', 'description']).hit; if (x === 'description') { o.description = true; return o; }
+    if (!x) { return fail('% Invalid input', 'A rule starts with `request` or `response`.'); } o.dir = x; w = next();
+    if (!w) { return fail('% Incomplete command', x === 'request' ? 'The method is missing, for example `INVITE` or `ANY`.' : 'The response code is missing, for example `200` or `ANY`.'); }
+    if (x === 'request') { x = pick(w.s, METHODS); if (!x.hit) { return fail(x.many ? '% Ambiguous command' : '% Invalid input', x.many ? '`' + w.s + '` could be ' + x.many.join(' or ') + '.' : '`' + w.s + '` is not a method the router knows here.', 'Use one of: ' + METHODS.join(', ') + '.'); } o.method = x.hit; }
+    else { x = /^\d+$/.test(w.s) ? { hit: CODES.indexOf(w.s) >= 0 ? w.s : '' } : pick(w.s, ['ANY']); if (!x.hit) { return fail('% Invalid input', 'The router has no response code `' + w.s + '` in this command.', 'Use a code such as 180, 183, 200, 404, 486 or 503, or `ANY`.'); } o.code = x.hit; if (T[0] && !T[0].q && pick(T[0].s, ['method', 'peer-header', 'sdp-header', 'sip-header']).hit === 'method') { next(); w = next(); x = pick(w && w.s, METHODS.filter(function (m) { return m !== 'ANY'; })); if (!x.hit) { return fail('% Invalid input', 'After `method` comes a request such as `INVITE`.'); } o.forMethod = x.hit; } }
+    w = next(); x = pick(w && w.s, ['sip-header', 'sdp-header', 'peer-header']); if (!x.hit) { return fail(w ? '% Invalid input' : '% Incomplete command', 'Next comes `sip-header`, `sdp-header` or `peer-header`.'); } o.kind = x.hit.split('-')[0];
+    if (o.kind === 'peer') { w = next(); x = pick(w && w.s, ['sip', 'sdp']); if (!x.hit) { return fail('% Invalid input', 'After `peer-header` comes `sip` or `sdp`.'); } o.peer = x.hit; }
+    w = next(); if (!w) { return fail('% Incomplete command', 'The header name is missing.'); }
+    var sdp = o.kind === 'sdp' || o.peer === 'sdp', acts = ['add', 'copy', 'modify', 'remove'];
+    if (sdp) {
+      x = pick(w.s, o.kind === 'peer' ? ['mline-index'] : SDPH); if (!x.hit) { return fail(x.many ? '% Ambiguous command' : '% Invalid input', x.many ? '`' + w.s + '` could be ' + x.many.slice(0, 4).join(' or ') + '.' : 'The router has no SDP header `' + w.s + '`.', 'Use a name such as `Audio-Attribute`, `Audio-Media`, `Connection-Info` or `mline-index 1 a=ptime`.'); } o.name = x.hit;
+      if (x.hit === 'mline-index') { w = next(); if (!w || !/^[0-6]$/.test(w.s)) { return fail('% Invalid input', 'After `mline-index` comes a number from 0 to 6. 0 is the top part of the SDP, 1 is the first `m=` line.'); } o.mline = +w.s; w = next(); if (!w) { return fail('% Incomplete command', 'The start of the SDP line is missing, for example `a=ptime`.'); } o.prefix = w.s; }
+      if (SDPKEEP.indexOf(o.name) >= 0) { acts = ['copy', 'modify']; }
+    } else {
+      x = pick(w.s, SIPH); if (x.many) { return fail('% Ambiguous command', '`' + w.s + '` could be ' + x.many.join(' or ') + '.', x.many.filter(function (h) { return REAL[h]; }).length ? o.raw.slice(0, w.at) + x.many.filter(function (h) { return REAL[h]; })[0] + o.raw.slice(w.at + w.s.length) : 'Write the full name.'); }
+      o.name = x.hit || w.s; o.custom = !x.hit; if (KEEP.indexOf(o.name) >= 0) { acts = ['copy', 'modify']; }
+      if (o.kind === 'sip' && o.name === 'SIP-StatusLine' && o.dir === 'request') { return fail('ERROR : Status-Line cant be configured for requests', 'Only a response has a status line.', 'Use `response 200` or `response ANY`, or `SIP-Req-URI` for a request.'); }
+      if (o.kind === 'sip' && o.name === 'SIP-Req-URI' && o.dir === 'response') { return fail('ERROR', 'Only a request has a request line.', 'Use `SIP-StatusLine` for a response.'); }
+    }
+    o.header = REAL[o.name] || o.name; if (o.kind === 'peer') { acts = ['copy']; }
+    w = next(); if (!w) { return fail('% Incomplete command', 'The action is missing: `add`, `copy`, `modify` or `remove`.'); }
+    x = pick(w.s, ['add', 'copy', 'modify', 'remove']); if (!x.hit) { return fail('% Invalid input', '`' + w.s + '` is not an action.', 'Use `add`, `copy`, `modify` or `remove`.'); }
+    if (acts.indexOf(x.hit) < 0) { return fail('% Invalid input', o.kind === 'peer' ? 'A peer header can only be copied.' : 'The router does not let you ' + x.hit + ' ' + o.name + '. Every SIP message needs it.'.replace(/^/, sdp ? '' : '').replace('Every SIP message needs it.', sdp ? 'The SDP needs this line.' : 'Every message needs this line.'), 'You can use `copy` and `modify`.'); } o.action = x.hit;
+    if (o.action === 'remove') { if (T.length) { return fail('% Invalid input', 'Nothing may follow `remove`.', o.raw.slice(0, T[0].at).trim()); } return o; }
+    var a = next(), b = next(); if (!a) { return fail('% Incomplete command', 'The text for `' + o.action + '` is missing.'); }
+    if (a.s === '') { return fail('% Invalid input', 'The pattern is empty.', o.action === 'modify' ? 'To add text at the end of the line, match `$`.' : ''); }
+    if (/^ +$/.test(a.s)) { return fail('Error: Invalid Pattern-quote is not escaped', 'The router refuses a pattern of spaces only.', 'Add the character before or after the space.'); }
+    if (o.action === 'add') { if (b) { return fail('Error : Invalid pattern', 'The text has spaces but no quotes.', o.raw.slice(0, a.at) + '"' + o.raw.slice(a.at) + '"'); } o.text = hex(a.s); }
+    else if (o.action === 'copy') { if (!b) { return fail('% Incomplete command', 'The variable is missing.', 'Add `u01`.'); } if (!/^u(?:0[1-9]|[1-9]\d)$/i.test(b.s)) { return fail('Invalid variable name, valid values are <u01-u99>', '`' + b.s + '` is not a variable name.', 'Write `u01` to `u99`, with two digits.'); } o.v = b.s.slice(1); o.from = hex(a.s); if (T.length) { return fail('% Invalid input', 'Nothing may follow the variable.'); } }
+    else { if (!b) { return fail('% Incomplete command', 'The new text is missing.', 'To delete the match, end the line with `""`.'); } if (T.length) { return fail('Error : Invalid pattern', 'There are too many words. A pattern with a space needs quotes.', 'Write `modify "old text" "new text"`.'); } if (/^ +$/.test(b.s)) { return fail('Error: Invalid Pattern-quote is not escaped', 'The router refuses a replacement of spaces only.'); } o.from = hex(a.s); o.to = hex(b.s); }
+    if ((a.open || (b && b.open))) { o.open = true; } if (o.raw.length > MAXLINE) { return fail('Error: Invalid Pattern-quote is not escaped', 'The command has ' + o.raw.length + ' characters. On my routers a line of more than ' + MAXLINE + ' is refused.', 'Add the header with a short text first, then make it longer with `modify`.'); }
+    if (o.from !== undefined) { o.re = compile(o.from); } if (o.to !== undefined) { o.rp = parts(o.to); } return o;
+  }
+  function parse(text) {
+    var P = { profiles: [], peers: [], tenants: {}, keep: {}, lists: {}, global: {}, inbound: null, skipped: [], attached: [], voip: false }, cur = null, ctx = null, sub = '', loose = null;
+    function prof(id) { var f = P.profiles.filter(function (x) { return x.id === id; })[0]; if (!f) { f = { id: id, rules: [] }; P.profiles.push(f); } return f; }
+    String(text || '').replace(/[\u200b-\u200f\ufeff\x16]/g, '').replace(/\u00a0/g, ' ').replace(/ ?-{2}More-{2} ?(?:[\b\x08]+ *[\b\x08]*)?/g, '').replace(/\r/g, '').split('\n').forEach(function (l0, n) {
+      var l = l0.trim().replace(/^[\w.\-]+(?:\([\w\-]+\))?[#>]\s*/, ''), m, r, f; if (!l) { return; } if (l[0] === '!') { if (!/^\s/.test(l0)) { cur = null; ctx = null; } return; }
+      if ((m = /^voice\s+class\s+sip-profiles\s+(\d+)$/i.exec(l))) { cur = prof(m[1]); cur.line = n + 1; ctx = null; return; }
+      if ((m = /^dial-peer voice (\d+)/i.exec(l))) { ctx = { k: 'peer', o: { tag: m[1], lines: [] } }; P.peers.push(ctx.o); cur = null; return; }
+      if ((m = /^voice class tenant (\d+)/i.exec(l))) { ctx = { k: 'tenant', o: P.tenants[m[1]] = P.tenants[m[1]] || {} }; cur = null; return; }
+      if ((m = /^voice class sip-options-keepalive (\d+)/i.exec(l))) { ctx = { k: 'keep', o: P.keep[m[1]] = P.keep[m[1]] || {} }; cur = null; return; }
+      if ((m = /^voice class sip-copylist (\d+)/i.exec(l))) { ctx = { k: 'list', o: P.lists[m[1]] = P.lists[m[1]] || [] }; cur = null; return; }
+      if (/^voice service voip/i.test(l)) { ctx = { k: 'voip' }; P.voip = true; cur = null; return; }
+      if (/^(exit|end)$/i.test(l)) { if (/^end$/i.test(l) || cur) { cur = null; ctx = null; } return; }
+      if (/^\S/.test(l0) && /^(interface|router|line |ip |crypto|hostname|aaa|voice |voice-port|sip-ua|gateway|control-plane|no voice|username|version|service|configure|conf t)/i.test(l)) { cur = null; ctx = /^sip-ua/i.test(l) ? { k: 'other' } : null; return; }
+      if (ctx && ctx.k !== 'other') {
+        if (ctx.k === 'peer' && (m = /^voice-class sip profiles (\d+)( inbound)?/i.exec(l))) { ctx.o[m[2] ? 'pin' : 'pout'] = m[1]; return; }
+        if (ctx.k === 'peer' && (m = /^voice-class sip tenant (\d+)/i.exec(l))) { ctx.o.tenant = m[1]; return; }
+        if (ctx.k === 'peer' && (m = /^voice-class sip copy-list (\d+)/i.exec(l))) { ctx.o.list = m[1]; return; }
+        if (ctx.k === 'peer' && (m = /^voice-class sip options-keepalive(?: profile (\d+))?/i.exec(l))) { ctx.o.keep = m[1] || 'plain'; return; }
+        if (ctx.k === 'peer' && /^(destination|incoming|answer-address|session|description)/i.test(l)) { ctx.o.lines.push(l); return; }
+        if (ctx.k === 'tenant' && (m = /^sip-profiles (\d+)( inbound)?/i.exec(l))) { ctx.o[m[2] ? 'pin' : 'pout'] = m[1]; return; }
+        if (ctx.k === 'tenant' && (m = /^copy-list (\d+)/i.exec(l))) { ctx.o.list = m[1]; return; }
+        if (ctx.k === 'keep' && (m = /^sip-profiles (\d+)/i.exec(l))) { ctx.o.pout = m[1]; return; }
+        if (ctx.k === 'list' && (m = /^sip-header (\S+)/i.exec(l))) { ctx.o.push(m[1]); return; }
+        if (ctx.k === 'voip' && /^sip-profiles inbound$/i.test(l)) { P.inbound = true; return; }
+        if (ctx.k === 'voip' && (m = /^sip-profiles (\d+)( inbound)?/i.exec(l))) { P.global[m[2] ? 'pin' : 'pout'] = m[1]; return; }
+      }
+      if (cur && (m = /^no rule (\d+)$/i.exec(l))) { cur.rules = cur.rules.filter(function (x) { return x.tag !== +m[1]; }); return; }
+      if (/^(rule?\s+(before\s+)?\d+\s+)?(req\w*|resp?\w*)\s+\S/i.test(l) || (cur && /^rule\s/i.test(l))) {
+        if (!cur) { if (!loose) { loose = prof('1'); loose.loose = true; } } f = cur || loose; r = rule(l); r.line = n + 1; if (r.description) { return; }
+        if (!r.error && f.rules.length) { var one = f.rules.filter(function (x) { return !x.error; })[0]; if (one && (one.tag === null) !== (r.tag === null)) { r.error = { router: '% Invalid input', why: 'This profile mixes rules with and without `rule N`. The router refuses the second kind.', fix: 'Give every rule a number, or none.' }; } }
+        if (!r.error && r.tag !== null) { if (r.before) { f.rules.forEach(function (x) { if (x.tag >= r.tag) { x.tag++; } }); } else { f.rules.filter(function (x) { return x.tag === r.tag && !x.error; }).forEach(function (x) { x.replaced = r; }); f.rules = f.rules.filter(function (x) { if (x.replaced === r) { P.skipped.push({ line: x.line, text: x.raw, why: 'a later line has the same rule number, so the router keeps only the later one' }); return false; } return true; }); } }
+        f.rules.push(r); return;
+      }
+      if (cur && !/^(description|no )/i.test(l)) { P.skipped.push({ line: n + 1, text: l, why: 'not a SIP profile rule' }); }
+    });
+    P.profiles = P.profiles.filter(function (f) { return f.rules.length || f.line; });
+    P.profiles.forEach(function (f) { var k = 0; f.rules.forEach(function (r) { r.seq = ++k; }); f.rules.sort(function (a, b) { return (a.tag || 0) - (b.tag || 0) || a.seq - b.seq; }); });
+    P.peers.forEach(function (d) { var t = P.tenants[d.tenant] || {}; if (d.pout) { P.attached.push({ id: d.pout, way: 'out', at: 'dial-peer ' + d.tag, peer: d }); } if (d.pin) { P.attached.push({ id: d.pin, way: 'in', at: 'dial-peer ' + d.tag, peer: d }); } });
+    Object.keys(P.tenants).forEach(function (k) { var t = P.tenants[k]; ['pout', 'pin'].forEach(function (w) { if (t[w]) { P.attached.push({ id: t[w], way: w === 'pin' ? 'in' : 'out', at: 'tenant ' + k, tenant: k }); } }); });
+    ['pout', 'pin'].forEach(function (w) { if (P.global[w]) { P.attached.push({ id: P.global[w], way: w === 'pin' ? 'in' : 'out', at: 'all calls (voice service voip)', global: true }); } });
+    Object.keys(P.keep).forEach(function (k) { if (P.keep[k].pout) { P.attached.push({ id: P.keep[k].pout, way: 'out', at: 'OPTIONS keepalive ' + k, keep: k }); } });
+    return P;
+  }
+
+  /* ---------- reading a SIP message ---------- */
+  var KNOWN = new RegExp('^(?:' + SIPH.filter(function (x) { return !/^SIP-/.test(x) || /^SIP-(ETag|If-Match)$/.test(x); }).map(function (x) { return REAL[x] || x; }).join('|') + '|[XP]-[\\w-]+)\\s*:', 'i');
+  var START = /^\s*((?:INVITE|ACK|BYE|CANCEL|OPTIONS|PRACK|UPDATE|INFO|REFER|NOTIFY|SUBSCRIBE|REGISTER|PUBLISH|MESSAGE) \S+(?: \S+)? SIP\/2\.0|SIP\/2\.0 \d{3}\b.*)\s*$/;
+  function messages(text) {
+    var L = String(text || '').replace(/[\u200b-\u200f\ufeff]/g, '').replace(/\u00a0/g, ' ').replace(/\r\n?/g, '\n').split('\n'), out = [], m = null, way = '', i, l, t;
+    for (i = 0; i < L.length; i++) {
+      l = L[i].replace(/\s+$/, ''); t = l.trim(); if (/^(Sent|Received):?$/i.test(t)) { way = t[0].toLowerCase() === 's' ? 'out' : 'in'; m = null; continue; }
+      if (START.test(l)) { m = { start: t, head: [], sdp: [], way: way, body: false, line: i + 1, extra: [] }; out.push(m); way = ''; continue; } if (!m) { continue; }
+      if (/^(?:\*?\w{3} +\d+ |\d{4,}: |%[A-Z]|\/\/-?\d+\/|[\w.\-]+(?:\([\w\-]+\))?#)/.test(t) || /^(?:SIP: |CCSIP)/.test(t)) { m = null; continue; }
+      if (!m.body) { if (t === '') { if (m.head.length) { m.body = true; } continue; } if (/^[a-z]=/.test(t) && m.head.length) { m.body = true; m.sdp.push(t); continue; } if (/^\s/.test(l) && m.head.length && !/^\s*[\w\-]+\s*:/.test(l)) { m.head[m.head.length - 1] += ' ' + t; } else { m.head.push(/^\s*[\w\-.!%*+`'~]+\s*:/.test(l) ? l.replace(/^\s+/, '') : t); } }
+      else if (!m.sdp.length && !m.extra.length && KNOWN.test(t)) { m.head.push(t); m.body = false; } // the debug prints an empty line after Allow, in the middle of the headers
+      else if (t === '') { if (m.sdp.length) { m = null; } } else if (/^[a-z]=/.test(t)) { m.sdp.push(l.replace(/^\s+/, '')); } else { m.extra.push(t); }
+    }
+    out = out.filter(function (x) { return x.head.length; }); out.forEach(info); return out;
+  }
+  function headName(l) { var m = /^([\w\-.!%*+`'~]+)\s*:/.exec(l); return m ? m[1] : ''; }
+  function find(m, n) { n = n.toLowerCase(); return m.head.filter(function (l) { var h = headName(l).toLowerCase(); return h === n || (SHORT[h] || '').toLowerCase() === n; }).map(function (l) { return l.replace(/^[^:]*:\s*/, ''); }); }
+  function info(m) {
+    var r = /^SIP\/2\.0 (\d{3})\s*(.*)/.exec(m.start), cs = (find(m, 'CSeq')[0] || '').split(/\s+/)[1] || ''; if (r) { m.code = r[1]; m.of = cs.toUpperCase(); } else { m.method = m.start.split(' ')[0]; m.re = m.method === 'INVITE' && /;\s*tag=/i.test(find(m, 'To')[0] || ''); }
+    m.title = r ? r[1] + ' ' + r[2] + (cs ? ' to ' + cs : '') : (m.re ? 're-INVITE' : m.method) + (m.sdp.length ? ' with SDP' : ''); return m;
+  }
+  function copyMsg(m) { return info({ start: m.start, head: m.head.slice(), sdp: m.sdp.slice(), way: m.way, extra: m.extra || [] }); }
+  function text(m) { return [m.start].concat(m.head, '', m.sdp).join('\n').replace(/\n+$/, m.sdp.length ? '' : '\n'); }
+
+  /* ---------- running the rules ---------- */
+  function fits(r, m, reinvite) {
+    var re = reinvite === undefined ? m.re : reinvite; if (r.dir === 'request') { if (m.code) { return 'This rule is for requests. The message is a response.'; } if (r.method === 'ANY') { return ''; } if (m.method === 'INVITE') { if (re && r.method === 'INVITE') { return '`request INVITE` works on the first INVITE of a call only. This is a re-INVITE. Use `REINVITE` or `ANY`.'; } if (!re && r.method === 'REINVITE') { return '`REINVITE` works on later INVITEs of a call only. This is the first one.'; } return r.method === (re ? 'REINVITE' : 'INVITE') ? '' : 'This rule is for ' + r.method + '.'; } return r.method === m.method ? '' : 'This rule is for ' + (r.method === 'REINVITE' ? 're-INVITE' : r.method) + '. The message is ' + (m.method === 'INVITE' ? 'an INVITE' : m.method) + '.'; }
+    if (!m.code) { return 'This rule is for responses. The message is a request.'; } if (r.code !== 'ANY' && r.code !== m.code) { return 'This rule is for ' + r.code + '. The message is ' + m.code + '.'; }
+    if (r.forMethod) { var want = r.forMethod === 'REINVITE' ? 'INVITE' : r.forMethod; if (m.of && want !== m.of) { return 'This rule is for the answer to ' + r.forMethod + '. This one answers ' + m.of + '.'; } if (m.of === 'INVITE' && reinvite !== undefined && (r.forMethod === 'REINVITE') !== reinvite) { return reinvite ? '`method INVITE` means the first INVITE only. This answers a re-INVITE.' : '`method REINVITE` means later INVITEs only. This answers the first one.'; } } return '';
+  }
+  function sections(sdp) { var o = [], c = { media: '', n: 0 }; sdp.forEach(function (l) { if (/^m=/.test(l.t)) { c = { media: l.t.slice(2).split(' ')[0].toLowerCase(), n: c.n + 1 }; } l.sec = c; o.push(l); }); return o; }
+  function sdpHits(r, S) { // which lines a rule can reach
+    var a, k; if (r.name === 'mline-index') { return S.filter(function (l) { return !l.fresh && l.sec.n === r.mline && l.t.indexOf(r.prefix) === 0 && !(r.mline && /^m=/.test(l.t)); }); }
+    a = /^(Audio|Video)-(.*)$/.exec(r.name); if (a) { k = SDPM[a[2]]; return S.filter(function (l) { return !l.fresh && l.sec.media === a[1].toLowerCase() && l.t[0] === k; }); } k = SDPS[r.name]; return S.filter(function (l) { return !l.fresh && l.sec.n === 0 && l.t[0] === k; });
+  }
+  var TIP = { 'P-Asserted-Identity': 'CUBE sends this header when you add `voice-class sip asserted-id pai` to the dial-peer.', Diversion: 'Only a forwarded call has this header. Test it with the INVITE of a forwarded call.', Privacy: 'Only a call with a hidden number has this header. To put it in, use an `add` rule.' };
+  function run(list, msg, opt) {
+    opt = opt || {}; var m = copyMsg(msg), vars = {}, where = {}, tr = [], H, S, start, peer = opt.peer || null, act = list.filter(function (r) { return !r.replaced; });
+    H = m.head.map(function (l) { return { t: l, was: l }; }); start = { t: m.start, was: m.start }; S = sections(m.sdp.map(function (l) { return { t: l + '\r', was: l }; }));
+    if (opt.inbound) { // CUBE reads the whole message first: repeated headers become one line, short names become long
+      var seen = {}; H = H.filter(function (h) { var n = headName(h.t), k; if (SHORT[n.toLowerCase()] && n.length === 1) { h.t = SHORT[n.toLowerCase()] + h.t.slice(1); n = headName(h.t); } k = n.toLowerCase(); if (!k || k === 'via' || k === 'route' || k === 'record-route') { return true; } if (seen[k]) { seen[k].t += ',' + h.t.replace(/^[^:]*:\s*/, ''); seen[k].merged = true; return false; } seen[k] = h; return true; });
+    }
+    function names(t) { return headName(t).toLowerCase(); }
+    function add(r, x) { x.rule = r; tr.push(x); return x; }
+    function setVar(r, line) { var h = r.re.error ? null : r.re.re.exec(line), v; if (!h) { return null; } v = !r.re.groups ? '' : r.re.dead[1] ? '' : h[1] || ''; vars[r.v] = v; where[r.v] = r; return { value: v, at: h.index, len: h[0].length }; }
+    function change(r, x, list) { // modify each line once
+      var hit = 0; x.lines = list.map(function (h) { var b = h.t, s = sub(r.re, r.rp, b, vars), z = { before: b }; if (s) { hit++; h.t = s.text; h.mod = true; z.after = s.text; z.at = s.at; z.len = s.len; z.put = s.put; } else { z.why = whyNot(r.re, b); } return z; }); x.s = hit ? 'changed' : 'nomatch'; if (hit && x.lines.every(function (z) { return z.after === undefined || z.after === z.before; })) { x.same = true; } return x;
+    }
+    function one(r, x) {
+      var L, i, got; if (r.error) { x.s = 'refused'; return; } var no = fits(r, m, opt.reinvite); if (no) { x.s = 'other'; x.why = no; return; }
+      if (r.kind === 'peer') {
+        if (!peer) { x.s = 'peer'; x.why = 'I need the message from the other side to fill this variable. Paste it below, or the variable stays empty.'; vars[r.v] = ''; where[r.v] = r; x.value = ''; return; }
+        var pl = r.peer === 'sdp' ? sections(peer.sdp.map(function (l) { return { t: l + '\r' }; })).filter(function (l) { return l.sec.n === r.mline && l.t.indexOf(r.prefix) === 0; }).map(function (l) { return l.t; }) : r.header === 'SIP-Req-URI' ? (peer.method ? [peer.start.replace(/^\S+\s+/, '').replace(/\s+SIP\/2\.0$/, '')] : []) : r.header === 'SIP-StatusLine' ? (peer.code ? [peer.start] : []) : find(peer, r.header);
+        if (!pl.length) { x.s = 'noheader'; x.why = 'The message from the other side has no ' + r.header + '.'; if (vars[r.v] === undefined) { vars[r.v] = ''; } return; } got = setVar(r, pl[0]); x.lines = [{ before: pl[0], at: got && got.at, len: got && got.len, why: got ? null : whyNot(r.re, pl[0]) }]; x.s = got ? 'copied' : 'nomatch'; x.value = got ? got.value : ''; if (!got && /^[A-Za-z\-]+: /.test(r.from)) { x.named = true; } return;
+      }
+      if (r.kind === 'sdp') {
+        if (!S.length) { x.s = 'noheader'; x.why = 'This message has no SDP.'; return; } L = sdpHits(r, S);
+        if (r.action === 'add') {
+          var want = r.name === 'mline-index' ? function (c) { return c.n === r.mline; } : /^(Audio|Video)-/.test(r.name) ? function (c) { return c.media === r.name.slice(0, 5).toLowerCase(); } : function (c) { return c.n === 0; }, last = -1; S.forEach(function (l, k) { if (want(l.sec)) { last = k; } });
+          if (last < 0) { x.s = 'noheader'; x.why = r.name === 'mline-index' ? 'The SDP has no `m=` line number ' + r.mline + '.' : 'The SDP has no ' + r.name.slice(0, 5).toLowerCase() + ' part.'; return; }
+          var t = r.name === 'mline-index' ? parts(r.text).map(function (p) { return p.s !== undefined ? p.s : p.v ? vars[p.v] || '' : p.amp ? '&' : '\\' + p.g; }).join('') : r.text.replace(/\\"/g, '"'); S.splice(last + 1, 0, { t: t + '\r', sec: S[last].sec, fresh: true, add: true }); x.s = 'added'; x.text = t; return;
+        }
+        if (!L.length) { x.s = 'noheader'; x.why = S.some(function (l) { return l.fresh && (r.name === 'mline-index' ? l.t.indexOf(r.prefix) === 0 : true); }) && r.from && S.some(function (l) { return l.fresh && !r.re.error && r.re.re.test(l.t); }) ? 'The line exists only because an earlier rule added it. Rules cannot reach SDP lines that this profile adds.' : r.mline && /^m=/.test(r.prefix || '') ? 'The `m=` line cannot be reached with `mline-index`. Use `Audio-Media` or `Video-Media`.' : 'The SDP has no such line.'; return; }
+        if (r.action === 'remove') { L.forEach(function (l) { S.splice(S.indexOf(l), 1); }); x.s = 'removed'; x.lines = L.map(function (l) { return { before: l.t }; }); return; }
+        if (r.action === 'copy') { got = setVar(r, L[0].t); x.lines = [{ before: L[0].t, at: got && got.at, len: got && got.len, why: got ? null : whyNot(r.re, L[0].t) }]; x.s = got ? 'copied' : 'nomatch'; x.value = got ? got.value : undefined; return; }
+        change(r, x, L); if (x.s === 'nomatch' && !r.re.error && S.some(function (l) { return l.fresh && r.re.re.test(l.t); })) { x.fresh = true; } S = S.filter(function (l) { return l.t.replace(/[\r\n]/g, '') !== ''; }); return;
+      }
+      // SIP headers
+      if (r.action === 'add') { var tx = r.text.replace(/\\"/g, '"'); x.dup = H.filter(function (h) { return names(h.t) === r.header.toLowerCase(); }).length; H.push({ t: tx, add: true }); x.s = 'added'; x.text = tx; return; }
+      L = r.header === 'SIP-Req-URI' || r.header === 'SIP-StatusLine' ? [start] : H.filter(function (h) { return names(h.t) === r.header.toLowerCase(); });
+      if (!L.length) { x.s = 'noheader'; x.why = 'This message has no ' + r.header + ' header.'; if (start.t.indexOf('INVITE') === 0 && !opt.inbound && TIP[r.header]) { x.tip = TIP[r.header]; } var later = r.action === 'remove' ? null : act.slice(act.indexOf(r) + 1).filter(function (q) { return !q.error && q.kind === 'sip' && q.action === 'add' && q.header.toLowerCase() === r.header.toLowerCase(); })[0]; if (later) { x.later = later; } else if (SHORT_OF(r.header) && H.some(function (h) { return names(h.t) === SHORT_OF(r.header); })) { x.short = SHORT_OF(r.header); } return; }
+      if (r.action === 'remove') { H = H.filter(function (h) { return L.indexOf(h) < 0; }); x.s = 'removed'; x.lines = L.map(function (h) { return { before: h.t }; }); return; }
+      if (r.action === 'copy') { got = setVar(r, L[0].t); x.lines = [{ before: L[0].t, at: got && got.at, len: got && got.len, why: got ? null : whyNot(r.re, L[0].t) }]; x.s = got ? 'copied' : 'nomatch'; x.value = got ? got.value : undefined; x.more = L.length - 1; x.kept = !got ? vars[r.v] : undefined; return; }
+      var nm = L.map(function (h) { return names(h.t); }); change(r, x, L); H = H.filter(function (h) { return !/^:?\s*$/.test(h.t); }); L.forEach(function (h, k) { if (H.indexOf(h) >= 0 && names(h.t) !== nm[k]) { H.splice(H.indexOf(h), 1); H.push(h); } }); // a header with a new name moves to the end
+    }
+    function used(r) { return (r.rp || []).concat(r.kind === 'sdp' && r.name === 'mline-index' && r.text ? parts(r.text) : []).filter(function (p) { return p.v; }).map(function (p) { return p.v; }); }
+    function pass(kind) { act.forEach(function (r) { var sdp = r.kind === 'sdp' || (r.kind === 'peer' && r.peer === 'sdp'); if (r.error ? kind !== 'sip' : sdp !== (kind === 'sdp')) { return; } var x = add(r, { empty: r.error ? [] : used(r).filter(function (v) { return !vars[v]; }), sdp: sdp }); one(r, x); }); }
+    pass('sdp'); var body = S.map(function (l) { return l.t; }), len = body.reduce(function (a, l) { return a + bytes(l) + 1; }, 0), touched = tr.some(function (x) { return x.sdp && /changed|added|removed/.test(x.s); });
+    if (touched) { H.forEach(function (h) { if (names(h.t) === 'content-length') { h.t = h.t.replace(/\d+/, String(len)); h.auto = h.t !== h.was; } }); }
+    pass('sip'); tr.sort(function (a, b) { return act.indexOf(a.rule) - act.indexOf(b.rule); });
+    var res = { start: start.t, head: H.map(function (h) { return h.t; }).join('\r\n').split(/\r\n|\n/), sdp: S.map(function (l) { return l.t; }), way: m.way }; res.sdpRaw = res.sdp; res.sdp = res.sdp.join('\n').split('\n').map(function (l) { return l.replace(/\r$/, ''); }); if (!S.length) { res.sdp = []; }
+    if (m.head.join('\n') === res.head.join('\n')) { res.head = m.head.slice(); }
+    return { before: m, after: res, trace: tr, vars: vars, where: where, warn: health(m, res, tr, S, opt.inbound), len: len, merged: H.some(function (h) { return h.merged; }) };
+  }
+  function SHORT_OF(h) { return Object.keys(SHORT).filter(function (k) { return SHORT[k].toLowerCase() === h.toLowerCase(); })[0]; }
+  function bytes(s) { return unescape(encodeURIComponent(s)).length; }
+
+  /* ---------- is the result still a good SIP message? ---------- */
+  function health(b, a, tr, S, inbound) {
+    var W = [], had = {}; function w(level, title, why) { W.push({ level: level, title: title, why: why }); }
+    b.head.forEach(function (l) { had[l] = 1; }); function all(m, n) { return m.head.filter(function (l) { return headName(l).toLowerCase() === n.toLowerCase(); }); }
+    a.head.forEach(function (l) { if (had[l]) { return; } var n = headName(l); if (l === '') { w('bad', 'An empty line stands between the headers', 'The far end reads everything after it as the body, so the headers below it are lost.'); } else if (!n) { w('bad', 'A line is no longer a header: `' + cut(l) + '`', 'A header needs a name and a colon. `.*` takes the whole line, name included, so write the name again in the new text.'); } else if (/\\[uU]\d\d/.test(l)) { w('bad', 'The variable name itself is in the message: `' + cut(l) + '`', 'The router does not fill `\\u01` in an `add` line. Add the header with a placeholder such as `TEXT`, then use `modify "TEXT" "\\u01"`.'); }
+      if (/<sips?:@/.test(l) || /:\s*sips?:@/.test(l)) { w('bad', 'An address has no user part: `' + cut(l) + '`', 'A variable or group was empty when the rule ran.'); } if ((l.match(/</g) || []).length !== (l.match(/>/g) || []).length) { w('bad', 'The `<` and `>` signs do not pair up: `' + cut(l) + '`', 'A pattern such as `sip:.*` also took the `>`. Stop earlier, for example with `[^>]*`.'); } if ((l.replace(/\\"/g, '').match(/"/g) || []).length % 2) { w('bad', 'A quote is open: `' + cut(l) + '`', 'The display name needs a quote on both sides.'); } });
+    ['From', 'To', 'Via', 'Call-ID', 'CSeq'].concat(b.method === 'INVITE' || b.code === '200' ? ['Contact'] : []).forEach(function (n) { if (all(b, n).length && !all(a, n).length && !(SHORT_OF(n) && all(a, SHORT_OF(n)).length)) { w('bad', n + ' is gone', n === 'Contact' ? 'An INVITE and its 200 OK need this header. The far end sends its next messages to this address.' : 'Every SIP message needs this header. The far end will refuse the message or ignore it.'); } });
+    if (!/^(?:[A-Z]+ \S+ SIP\/2\.0|SIP\/2\.0 \d{3} .*)$/.test(a.start)) { w('bad', 'The first line is broken: `' + cut(a.start) + '`', 'It must read `INVITE sip:number@host SIP/2.0`, or `SIP/2.0 200 OK` for a response.'); }
+    ['From', 'To'].forEach(function (n) { var x = (all(b, n)[0] || ''), y = (all(a, n)[0] || ''), t = /;\s*tag=([^;\s]+)/i; if (t.test(x) && y && (!t.test(y) || t.exec(x)[1] !== t.exec(y)[1])) { w('bad', 'The tag of ' + n + ' changed', 'Both sides use the tag to find the call. Without it the answer matches no call. Stop your pattern at the `>`.'); } });
+    ['From', 'To', 'Call-ID', 'CSeq', 'Max-Forwards', 'Contact', 'Content-Type', 'Content-Length', 'User-Agent', 'Session-Expires', 'P-Asserted-Identity'].forEach(function (n) { var x = all(a, n).length; if (x > 1 && x > all(b, n).length) { w(n === 'P-Asserted-Identity' ? 'warn' : 'bad', n + ' is there ' + x + ' times', '`add` never looks whether the header exists. Use `modify`, or `remove` first and then `add`.'); } });
+    if (tr.some(function (x) { return x.rule.header === 'Content-Length' && /changed|removed/.test(x.s); })) { w('bad', 'A rule changes Content-Length', 'The router counts the length itself after SDP changes. Your value replaces the right one, and the far end cuts off the SDP or waits for more.'); }
+    S.forEach(function (l) { var t = l.t.replace(/\r$/, ''); if (!/\r$/.test(l.t) && l.was !== undefined) { w('warn', 'An SDP line lost its line end: `' + cut(t) + '`', 'Each SDP line ends with a hidden carriage return. `.*` takes it too. Most systems accept the line, strict ones do not. Match only the part you change.'); } if (t.indexOf('\r') >= 0 && !/\r\n/.test(t)) { w('bad', 'There is a carriage return inside an SDP line: `' + cut(shown(t)) + '`', 'In SDP rules `$` stands behind the hidden line end. Match the last visible text instead.'); } if (l.t && !/^[a-z]=/.test(t)) { w('bad', 'This SDP line has no type: `' + cut(shown(t)) + '`', 'An SDP line starts with one letter and `=`.'); } });
+    function who(l) { return (/sips?:([^@>;]*)@/i.exec(l || '') || [])[1] || ''; } var fb = who(all(b, 'From')[0]), fa = who(all(a, 'From')[0]), em = !inbound && /^INVITE sips?:\+?(9?911|9?988|112|999|000)@/i.exec(a.start);
+    var other = ['From', 'P-Asserted-Identity', 'Diversion'].filter(function (n) { var x = who(all(b, n)[0]).replace(/\D/g, '').slice(-7), y = who(all(a, n)[0]).replace(/\D/g, '').slice(-7); return x.length > 2 && x !== y; });
+    if (!inbound && !em && /^INVITE /.test(a.start) && other.length) { w('warn', 'Does this dial-peer also send emergency calls?', 'Then they leave with the new number in ' + other.join(' and ') + ' too. The call center uses it to find the caller and to call back. Give emergency calls a dial-peer of their own, without this profile. The caller must be a full number that rings the phone, not only an extension.'); }
+    var shows = function (m) { return (all(m, 'From')[0] || '').replace(/^From:/i, '').replace(/@[^>;]*/, '').replace(/<sips?:[\d.:]+/i, '').replace(/>?;.*$/, ''); }; if (!/\d{3}/.test(fb) && (/\d{3}/.test(fa) || (/\d{7}/.test(shows(a)) && !/\d{7}/.test(shows(b)))) && !b.code && (/anonymous|restricted/i.test(all(b, 'From')[0] || '') || all(b, 'Privacy').some(function (l) { return !/^Privacy:\s*none\s*$/i.test(l); }))) { w('warn', 'This caller wanted to stay hidden', 'The rules put the real number into From. Do not show it to users when the message says `Privacy: id`.'); }
+    if (!inbound && !b.code && ['From', 'P-Asserted-Identity', 'Diversion'].some(function (n) { return /^\+\d{8,}$/.test(who(all(b, n)[0])) && /^\d{8,}$/.test(who(all(a, n)[0])); })) { w('info', 'The number has no plus sign any more', 'Some providers want `+1` and ten digits, others only the ten digits. The guide of your provider tells you which.'); }
+    if (em && other.length) { w('bad', 'This is an emergency call, and its caller number changes', 'The call center uses that number to find the caller and to call back. Send emergency calls through a dial-peer without this profile. The caller must be a full number that rings the phone, not only an extension.'); }
+    if (!inbound && !b.code && fb !== fa && /anonymous/i.test(fa) && /\d{3}/.test(fb)) { var seenIn = ['Contact', 'P-Asserted-Identity', 'Remote-Party-ID', 'P-Preferred-Identity', 'Diversion'].filter(function (n) { return all(a, n).some(function (l) { return l.indexOf(fb) >= 0; }); }), ask = all(a, 'Privacy').length; if (seenIn.length) { w(ask && seenIn.join() === 'P-Asserted-Identity' ? 'info' : 'warn', 'The real number is still in ' + seenIn.join(' and '), ask ? '`Privacy` asks the provider to take P-Asserted-Identity out. It does not speak for the other headers.' : 'Without a `Privacy: id` header the provider may show it. On the dial-peer, `voice-class sip asserted-id pai` and `voice-class sip privacy id` together hide From and Contact and add that header.'); } }
+    if (b.code && /^SIP\/2\.0 (\d+)/.test(a.start) && RegExp.$1 !== b.code) { var rs = all(a, 'Reason').filter(function (l) { return /cause=\d+/.test(l); })[0]; if (rs) { w('info', 'The Reason header still says ' + /cause=\d+/.exec(rs)[0], 'The far end gets the new code with the old cause. Some systems look at the cause.'); } }
+    a.head.forEach(function (l) { if (!had[l] && l.length > 300) { w('info', headName(l) + ' has ' + l.length + ' characters now', 'Cisco writes that a header of more than 300 characters is not changed. My routers did it, up to 461 characters on 17.15.6. Older releases may not.'); } });
+    if (inbound && !b.code && all(b, 'From')[0] && all(a, 'From')[0] && all(b, 'From')[0] !== all(a, 'From')[0]) { w('info', 'CUBE answers with the changed From', 'In my test the 100 Trying and the 200 OK went back with the new number in From. Most systems compare only the tag. A strict one may not accept the answer.'); }
+    a.head.forEach(function (l) { if (!had[l] && l.indexOf('\r') >= 0) { w('bad', 'A hidden line end came along from the SDP: `' + cut(shown(l)) + '`', '`(.*)` in an SDP copy also takes the carriage return. Copy only what you need, for example `([0-9.]+)`.'); } });
+    var secs = {}; S.forEach(function (l) { var k = l.sec.n; if (/^b=/.test(l.t) && l.add && secs[k]) { w('warn', '`' + cut(l.t.replace(/\r$/, '')) + '` stands behind the `a=` lines', 'The router adds a line at the end of its part. SDP wants `b=` before `a=`, and strict systems refuse the other order.'); } if (/^a=/.test(l.t)) { secs[k] = 1; } });
+    return W;
+  }
+  function cut(s) { s = String(s); return s.length > 90 ? s.slice(0, 88) + '\u2026' : s; }
+
+  /* ---------- what is risky in a rule, whatever the message ---------- */
+  // what a rule does to the request line of one kind of message. The pattern may hold the method name itself: "INVITE sip:(.*)@" never fits a CANCEL
+  function plain(t, m) { return String(t).replace(new RegExp('^\\^?' + m + ' (?=sips?)', 'i'), ''); }
+  var VERB = /\b(INVITE|CANCEL|ACK|BYE|OPTIONS|REGISTER|PRACK|UPDATE|REFER|NOTIFY|SUBSCRIBE|INFO|MESSAGE)\b/g;
+  function onLine(r, m) { var n = (r.from || '').match(VERB); if (r.error || r.dir !== 'request' || r.kind !== 'sip' || r.header !== 'SIP-Req-URI' || r.action !== 'modify' || !(r.method === 'ANY' || r.method === m) || (n && n.indexOf(m) < 0)) { return null; } return plain(r.from, m).replace(VERB, 'METHOD') + '\n' + plain(r.to, m).replace(VERB, 'METHOD'); }
+  // is there a rule that makes the same change in the CANCEL?
+  function heard(r, list) { var k = onLine(r, 'INVITE'); return k === null || (list || []).some(function (x) { return onLine(x, 'CANCEL') === k; }); }
+  function forCancel(r) { var f = function (t) { return t.replace(/\bINVITE\b/g, 'CANCEL'); }; return line(r, { from: f(r.from), to: f(r.to) }).replace(/request (ANY|INVITE)/, 'request CANCEL'); }
+  function lint(r, way, list) {
+    var W = [], p = r.from, t; function w(level, title, why, fix) { W.push({ level: level, title: title, why: why, fix: fix }); } if (r.error) { return W; }
+    function put(x) { return line(r, { from: x }); }
+    if (r.open) { w('warn', 'A quote is not closed', 'The router adds it at the end of the line, so the text may be longer than you think.'); }
+    if (p !== undefined) {
+      var f = p, had = false; if (/^\/.*\/$/.test(p) && p.length > 2) { w('bad', 'The slashes are part of the pattern', 'Slashes belong to translation rules. Here the router looks for real `/` signs.', line(r, { from: p.slice(1, -1), to: r.to !== undefined ? r.to.replace(/^\/(.*)\/$/, '$1') : undefined })); }
+      if (/\\d|\\w|\\s|\\b|\\D|\\S|\\W/.test(f)) { t = /\\([dwsbDSW])/.exec(f)[1]; f = f.replace(/\\d/g, '[0-9]').replace(/\\w/g, '[A-Za-z0-9_]').replace(/\\s/g, ' ').replace(/\\S/g, '[^ ]').replace(/\\D/g, '[^0-9]'); w('bad', '`\\' + t + '` means the letter ' + t, 'IOS does not know these short forms. It takes the rule without a word and then looks for the letter.', f !== p ? put(f) : undefined); had = true; }
+      if (/[^\\]\{\d+(?:,\d*)?\}|^\{/.test(f)) { f = f.replace(/(\[[^\]]*\]|\\?.)\{(\d+)\}/g, function (z, a, n) { return +n && +n <= 16 ? new Array(+n + 1).join(a) : z; }).replace(/(\[[^\]]*\]|\\?.)\{1,\}/g, '$1+').replace(/(\[[^\]]*\]|\\?.)\{0,\}/g, '$1*'); w('bad', '`{ }` does not count', 'IOS looks for the brackets and the digits themselves.', f !== p && !had ? put(f) : undefined); had = true; }
+      if (/[^\\][*+]\?/.test(f)) { f = f.replace(/\.([*+])\?(\)*)(\\?[^\\()[*+?$|])/g, function (z, s, b, a) { return '[^' + a.replace('\\', '') + ']' + s + b + a; }); w('bad', 'There is no lazy `*?` in IOS', 'The router keeps the rule, and it never matches.', f !== p && !had ? put(f) : undefined); had = true; }
+      if (/\(\?[:=!<]/.test(f)) { f = f.replace(/\(\?:/g, '('); w('bad', '`(?` groups do not work', 'IOS knows only plain `( )` groups.', f !== p && !/\(\?/.test(f) ? put(f) : undefined); had = true; }
+      if (/\[\[:\w+:\]\]/.test(f)) { f = f.replace(/\[\[:digit:\]\]/g, '[0-9]').replace(/\[\[:alpha:\]\]/g, '[A-Za-z]').replace(/\[\[:alnum:\]\]/g, '[A-Za-z0-9]').replace(/\[\[:space:\]\]/g, ' '); w('bad', 'Names such as `[[:digit:]]` do not work', 'IOS reads them as a list of letters.', f !== p ? put(f) : undefined); had = true; }
+      if (/\\\(.*\\\)/.test(p) && (/\\[1-9]/.test(r.to || '') || r.action === 'copy')) { w('bad', '`\\(` and `\\)` are real brackets here', 'In a SIP profile a group is written with plain `( )`. It is the other way round in a voice translation rule.', put(p.replace(/\\\(/g, '(').replace(/\\\)/g, ')'))); had = true; }
+      if (/(sips?|tel):\+/i.test(p)) { w('bad', 'The plus sign needs a backslash', '`+` means "one or more of the sign before it", here of the colon. For the plus of a number write `\\+`.', put(p.replace(/((?:sips?|tel):)\+/gi, '$1\\+'))); had = true; }
+      if (r.re.error && !had) { w('bad', 'This pattern never matches', r.re.error.why + ' The router takes the rule without a word.', undefined); if (r.re.error.fix) { W[W.length - 1].why += ' ' + r.re.error.fix; } }
+      if (!r.re.error && /(^|[^\\])_/.test(p.replace(/\[[^\]]*\]/g, ''))) { w('warn', '`_` is a special sign', 'As in BGP patterns, `_` also fits a space, a comma, a brace and the start or end of the line. For a real underscore write `\\_`.', put(p.replace(/(^|[^\\])_/g, '$1\\_'))); }
+      if (/\\u\d\d/i.test(p)) { w('bad', 'A variable does not work in the pattern', 'The router looks for the letter u and the digits. Variables work in the new text of `modify` only.'); }
+      if (r.kind === 'sdp' && /[^\\]\$$|^\$$/.test(p)) { w('bad', '`$` does not work in SDP rules', 'Each SDP line ends with a hidden carriage return, and `$` stands behind it. ' + (p === '$' ? 'Match the last visible text instead.' : 'Leave the `$` out.'), p.length > 1 ? put(p.slice(0, -1)) : undefined); }
+      if (r.kind === 'sdp' && r.action === 'copy' && /\(\.[*+]\)$/.test(p)) { w('bad', 'The variable gets a hidden line end', '`(.*)` at the end of an SDP copy also takes the carriage return. Where you use the variable, the message breaks.', /IP4/.test(p) ? put(p.replace(/\(\.[*+]\)$/, '([0-9.]+)')) : put(p.replace(/\(\.[*+]\)$/, '([^ ]+) ').trim().replace(/\(\[\^ \]\+\)$/, '([A-Za-z0-9./]+)'))); }
+      if (r.kind === 'sip' && /^(Session-Expires|Min-SE)$/.test(r.header) && /^\^?(Session-Expires|Min-SE): \S/i.test(p)) { w('warn', 'CUBE writes two spaces after this name', 'My routers send `' + r.header + ':  1800` with two spaces, so a pattern with one space misses.', line(r, { from: p.replace(/^\^?[\w\-]+: +/, ''), to: r.to !== undefined ? r.to.replace(/^[\w\-]+: +/, '') : undefined })); }
+      if (r.action === 'copy' && !r.re.error && !r.re.groups) { w('bad', 'The copy has no group', 'The variable takes the text between `( )`. Without brackets it stays empty.', put(p + '')); W[W.length - 1].fix = undefined; }
+      if (r.action === 'copy' && r.re.groups > 1) { w('warn', 'Only the first group is copied', 'The variable gets what the first `( )` holds. The other groups are not used.'); }
+      if (r.kind === 'peer' && r.peer === 'sip' && new RegExp('^\\^?' + r.header + ':', 'i').test(p)) { w('bad', 'A peer header has no name in front', 'For `peer-header` the router compares only the value, without `' + r.header + ':`.', put(p.replace(/^\^?[\w\-]+: */, ''))); }
+      if (r.kind === 'peer' && r.header === 'SIP-Req-URI' && /^\^?(INVITE|\.\*INVITE)/i.test(p)) { w('bad', 'The peer request line has no method', 'It is only `sip:number@host:port`.', put(p.replace(/^\^?INVITE /i, ''))); }
+    }
+    if (way !== 'in' && r.dir === 'request' && r.method === 'INVITE' && r.kind === 'sip' && r.action === 'modify' && /^(From|To|P-Asserted-Identity|Diversion)$/.test(r.header) && !r.re.error) { var hid = r.header === 'From' && /anonymous/i.test(r.to || ''); w(hid ? 'warn' : 'info', hid ? 'Hold and hang-up still show the real number' : 'Only the first INVITE changes', (r.header === 'Diversion' ? 'In my lab the INVITE for hold had the old text. ' : 'In my lab the ACK, the hold INVITE, the CANCEL and the BYE of the same call left with the old text. ') + (hid ? 'Use `ANY`.' : /^P-|^Div/.test(r.header) ? 'So the provider sees the old number again when the call goes on hold. `ANY` avoids that.' : 'A CANCEL should carry the same addresses as its INVITE. If your provider is strict, use `ANY`.'), W.some(function (x) { return x.level === 'bad'; }) || /\\u\d\d/i.test(r.to || '') ? undefined : line(r).replace('request INVITE', 'request ANY')); }
+    if (way !== 'in' && r.dir === 'request' && r.kind === 'sip' && r.action === 'modify' && r.header === 'SIP-Req-URI' && !r.re.error) {
+      var l1 = line(r).replace(/request (ANY|INVITE)/, 'request INVITE'), top = (list || [r]).reduce(function (z, x) { return Math.max(z, x.tag || 0); }, 0), l2 = forCancel(r).replace(/^rule \d+/, 'rule ' + (top + 1)), two = l1 + '\n' + l2, canc = heard(r, list);
+      if (r.method === 'ANY') { w('warn', '`ANY` also changes the request line inside the call', 'The ACK, the BYE and the hold INVITE must go to the address that the far end gave in its Contact. If you change it, a strict far end may ignore them. Use one rule for INVITE and the same rule for CANCEL.', two); }
+      else if (r.method === 'INVITE' && !canc) { w('info', 'The CANCEL needs the same rule', 'When the caller hangs up while it rings, CUBE sends a CANCEL. Its request line should be the same as in the INVITE. Add this rule once more for CANCEL. Do not use `ANY` here.', two); }
+    }
+    if (r.dir === 'request' && r.method === 'ANY' && r.action === 'modify' && /^(To|From)$/.test(r.header) && p === '>' && /^;[^>]*>$/.test(r.to || '')) { w('warn', 'It may be added twice', 'The answer of the far end brings the changed ' + r.header + ' back, and the next message gets the text a second time. Fit only an address without a `;`.', line(r, { from: '<(sip:[^;>]*)>', to: '<\\1' + r.to })); }
+    if (r.to !== undefined) {
+      r.rp.forEach(function (x) { if (x.g > 0 && !r.re.error) { if (x.g > r.re.groups) { w('warn', '`\\' + x.g + '` is always empty', 'The pattern has ' + (r.re.groups ? 'only ' + r.re.groups + ' group' + (r.re.groups > 1 ? 's' : '') : 'no group in brackets') + '.'); } else if (r.re.dead[x.g]) { w('warn', '`\\' + x.g + '` is empty on the router', 'Its group is repeated with `*` or `+`. Put the sign inside the brackets, for example `([0-9]*)`.'); } } if (x.amp) { w('info', '`&` means "all that matched"', 'For a real `&` write `\\&`.', line(r, { to: r.to.replace(/(^|[^\\])&/g, '$1\\&') })); } });
+      if (/\$[1-9]/.test(r.to)) { w('bad', 'IOS writes a group as `\\1`, not `$1`', 'The router puts the `$1` into the message as it stands.', line(r, { to: r.to.replace(/\$([1-9])/g, '\\$1') })); } if (/\\n|\\r/.test(r.to)) { w('bad', '`\\r\\n` stays as text', 'Write a new line as `\\x0D\\x0A`.', line(r, { to: r.to.replace(/\\r/g, '\\x0D').replace(/\\n/g, '\\x0A') })); }
+      if (r.kind === 'sip' && !/SIP-/.test(r.header) && /^\^?\.\*\$?$/.test(p) && r.to && !/^[\w\-]+ *:/.test(r.to)) { w('bad', '`.*` also takes the header name', 'The rule sees the whole line, for example `' + r.header + ': \u2026`. Write the name again in the new text.', line(r, { to: r.name === r.header || !REAL[r.name] ? r.header + ': ' + r.to : r.header + ': ' + r.to })); }
+    }
+    if (r.action === 'add' && r.kind === 'sip') { if (/\\u\d\d/i.test(r.text)) { var h = r.text.replace(/\\u\d\d/gi, 'TEXT'), v = /\\u\d\d/i.exec(r.text)[0]; w('bad', '`add` does not fill variables', 'The far end would see `' + v + '` as text. Add a placeholder first, then change it.', head(r) + ' add "' + h + '"\n' + head(r) + ' modify "TEXT" "' + v + '"'); } var n = headName(r.text); if (!n) { w('bad', 'The new line has no header name', 'The router adds the text exactly as you write it. Start it with `' + r.header + ': `.', head(r) + ' add "' + r.header + ': ' + r.text + '"'); } else if (n.toLowerCase() !== r.header.toLowerCase()) { w('warn', 'The rule says ' + r.header + ' but the text says ' + n, 'The router does not compare them. It sends the text.'); } }
+    if (r.action === 'add' && r.kind === 'sdp' && r.name !== 'mline-index' && /\\u\d\d/i.test(r.text)) { w('bad', '`' + r.name + ' add` does not fill variables', 'Use the `mline-index` form. It fills them.', (r.tag !== null ? 'rule ' + r.tag + ' ' : '') + way(r) + ' sdp-header mline-index ' + (/^Audio|^Video/.test(r.name) ? 1 : 0) + ' ' + r.text.split(':')[0] + ' add "' + r.text + '"'); }
+    if (r.dir === 'request' && r.method === 'ANY' && r.action === 'modify' && /^(From|To)$/.test(r.header) === false && r.header === 'SIP-Req-URI' && /INVITE/.test(p || '')) { w('info', 'The pattern names INVITE, the rule says ANY', 'It can only match an INVITE.'); }
+    return W;
+  }
+  // a rule that would match if the number had no plus sign: the same rule with a list that has the plus too, or null. It is offered only when it matches this line
+  function mend(r, text) {
+    if (r.error || r.from === undefined || r.re.error || !/(sips?|tel):\+/i.test(text) || r.re.re.exec(text)) { return null; } var p = r.from.replace(/((?:sips?|tel):\(?)\[0-9\]/i, '$1[0-9+]'), q; if (p === r.from) { p = r.from.replace(/((?:sips?|tel):\(?)([1-9]\d{2,})/i, '$1\\+$2'); } if (p === r.from) { return null; }
+    q = rule(line(r, { from: p })); return !q.error && !q.re.error && q.re.re.exec(text) ? line(r, { from: p }) : null;
+  }
+  function near(n, list) { // a header name that looks like another one
+    var a = n.toLowerCase(), best = null, bd = 4; list.forEach(function (x) { var b = x.toLowerCase(), D = [], i, j; if (a === b) { bd = -1; best = null; } if (bd < 0 || Math.abs(a.length - b.length) > 3) { return; } for (i = 0; i <= a.length; i++) { D[i] = [i]; for (j = 1; j <= b.length; j++) { D[i][j] = i ? Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } } if (D[a.length][b.length] < bd) { bd = D[a.length][b.length]; best = x; } }); return bd > 0 && bd < Math.min(4, a.length / 2) ? best : null;
+  }
+  function way(r) { return r.dir === 'request' ? 'request ' + r.method : 'response ' + r.code + (r.forMethod ? ' method ' + r.forMethod : ''); }
+  function head(r) { return (r.tag !== null ? 'rule ' + r.tag + ' ' : '') + way(r) + ' ' + (r.kind === 'peer' ? 'peer-header ' + r.peer : r.kind + '-header') + ' ' + (r.name === 'mline-index' ? 'mline-index ' + r.mline + ' ' + r.prefix : r.name); }
+  function un(s) { return s.replace(/\\[\s\S]|"/g, function (z) { return z === '"' ? '\\"' : z; }).replace(/\r/g, '\\x0D').replace(/\n/g, '\\x0A').replace(/\\\?/g, '\\x5C\\x3F').replace(/\?/g, '\\x3F'); }
+  function line(r, x) { x = x || {}; if (r.error) { return r.raw; } var h = head(r); if (r.action === 'remove') { return h + ' remove'; } if (r.action === 'add') { return h + ' add "' + un(x.text !== undefined ? x.text : r.text) + '"'; } var f = un(x.from !== undefined ? x.from : r.from); return r.action === 'copy' ? h + ' copy "' + f + '" u' + r.v : h + ' modify "' + f + '" "' + un(x.to !== undefined ? x.to : r.to) + '"'; }
+  // in words
+  function words(r) {
+    if (r.error) { return ''; } var w = r.dir === 'request' ? { ANY: 'In every request', INVITE: 'In the first INVITE', REINVITE: 'In each re-INVITE' }[r.method] || 'In each ' + r.method : r.code === 'ANY' ? 'In every response' : 'In each ' + r.code + ' response', h = r.kind === 'peer' ? 'the ' + r.header + ' of the other call side' : r.name === 'mline-index' ? 'SDP lines that start with ' + r.prefix : r.kind === 'sdp' ? 'the SDP ' + r.name : { 'SIP-Req-URI': 'the request line', 'SIP-StatusLine': 'the status line' }[r.header] || r.header; if (r.forMethod) { w += ' to ' + r.forMethod; }
+    return w + (r.action === 'add' ? ', add a line' : r.action === 'remove' ? ', remove ' + h : r.action === 'copy' ? ', keep a part of ' + h + ' as u' + r.v : ', change ' + h) + '.';
+  }
+
+  /* ---------- is the profile used at all? ---------- */
+  function uses(P, id, dir) {
+    var W = [], A = P.attached.filter(function (a) { return a.id === id; }), prof = P.profiles.filter(function (x) { return x.id === id; })[0] || { rules: [] }, any = P.peers.length || P.voip || P.attached.length || Object.keys(P.tenants).length; function w(level, title, why, fix) { W.push({ level: level, title: title, why: why, fix: fix }); }
+    if (any && !A.length) { w('bad', 'Nothing uses profile ' + id, 'A profile does nothing until a dial-peer, a tenant or `voice service voip` points to it.', 'dial-peer voice N voip\n voice-class sip profiles ' + id); }
+    if (A.some(function (a) { return a.way === 'in'; }) && P.voip && !P.inbound) { w('bad', 'The switch for inbound profiles is missing', 'Without `sip-profiles inbound` the router ignores every inbound profile and says nothing.', 'voice service voip\n sip\n  sip-profiles inbound'); } else if (A.some(function (a) { return a.way === 'in'; }) && !P.voip) { w('info', 'Check the switch for inbound profiles', 'An inbound profile works only when `sip-profiles inbound` stands under `voice service voip`, `sip`.', 'show running-config | include sip-profiles inbound'); }
+    A.forEach(function (a) {
+      if (a.tenant) { P.peers.filter(function (d) { return d.tenant === a.tenant && d[a.way === 'in' ? 'pin' : 'pout'] && d[a.way === 'in' ? 'pin' : 'pout'] !== id; }).forEach(function (d) { w('warn', 'Dial-peer ' + d.tag + ' does not use this profile', 'It has its own profile ' + d[a.way === 'in' ? 'pin' : 'pout'] + ', and that one replaces the profile of tenant ' + a.tenant + '. The two are never added together.'); }); }
+      if (a.global) { P.peers.filter(function (d) { var k = a.way === 'in' ? 'pin' : 'pout', t = P.tenants[d.tenant] || {}; return (d[k] && d[k] !== id) || (!d[k] && t[k] && t[k] !== id); }).forEach(function (d) { w('warn', 'Dial-peer ' + d.tag + ' does not use this global profile', 'A profile on the dial-peer or its tenant replaces the global one. They are never added together.'); }); }
+      if (a.peer && a.peer.keep && a.peer.keep !== 'plain' && a.way === 'out' && prof.rules.some(function (r) { return !r.error && r.dir === 'request' && /^(OPTIONS|ANY)$/.test(r.method); })) { var k = P.keep[a.peer.keep]; if (!k || !k.pout) { w('info', 'The OPTIONS pings of dial-peer ' + a.peer.tag + ' stay unchanged', 'It uses `options-keepalive profile ' + a.peer.keep + '`. Those pings take their SIP profile from the keepalive class, not from the dial-peer.', 'voice class sip-options-keepalive ' + a.peer.keep + '\n sip-profiles ' + id); } }
+    });
+    function uri(r, m) { return !r.error && r.dir === 'request' && r.kind === 'sip' && r.header === 'SIP-Req-URI' && r.action === 'modify' && m.test(r.method); }
+    var lone = dir === 'in' ? prof.rules.filter(function (r) { return !heard(r, prof.rules); }) : [];
+    if (lone.length) {
+      var last = prof.rules.reduce(function (z, x) { return Math.max(z, x.tag || 0); }, 0), vs = lone.map(function (r) { return r.to || ''; }).join(' ').match(/\\u\d\d/gi) || []; vs = vs.map(function (v) { return +v.slice(2); });
+      w('bad', 'A caller who hangs up early is not heard', 'The rule changes the request line of the INVITE, but not of the CANCEL. The two no longer belong together. In my lab CUBE answered the CANCEL with 481, and the phone rang on. Use `ANY` for all rules of this change.', prof.rules.filter(function (r) { return lone.indexOf(r) >= 0 || (!r.error && r.action === 'copy' && r.method === 'INVITE' && vs.indexOf(+r.v) >= 0); }).map(function (r) { var t = r.header === 'SIP-Req-URI', p = t ? plain(r.from, 'INVITE') : r.from, any = line(r, r.to === undefined ? { from: p } : { from: p, to: t ? plain(r.to, 'INVITE') : r.to }).replace(/request (INVITE|ANY)/, 'request ANY'); return /\bINVITE\b/.test(p) && !/\bCANCEL\b/.test(p) && r.action === 'modify' ? line(r).replace(/request ANY/, 'request INVITE') + '\n' + forCancel(r).replace(/^rule \d+ /, 'rule ' + (++last) + ' ') : any; }).join('\n'));
+    }
+    if (dir !== 'in') {
+      var good = prof.rules.filter(function (r) { return !r.error && r.dir === 'request'; }), hole = good.filter(function (r) { return r.action === 'modify' && r.kind === 'sip' && /^(ANY|REINVITE|UPDATE|BYE)$/.test(r.method) && (r.to || '').match(/\\u\d\d/gi); }).filter(function (r) { return r.to.match(/\\u\d\d/gi).some(function (v) { var c = good.filter(function (x) { return x.action === 'copy' && +x.v === +v.slice(2); }); return c.length && c.every(function (x) { return x.method === 'INVITE'; }); }); })[0];
+      if (hole) { w('warn', 'The number is empty in incoming calls', 'The variable is filled only by the first INVITE that CUBE sends. If this dial-peer also takes calls, that INVITE never leaves on this side. In my lab CUBE then put a call on hold with `<sip:@...>`. ' + (good.some(function (r) { return r.kind === 'peer'; }) ? 'Use this profile only on a dial-peer that only sends calls out.' : 'Use `ANY` in the copy rules too, or use the profile only where calls go out.')); }
+    }
+    if (prof.rules.some(function (r) { return !r.error && r.kind === 'peer'; })) { var need = prof.rules.filter(function (r) { return !r.error && r.kind === 'peer' && r.peer === 'sip'; }).map(function (r) { return r.name; }).filter(function (x, i, z) { return z.indexOf(x) === i; }), lists = P.peers.filter(function (d) { return d.list; }), have = lists.some(function (d) { return need.every(function (n) { return (P.lists[d.list] || []).some(function (h) { return h.toLowerCase() === n.toLowerCase(); }); }); }); if (!have) { w(any ? 'bad' : 'info', 'The copy list for `peer-header` is missing', 'The router keeps a header of the incoming call only when the **incoming** dial-peer has a copy list with its name. Without it the variable is empty.'.replace(/\*\*/g, ''), 'voice class sip-copylist 1\n' + (need.length ? need : ['X-Header']).map(function (n) { return ' sip-header ' + n; }).join('\n') + '\n!\ndial-peer voice IN voip\n voice-class sip copy-list 1'); } }
+    return { list: A, warn: W };
+  }
+  // the commands to put a profile on a router, and to take it off again
+  function config(f, o) {
+    o = o || {}; var id = o.id || f.id, L = ['voice class sip-profiles ' + id], n = 0, tagged = f.rules.some(function (r) { return !r.error && r.tag !== null; }); f.rules.forEach(function (r) { if (r.error) { return; } var t = line(r).replace(/^rule \d+ /, ''); n += 1; L.push(' rule ' + (tagged && r.tag !== null ? r.tag : n) + ' ' + t); });
+    // places: where the paste uses this profile now, or the dial-peer the user names. The way back restores what was there before
+    var peer = o.peer || '200', inb = o.way === 'in', word = inb ? ' inbound' : '', at = (o.at || []).filter(function (x) { return x.way === (inb ? 'in' : 'out'); }), PL = at.length ? at.map(function (x) { return { x: x, old: f.id }; }) : [{ x: { peer: { tag: peer } }, old: o.prev }];
+    function set(p, v) { var x = p.x, c = (v ? '' : 'no ') + (x.peer ? 'voice-class sip profiles ' : 'sip-profiles ') + (v || id) + word; return x.peer ? 'dial-peer voice ' + x.peer.tag + ' voip\n ' + c : x.tenant ? 'voice class tenant ' + x.tenant + '\n ' + c : x.keep ? 'voice class sip-options-keepalive ' + x.keep + '\n ' + c.replace(' inbound', '') : 'voice service voip\n sip\n  ' + c; }
+    var same = at.length && id === f.id, tags = PL.filter(function (p) { return p.x.peer; }).map(function (p) { return p.x.peer.tag; });
+    return { on: L.join('\n') + '\n!' + (inb ? '\nvoice service voip\n sip\n  sip-profiles inbound\n!' : '') + (same ? '' : '\n' + PL.map(function (p) { return set(p, id); }).join('\n!\n')), off: same ? '' : PL.map(function (p) { return set(p, p.old && p.old !== id ? p.old : ''); }).join('\n!\n') + '\n!\nno voice class sip-profiles ' + id + (inb ? '\n!\n! The switch works for the whole router. If you turned it on only for this profile:\n! voice service voip\n!  sip\n!   no sip-profiles inbound' : ''), same: same, check: 'show running-config | section sip-profiles ' + id + (tags.length ? '\nshow dial-peer voice ' + tags[0] + ' | include profile' : '') + '\ndebug voice translation\ndebug ccsip messages' };
+  }
+  /* ---------- ready rules. Each one ran on a real CUBE exactly as it is built here ---------- */
+  function rx(s) { return String(s).trim().replace(/[\\^$.*+?()[\]|_]/g, '\\$&').replace(/"/g, '\\"'); } // text for a pattern
+  function tx(s) { return String(s).trim().replace(/\\/g, '\\\\').replace(/&/g, '\\&').replace(/"/g, '\\"'); } // text for a replacement
+  function num(s) { return String(s).trim().replace(/[^\d+*#]/g, ''); }
+  var I = 'request INVITE sip-header ', Y = 'request ANY sip-header ', RECIPES = [
+    { id: 'domain', group: 'Addresses', title: 'Show a domain name instead of the IP address of CUBE', way: 'out', f: [['Domain', 'sip.example.com', 'host']], make: function (d) { return ['request ANY sip-header From modify "@.*>" "@' + d + '>"', 'request ANY sip-header P-Asserted-Identity modify "@.*>" "@' + d + '>"', 'request ANY sip-header Diversion modify "@.*>" "@' + d + '>"']; }, note: 'From, P-Asserted-Identity and Diversion. The call routing does not change, because the request line stays as it is.' },
+    { id: 'contact', group: 'Addresses', title: 'Show a domain name in Contact', way: 'out', f: [['Name of your CUBE', 'sbc.example.com', 'host']], make: function (d) { return ['request ANY sip-header Contact modify "@.*:" "@' + d + ':"', 'response ANY sip-header Contact modify "@.*:" "@' + d + ':"']; }, note: 'The provider sends later messages to this name, so it must find your CUBE through DNS.' },
+    { id: 'nat', group: 'Addresses', title: 'Show the public address when CUBE is behind NAT', way: 'out', f: [['Inside address', '192.0.2.10', 'ip'], ['Public address', '203.0.113.10', 'ip']], make: function (a, b) { var L = []; a = rx(a); ['request', 'response'].forEach(function (w) { L.push(w + ' ANY sip-header Contact modify "' + a + '" "' + b + '"', w + ' ANY sdp-header Connection-Info modify "' + a + '" "' + b + '"', w + ' ANY sdp-header Audio-Connection-Info modify "' + a + '" "' + b + '"'); }); L.splice(3, 0, 'request ANY sip-header Via modify "' + a + '" "' + b + '"'); return L; }, note: 'The SDP has the address in two places, one for the call and one for the audio. Both need a rule. The firewall must still forward SIP and RTP to CUBE.' },
+    { id: 'options', group: 'Addresses', title: 'Show a domain name in OPTIONS pings', way: 'keep', f: [['Name of your CUBE', 'sbc.example.com', 'host']], make: function (d) { return ['request OPTIONS sip-header From modify "sip:.*>" "sip:' + d + '>"', 'request OPTIONS sip-header Contact modify "sip:[0-9.]+" "sip:' + d + '"']; }, note: 'In a ping CUBE writes no user part, only `<sip:address>`. A rule that looks for `@` never matches here.' },
+    { id: 'pai', group: 'Caller ID', title: 'Send your main number as P-Asserted-Identity', way: 'out', f: [['Main number', '+12025550199', 'num']], make: function (n) { return [Y + 'P-Asserted-Identity modify "sip:.*@" "sip:' + n + '@"']; }, note: 'From keeps the real caller. `ANY` is there because CUBE writes this header into later messages too, for example on hold. Emergency calls get the main number as well. Use a dial-peer of its own for them.' },
+    { id: 'paifwd', group: 'Caller ID', title: 'Forwarded calls: put the Diversion number into P-Asserted-Identity', way: 'out', f: [], make: function () { return [Y + 'P-Asserted-Identity copy "sip:(.*)@" u01', Y + 'Diversion copy "sip:(.*)@" u01', Y + 'P-Asserted-Identity modify "sip:.*@" "sip:\\u01@"']; }, note: 'The first rule is the safety net. A call that was not forwarded has no Diversion, so u01 keeps its own number. Without that rule the address would be empty. `ANY` keeps the number the same when the call goes on hold. Only the BYE has the old number again, because it has no Diversion.' },
+    { id: 'div', group: 'Caller ID', title: 'Add a Diversion header with your own number', way: 'out', f: [['Your number', '+12025550100', 'num'], ['Domain or address', 'sip.example.com', 'host']], make: function (n, d) { return [Y + 'Diversion remove', I + 'Diversion add "Diversion: <sip:' + n + '@' + d + '>;reason=unconditional"']; }, note: 'Every call through this dial-peer gets the header, forwarded or not. The first rule prevents a second Diversion line. It says `ANY`, because CUBE sends the old Diversion again when a forwarded call goes on hold.' },
+    { id: 'hide', group: 'Caller ID', title: 'Hide the caller (the CUBE command is better)', way: 'out', f: [], make: function () { return [Y + 'From modify "From: .*>" "From: \\"Anonymous\\" <sip:anonymous@anonymous.invalid>"', Y + 'Contact modify "sip:.*@" "sip:anonymous@"', Y + 'Privacy remove', Y + 'Privacy add "Privacy: id"']; }, note: 'The built-in way is better: `voice-class sip asserted-id pai` and `voice-class sip privacy id` on the dial-peer. These rules change only what CUBE asks, not what it answers: when the far end hung up, the 200 OK of CUBE showed the real number in To. The real number is still in P-Asserted-Identity, and in Diversion if the call was forwarded. `Privacy: id` asks the provider to take P-Asserted-Identity out. Keep emergency calls on a dial-peer without it.' },
+    { id: 'phone', group: 'Caller ID', title: 'Add user=phone', way: 'out', f: [], make: function () { return [I + 'SIP-Req-URI modify "(sip:[^; ]*) SIP/2.0" "\\1;user=phone SIP/2.0"', 'request CANCEL sip-header SIP-Req-URI modify "(sip:[^; ]*) SIP/2.0" "\\1;user=phone SIP/2.0"', Y + 'To modify "<(sip:[^;>]*)>" "<\\1;user=phone>"', Y + 'From modify "<(sip:[^;>]*)>" "<\\1;user=phone>"']; }, note: 'The request line gets one rule for INVITE and one for CANCEL, because the two must be the same. Do not use `ANY` there: inside a call the request line is the own address of the far end. The patterns fit only an address without a `;`, so nothing is added twice.' },
+    { id: 'add', group: 'Any header', title: 'Add a header', way: 'out', f: [['Header', 'X-Site', 'name'], ['Text', 'Branch 7', 'text']], make: function (n, t) { return [I + n + ' add "' + n + ': ' + tx(t).replace(/\\\\/g, '\\').replace(/\\&/g, '&') + '"']; }, note: 'The router adds it even when the header is already there. In that case use `modify`.' },
+    { id: 'remove', group: 'Any header', title: 'Remove a header', way: 'out', f: [['Header', 'Cisco-Guid', 'name']], make: function (n) { return ['request ANY sip-header ' + n + ' remove']; }, note: '' },
+    { id: 'rel', group: 'Any header', title: 'Stop offering 100rel (PRACK)', way: 'out', f: [], make: function () { return [I + 'Supported modify "100rel," ""']; }, note: 'IOS has a command for this too: `rel1xx disable` under `voice service voip`, `sip`. Use the command when it is for all calls.' },
+    { id: 'hold', group: 'Audio (SDP)', title: 'Send sendrecv on hold', way: 'out', f: [['Change this', 'inactive', 'hold']], make: function (h) { return ['request REINVITE sdp-header Audio-Attribute modify "a=' + h + '" "a=sendrecv"']; }, note: 'Hold comes in a later INVITE, so the rule needs `REINVITE`. A rule with `INVITE` never sees it. Use it only if the provider asks for it: the far end keeps sending audio. Test hold and resume.' },
+    { id: 'ptime', group: 'Audio (SDP)', title: 'Change the packet time (text only)', way: 'out', f: [['Milliseconds', '30', 'dig']], make: function (n) { return ['request ANY sdp-header Audio-Attribute modify "ptime:[0-9]+" "ptime:' + n + '"', 'response ANY sdp-header Audio-Attribute modify "ptime:[0-9]+" "ptime:' + n + '"']; }, note: 'This changes the text only. The packets of CUBE keep their size, which the codec settings decide.' },
+    { id: 'code', group: 'Responses', title: 'Change a response code', way: 'out', resp: true, f: [['From', '503', 'code'], ['To', '486 Busy Here', 'status']], make: function (a, b) { return ['response ' + a + ' sip-header SIP-StatusLine modify "' + a + ' .*" "' + tx(b) + '"']; }, note: 'The caller gets the new code. If CUBE itself shall act on the new code, for example to try the next dial-peer, use an inbound profile on the outgoing dial-peer. Be careful with a busy code such as 486: the phone system may stop there and not try a backup trunk.' },
+    { id: 'did', group: 'Incoming calls', title: 'The provider sends the dialed number only in To', way: 'in', f: [], make: function () { return [Y + 'SIP-Req-URI copy "sip:(.*)@" u01', Y + 'To copy "sip:(.*)@" u01', Y + 'SIP-Req-URI modify "sip:.*@" "sip:\\u01@"']; }, note: 'CUBE routes on the request line. The first rule is the safety net for a To without `sip:`. `ANY` is important: with `INVITE` CUBE refuses the CANCEL of a caller who hangs up early, and the phone rings on. After the change CUBE looks for the incoming dial-peer again, with the new number. The sender decides what stands in To, so make sure that such a call can reach only your own phones, never the provider again.' }
+  ];
+  return { recipes: RECIPES, rx: rx, tx: tx, fits: fits, num: num, compile: compile, parts: parts, sub: sub, whyNot: whyNot, rule: rule, parse: parse, messages: messages, run: run, lint: lint, uses: uses, line: line, words: words, config: config, text: text, shown: shown, headName: headName, near: near, mend: mend, head: head, cut: cut, SIPH: SIPH, SDPH: SDPH, METHODS: METHODS, CODES: CODES };
+}));
+/* shared page helpers. Everything is built with textContent, so pasted text can never run as code. */
+var TK = (function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var P = {
+    ok: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.6-1.6 2.4 2.4 5-5 1.6 1.6z', bad: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 12.6-1.6 1.6L12 13.6l-2.6 2.6-1.6-1.6 2.6-2.6-2.6-2.6 1.6-1.6 2.6 2.6 2.6-2.6 1.6 1.6-2.6 2.6z',
+    warn: 'M12 2.5 1.5 21h21L12 2.5zm1.1 15.6h-2.2v-2.2h2.2v2.2zm0-3.8h-2.2V9.2h2.2v5.1z', info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.1 15h-2.2v-6.4h2.2V17zm0-8.4h-2.2V6.4h2.2v2.2z', wait: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4 13.4-1.2 1.4-4-3.2V6.6h1.9v6l3.3 2.8z', lock: 'M12 1.8a5 5 0 0 0-5 5V9H5.5v12.2h13V9H17V6.8a5 5 0 0 0-5-5zm-3 7.2V6.8a3 3 0 0 1 6 0V9H9z' };
+  P.fail = P.bad; P.cause = P.bad;
+  function h(tag, a) {
+    var e = document.createElement(tag), i, k;
+    if (a) { for (k in a) { if (k === 'text') { e.textContent = a[k]; } else if (k === 'on') { for (i in a.on) { e.addEventListener(i, a.on[i]); } } else if (a[k] !== null && a[k] !== undefined && a[k] !== false) { e.setAttribute(k === 'cls' ? 'class' : k, a[k] === true ? '' : a[k]); } } }
+    for (i = 2; i < arguments.length; i++) { add(e, arguments[i]); } return e;
+  }
+  function add(e, c) { if (c === null || c === undefined || c === false || c === '') { return; } if (Array.isArray(c)) { c.forEach(function (x) { add(e, x); }); return; } e.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c))); }
+  function s(tag, a) { var e = document.createElementNS(NS, tag), k, i; for (k in a) { if (k === 'text') { e.textContent = a[k]; } else { e.setAttribute(k, a[k]); } } for (i = 2; i < arguments.length; i++) { if (arguments[i]) { e.appendChild(arguments[i]); } } return e; }
+  function icon(n) { return s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: P[n] || P.info, fill: 'currentColor' })); }
+  // commands inside sentences: `text in backticks` becomes code
+  function rich(t) { return String(t || '').split(/(`[^`]+`)/).map(function (x) { return x[0] === '`' && x.length > 2 ? h('code', { text: x.slice(1, -1) }) : x; }); }
+  function copyBtn(get, label) { var b = h('button', { type: 'button', cls: 'sm', text: label || 'Copy' }); b.addEventListener('click', function () { var t = typeof get === 'function' ? get() : get; function ok() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label || 'Copy'; }, 1500); } if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(ok, old); } else { old(); } function old() { var x = h('textarea', { cls: 'tk-sr' }); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); ok(); } catch (e) { b.textContent = 'Press Ctrl+C'; } x.remove(); } }); return b; }
+  function verdict(level, title, text, extra) { return h('div', { cls: 'tk-v lv-' + level, role: 'status' }, icon(level), h('div', { style: 'min-width:0;flex:1' }, h('h3', { text: title }), text ? h('p', null, rich(text)) : null, extra)); }
+  function row(level, title, text, extra) { return h('li', { cls: 'lv-' + level }, icon(level), h('div', null, h('strong', { text: title }), text ? h('p', null, rich(text)) : null, extra)); }
+  function card(title, sub) { var c = h('section', { cls: 'tk-c' }, h('h3', { text: title }), sub ? h('p', { cls: 'tk-sub', text: sub }) : null), i; for (i = 2; i < arguments.length; i++) { add(c, arguments[i]); } return c; }
+  function tag(level, text) { return h('span', { cls: 'tk-tag lv-' + level, text: text }); }
+  function clear(e) { while (e.firstChild) { e.removeChild(e.firstChild); } return e; }
+  // wires a textarea: paste and drop run at once, typing runs after a pause
+  function input(box, run, opt) {
+    opt = opt || {}; var t = null; function soon(ms) { clearTimeout(t); t = setTimeout(run, ms); }
+    box.addEventListener('paste', function () { soon(30); }); box.addEventListener('input', function () { soon(450); });
+    ['dragover', 'dragenter'].forEach(function (n) { box.addEventListener(n, function (e) { e.preventDefault(); box.classList.add('drop'); }); });
+    ['dragleave', 'drop'].forEach(function (n) { box.addEventListener(n, function () { box.classList.remove('drop'); }); });
+    box.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (!f) { return; } e.preventDefault(); file(f); });
+    function file(f) { if (f.size > (opt.max || 3e7)) { opt.big && opt.big(f); return; } if (opt.bytes) { f.arrayBuffer().then(function (b) { opt.bytes(new Uint8Array(b), f); }); } else { f.text().then(function (x) { box.value = x; run(); }); } }
+    return file;
+  }
+  // a Paste button: reads the clipboard when the browser allows it, otherwise it puts the cursor in the box
+  function pasteBtn(box, run, label) { var b = h('button', { type: 'button', text: label || 'Paste' }); b.addEventListener('click', function () { function hand() { box.focus(); box.select(); b.textContent = 'Press Ctrl+V'; setTimeout(function () { b.textContent = label || 'Paste'; }, 2500); } if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { if (t) { box.value = t; run(); } else { hand(); } }, hand); } else { hand(); } }); return b; }
+  function files(list, box, run, add) { var a = [].slice.call(list), n = a.length, out = []; if (!n) { return; } a.forEach(function (f, i) { f.text().then(function (x) { out[i] = x.replace(/\s+$/, ''); if (!--n) { box.value = (add && box.value.trim() ? box.value.replace(/\s+$/, '') + '\n' : '') + out.join('\n'); run(); } }); }); }
+  function save(name, text, type) { var u = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' })), l = h('a', { href: u, download: name }); document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
+  function saveBtn(name, get, label, type) { return h('button', { type: 'button', cls: 'sm', text: label, on: { click: function () { save(name, get(), type); } } }); }
+  // the copy button stands above the text, so it never hides a command
+  function code(text, label, extra) { return h('div', { cls: 'tk-code' }, h('div', { cls: 'tk-codebar' }, copyBtn(function () { return text; }, label || 'Copy'), extra || null), h('pre', { cls: 'tk-raw', text: text })); }
+  // tables: Excel gets text cells, so a phone number keeps its plus sign and its zeros
+  function esc(v) { return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clean(v) { return String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''); }
+  function isNum(v) { return typeof v === 'number'; }
+  function copyTable(get, label) {
+    var b = h('button', { type: 'button', cls: 'sm', text: label || 'Copy for Excel' }); function done(ok) { b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(function () { b.textContent = label || 'Copy for Excel'; }, 1600); }
+    b.addEventListener('click', function () {
+      var R = get(), tsv = R.map(function (r) { return r.map(function (v) { return clean(v).replace(/[\t\r\n]+/g, ' '); }).join('\t'); }).join('\r\n'), html = '<html><head><meta charset="utf-8"><style>td,th{white-space:nowrap}</style></head><body><table>' + R.map(function (r, i) { return '<tr>' + r.map(function (v) { return (i ? '<td' : '<th') + (isNum(v) ? '' : ' style="mso-number-format:\'\\@\'"') + '>' + esc(clean(v)) + (i ? '</td>' : '</th>'); }).join('') + '</tr>'; }).join('') + '</table></body></html>';
+      function plain() { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(tsv).then(function () { done(true); }, function () { old(); }); } else { old(); } }
+      function old() { var t = h('textarea', { style: 'position:fixed;left:-99rem' }); t.value = tsv; document.body.appendChild(t); t.select(); var k = false; try { k = document.execCommand('copy'); } catch (e) { k = false; } t.remove(); done(k); }
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) { try { navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([tsv], { type: 'text/plain' }) })]).then(function () { done(true); }, plain); return; } catch (e) { plain(); return; } } plain();
+    }); return b;
+  }
+  function xlsx(R, sheet) { // a small, uncompressed workbook. Text cells are text, numbers are numbers
+    var enc = new TextEncoder(), T = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) { c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; } T[n] = c >>> 0; }
+    function crc(b) { var x = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) { x = T[(x ^ b[i]) & 255] ^ (x >>> 8); } return (x ^ 0xFFFFFFFF) >>> 0; }
+    function col(i) { var o = ''; i++; while (i) { o = String.fromCharCode(65 + (i - 1) % 26) + o; i = Math.floor((i - 1) / 26); } return o; }
+    var W = (R[0] || []).map(function (v, i) { return Math.min(60, Math.max(8, R.slice(0, 200).reduce(function (m, r) { return Math.max(m, String(r[i] === undefined || r[i] === null ? '' : r[i]).length); }, 0) + 2)); });
+    var rows = R.map(function (r, y) { return '<row r="' + (y + 1) + '">' + r.map(function (v, x) { var ref = col(x) + (y + 1); return isNum(v) ? '<c r="' + ref + '"><v>' + v + '</v></c>' : '<c r="' + ref + '" t="inlineStr"' + (y ? '' : ' s="1"') + '><is><t xml:space="preserve">' + esc(clean(v)) + '</t></is></c>'; }).join('') + '</row>'; }).join('');
+    var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', M = 'http://schemas.openxmlformats.org/', F = [
+      ['[Content_Types].xml', X + '<Types xmlns="' + M + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels', X + '<Relationships xmlns="' + M + 'package/2006/relationships"><Relationship Id="rId1" Type="' + M + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml', X + '<workbook xmlns="' + M + 'spreadsheetml/2006/main" xmlns:r="' + M + 'officeDocument/2006/relationships"><sheets><sheet name="' + esc(sheet || 'Report') + '" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels', X + '<Relationships xmlns="' + M + 'package/2006/relationships"><Relationship Id="rId1" Type="' + M + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + M + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml', X + '<styleSheet xmlns="' + M + 'spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>'],
+      ['xl/worksheets/sheet1.xml', X + '<worksheet xmlns="' + M + 'spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' + W.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' + rows + '</sheetData></worksheet>']];
+    var out = [], dir = [], pos = 0; function le(v, b) { var a = []; while (b--) { a.push(v & 255); v = v >>> 8; } return a; } function push(a) { var u = a instanceof Uint8Array ? a : new Uint8Array(a); out.push(u); pos += u.length; }
+    F.forEach(function (f) { var nm = enc.encode(f[0]), d = enc.encode(f[1]), s = crc(d), at = pos, head = [].concat(le(20, 2), le(0x0800, 2), le(0, 2), le(0, 2), le(0x5A21, 2), le(s, 4), le(d.length, 4), le(d.length, 4), le(nm.length, 2), le(0, 2)); push([0x50, 0x4B, 3, 4].concat(head)); push(nm); push(d); dir.push([nm, head, at]); });
+    var start = pos; dir.forEach(function (x) { push([0x50, 0x4B, 1, 2].concat(le(20, 2), x[1], le(0, 2), le(0, 2), le(0, 2), le(0, 4), le(x[2], 4))); push(x[0]); }); var len = pos - start; push([0x50, 0x4B, 5, 6].concat(le(0, 2), le(0, 2), le(dir.length, 2), le(dir.length, 2), le(len, 4), le(start, 4), le(0, 2)));
+    return new Blob(out, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  function saveBlob(name, blob) { var u = URL.createObjectURL(blob), l = h('a', { href: u, download: name }); document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
+  function excelBtn(name, get, label) { return h('button', { type: 'button', cls: 'sm', text: label || 'Save as Excel file', on: { click: function () { saveBlob(name, xlsx(get())); } } }); }
+  function csv(R) { return '\ufeff' + R.map(function (r) { return r.map(function (v) { v = clean(v); if (/^[=@]/.test(v)) { v = "'" + v; } return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n'); }
+  // bring the answer into view after a button press, but not while somebody types
+  function reveal(e) { if (!e || !e.firstChild) { return; } var t = e.getBoundingClientRect().top; if (t > window.innerHeight * 0.55 || t < 0) { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  // redraw a part of the page and put the keyboard back where it was. Elements are found again by data-k
+  function keep(fn) { var a = document.activeElement, k = a && a.getAttribute && a.getAttribute('data-k'), y = window.pageYOffset, p = null; try { p = a && a.selectionStart; } catch (e) { p = null; } fn(); if (k) { var b = document.querySelector('[data-k="' + k.replace(/"/g, '') + '"]'); if (b && b !== document.activeElement) { b.focus({ preventScroll: true }); if (p !== null && p !== undefined && b.setSelectionRange) { try { b.setSelectionRange(p, p); } catch (e) { /* not a text field */ } } } window.scrollTo(window.pageXOffset, y); } }
+  function guard(out, fn) { return function () { try { fn.apply(null, arguments); } catch (e) { clear(out); out.appendChild(verdict('bad', 'I could not read this text', 'Something in it surprised me, so I show nothing rather than something wrong. Check that you pasted the complete text. (' + String(e && e.message || e).slice(0, 120) + ')')); } }; }
+  function lock(e) { e.appendChild(icon('lock')); e.appendChild(document.createTextNode('Stays in your browser. Nothing is uploaded.')); }
+  return { copyTable: copyTable, excelBtn: excelBtn, xlsx: xlsx, csv: csv, reveal: reveal, keep: keep, guard: guard, pasteBtn: pasteBtn, files: files, save: save, saveBtn: saveBtn, code: code, lock: lock, h: h, s: s, add: add, icon: icon, rich: rich, copyBtn: copyBtn, verdict: verdict, row: row, card: card, tag: tag, clear: clear, input: input };
+}());
+var PROF_EX={"out":"INVITE sip:+14155550188@198.51.100.20:5060 SIP/2.0\nVia: SIP/2.0/UDP 192.0.2.10:5060;branch=z9hG4bKC4103C\nFrom: <sip:+12025550100@192.0.2.10>;tag=1311CE-15EC\nTo: <sip:+14155550188@198.51.100.20>\nDate: Thu, 24 Dec 2026 07:03:43 GMT\nCall-ID: FD6E2BA9-FE9E11F1-83F6F1CF-7F738635@192.0.2.10\nSupported: 100rel,timer,resource-priority,replaces\nMin-SE:  1800\nCisco-Guid: 0642676480-0523312491-0000000134-0503425216\nUser-Agent: Cisco-SIPGateway/IOS-17.12.5a\nAllow: INVITE, OPTIONS, BYE, CANCEL, ACK, PRACK, UPDATE, REFER, SUBSCRIBE, NOTIFY, INFO, REGISTER\n\nCSeq: 101 INVITE\nTimestamp: 1798095823\nContact: <sip:+12025550100@192.0.2.10:5060>\nExpires: 60\nAllow-Events: telephone-event\nMax-Forwards: 68\nP-Asserted-Identity: <sip:+12025550100@192.0.2.10>\nSession-ID: 60b688310cb3f1033e202028aa203893;remote=00000000000000000000000000000000\nSession-Expires:  1800\nContent-Type: application/sdp\nContent-Disposition: session;handling=required\nContent-Length: 249\n\nv=0\no=CiscoSystemsSIP-GW-UserAgent 8437 9991 IN IP4 192.0.2.10\ns=SIP Call\nc=IN IP4 192.0.2.10\nt=0 0\nm=audio 8538 RTP/AVP 0 101\nc=IN IP4 192.0.2.10\na=rtpmap:0 PCMU/8000\na=rtpmap:101 telephone-event/8000\na=fmtp:101 0-16\na=ptime:20","hold":"INVITE sip:+14155550188@198.51.100.20 SIP/2.0\nVia: SIP/2.0/UDP 192.0.2.10:5060;branch=z9hG4bK1EC1FA\nP-Asserted-Identity: <sip:+12025550100@192.0.2.10>\nFrom: <sip:+12025550100@192.0.2.10>;tag=2683D0-16A3\nTo: <sip:+14155550188@198.51.100.20>;tag=5d909079\nDate: Thu, 24 Dec 2026 07:24:58 GMT\nCall-ID: F50398D9-FEA111F1-89F3F1CF-7F738635@192.0.2.10\nSupported: 100rel,timer,resource-priority,replaces\nMin-SE:  1800\nCisco-Guid: 4110453625-4271968753-2311123407-2138277429\nUser-Agent: Cisco-SIPGateway/IOS-17.12.5a\nAllow: INVITE, OPTIONS, BYE, CANCEL, ACK, PRACK, UPDATE, REFER, SUBSCRIBE, NOTIFY, INFO, REGISTER\nCSeq: 102 INVITE\nMax-Forwards: 70\nTimestamp: 1798097098\nContact: <sip:+12025550100@192.0.2.10:5060>\nExpires: 60\nAllow-Events: telephone-event\nSession-ID: a5b977309c9d57d9b7c4e8a594eddeb4;remote=8487e98de2c05caabb716341e65e91c3\nSession-Expires:  1800;refresher=uac\nContent-Type: application/sdp\nContent-Length: 258\n\nv=0\no=CiscoSystemsSIP-GW-UserAgent 4563 7567 IN IP4 192.0.2.10\ns=SIP Call\nc=IN IP4 192.0.2.10\nt=0 0\nm=audio 9356 RTP/AVP 0 101\nc=IN IP4 192.0.2.10\na=rtpmap:0 PCMU/8000\na=rtpmap:101 telephone-event/8000\na=fmtp:101 0-15\na=ptime:20\na=inactive","did":"INVITE sip:trunk01@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/UDP 198.51.100.20:5060;branch=z9hG4bK9f2e05e2c2\nMax-Forwards: 70\nFrom: \"Pat\" <sip:+14155550188@198.51.100.20>;tag=86ac02d0\nTo: <sip:+12025550199@192.0.2.10>\nCall-ID: 0496b6b2662f@198.51.100.20\nCSeq: 1 INVITE\nContact: <sip:+14155550188@198.51.100.20:5060>\nContent-Type: application/sdp\nContent-Length: 187\n\nv=0\no=- 1 1 IN IP4 198.51.100.20\ns=-\nc=IN IP4 198.51.100.20\nt=0 0\nm=audio 40000 RTP/AVP 0 101\na=rtpmap:0 PCMU/8000\na=rtpmap:101 telephone-event/8000\na=fmtp:101 0-15\na=ptime:20\na=sendrecv"};
+(function () {
+  'use strict';
+  var h = TK.h, S = SipProf, $ = function (i) { return document.getElementById('sp-' + i); }, box = $('in'), msg = $('msg'), out = $('out'); if (!box) { return; }
+  var OUT = PROF_EX.out, EX = [
+    ['The provider wants a domain name', 'voice class sip-profiles 100\n rule 1 request ANY sip-header From modify "@.*>" "@sip.example.com>"\n rule 2 request ANY sip-header P-Asserted-Identity modify "sip:.*>" "sip:+12025550199@sip.example.com>"', OUT],
+    ['A profile with common mistakes', 'voice class sip-profiles 200\n request INVITE sip-header From modify "sip:+1(.*)@" "sip:\\1@"\n request INVITE sip-header P-Asserted-Identity modify "sip:\\+1\\d+@" "sip:+12025550199@"\n request INVITE sip-header From copy "sip:(.*)@" u01\n request INVITE sip-header Diversion add "Diversion: <sip:\\u01@192.0.2.10>;reason=unconditional"\n request INVITE sip-header Contact modify ".*" "<sip:+12025550199@sbc.example.com>"\n request INVITE sip-header Session-Expires modify "Session-Expires: 1800" "Session-Expires: 900"\n request INVITE sip-header Allow remove\n request INVITE sdp-header Audio-Attribute modify "a=ptime:20$" "a=ptime:30"\n request INVITE sdp-header Audio-Attribute modify "a=inactive" "a=sendrecv"\n request INVITE sip-header P-Asserted-Id modify "<(.*)>" "<$1>"', OUT],
+    ['Forwarded call: copy a number into another header', 'voice class sip-profiles 300\n rule 1 request ANY sip-header P-Asserted-Identity copy "sip:(.*)@" u01\n rule 2 request ANY sip-header Diversion copy "sip:(.*)@" u01\n rule 3 request ANY sip-header P-Asserted-Identity modify "sip:.*@" "sip:\\u01@"', OUT.replace(/(P-Asserted-Identity: .*\n)/, '$1Diversion: <sip:+12025550123@192.0.2.10>;privacy=off;reason=unconditional;screen=no\n')],
+    ['Hold: the rule needs REINVITE', 'voice class sip-profiles 400\n rule 1 request INVITE sdp-header Audio-Attribute modify "a=inactive" "a=sendrecv"\n rule 2 request REINVITE sdp-header Audio-Attribute modify "a=inactive" "a=sendrecv"', PROF_EX.hold],
+    ['Incoming call: the number is only in To', 'voice service voip\n sip\n!\nvoice class sip-profiles 500\n rule 1 request ANY sip-header SIP-Req-URI copy "sip:(.*)@" u01\n rule 2 request ANY sip-header To copy "sip:(.*)@" u01\n rule 3 request ANY sip-header SIP-Req-URI modify "sip:.*@" "sip:\\u01@"\n!\ndial-peer voice 100 voip\n description From the provider\n session protocol sipv2\n incoming uri via 1\n voice-class sip profiles 500 inbound', PROF_EX.did]
+  ];
+  var raw = run; run = TK.guard(out, run);
+  var P = null, cur = null, M = [], full = false, chosen = { prof: null, msg: null, way: null };
+  function opt(sel, list, val) { TK.clear(sel); list.forEach(function (x) { sel.appendChild(h('option', { value: x[0], text: x[1] })); }); if (val !== undefined && val !== null) { sel.value = val; } }
+  function seg(t, at, len, c) { if (at === undefined || at === null || at < 0) { return h('span', { cls: 'tk-seg sp-l', text: S.shown(t.replace(/\r$/, '')) }); } var a = t.slice(0, at), b = t.slice(at, at + len), z = t.slice(at + len).replace(/\r$/, ''); return h('span', { cls: 'tk-seg sp-l' }, a ? h('span', { cls: 'c', text: S.shown(a) }) : null, h('i', { cls: c, text: S.shown(b) || '\u2205' }), z ? h('span', { cls: 'c', text: S.shown(z) }) : null); }
+  function n(k, one, many) { return k + ' ' + (k === 1 ? one : many || one + 's'); }
+
+  /* ---------- the two messages side by side, line by line ---------- */
+  function diff(a, b) {
+    var m = a.length, k = b.length, T = [], i, j, o = []; for (i = m; i >= 0; i--) { T[i] = []; for (j = k; j >= 0; j--) { T[i][j] = i === m || j === k ? 0 : a[i] === b[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]); } }
+    i = j = 0; while (i < m || j < k) { if (i < m && j < k && a[i] === b[j]) { o.push([' ', a[i]]); i++; j++; } else if (i < m && (j === k || T[i + 1][j] >= T[i][j + 1])) { o.push(['-', a[i++]]); } else { o.push(['+', b[j++]]); } }
+    // a removed line and the new line for the same header belong together
+    var r = [], q, d, p; for (i = 0; i < o.length; i++) { if (o[i][0] === ' ') { r.push(o[i]); continue; } d = []; p = []; while (i < o.length && o[i][0] !== ' ') { (o[i][0] === '-' ? d : p).push(o[i][1]); i++; } i--; d.forEach(function (x) { q = p.filter(function (y) { return key(y) === key(x); })[0]; r.push(['-', x, q]); if (q !== undefined) { p.splice(p.indexOf(q), 1); r.push(['+', q, x]); } }); p.forEach(function (x) { r.push(['+', x]); }); } return r;
+  }
+  function key(l) { return /^[a-z]=/.test(l) ? l.slice(0, 4) : S.headName(l) || l.split(' ')[0]; }
+  function mark(x, other, c) { if (other === undefined) { return h('i', { cls: c, text: S.shown(x) || ' ' }); } var i = 0, e = 0; while (i < x.length && x[i] === other[i]) { i++; } while (e < x.length - i && e < other.length - i && x[x.length - 1 - e] === other[other.length - 1 - e]) { e++; } return [S.shown(x.slice(0, i)), x.slice(i, x.length - e) ? h('i', { cls: c, text: S.shown(x.slice(i, x.length - e)) }) : null, S.shown(x.slice(x.length - e))]; }
+  function lines(m) { return [m.start].concat(m.head, m.sdp.length ? [''].concat(m.sdp) : []); }
+  function compare(r) {
+    var D = diff(lines(r.before), lines(r.after)), any = D.some(function (x) { return x[0] !== ' '; }), pre = h('div', { cls: 'sp-diff', role: 'group', 'aria-label': 'Message before and after' });
+    D.forEach(function (x, i) { if (!full && any && x[0] === ' ') { if (i && D[i - 1][0] !== ' ') { pre.appendChild(h('div', { cls: 'sp-gap', text: '\u22ef' })); } return; } pre.appendChild(h('div', { cls: x[0] === '-' ? 'sp-d' : x[0] === '+' ? 'sp-a' : 'sp-s' }, h('b', { 'aria-hidden': 'true', text: x[0] }), h('span', { cls: 'tk-sr', text: x[0] === '-' ? 'before: ' : x[0] === '+' ? 'after: ' : '' }), h('span', null, x[0] === ' ' ? S.shown(x[1]) || ' ' : mark(x[1], x[2], x[0] === '-' ? 'sp-dd' : 'sp-aa')))); }); return { el: pre, any: any };
+  }
+
+  /* ---------- one rule ---------- */
+  function idle(x) { return x.s === 'noheader' && x.rule.action === 'remove' && !x.typo; } // nothing to remove is fine
+  function level(x, L) { return idle(x) ? 'ok' : x.rule.error || L.some(function (w) { return w.level === 'bad'; }) ? 'bad' : x.s === 'nomatch' || x.s === 'noheader' || x.s === 'peer' ? 'warn' : L.some(function (w) { return w.level === 'warn'; }) ? 'warn' : x.s === 'other' ? 'wait' : 'ok'; }
+  function rest(x) {
+    var r = x.rule, o = []; function p(t) { o.push(h('p', null, TK.rich(t))); }
+    if (r.error) { p(r.error.why); if (r.error.fix) { if (/^(rule |request |response )/.test(r.error.fix)) { o.push(fixBox(r, r.error.fix)); } else { p(r.error.fix); } } if (/^(%|ERR|Err|Inv)/.test(r.error.router)) { o.push(h('p', { cls: 'tk-foot' }, 'The router says: ', h('code', { text: r.error.router }))); } return o; }
+    if (x.s === 'other') { p(x.why); return o; } if (x.s === 'peer') { p(x.why); return o; }
+    if (idle(x)) { p(x.why + ' There is nothing to remove, and that is fine.'); return o; }
+    if (x.s === 'noheader') { p(x.why + (r.action === 'modify' && !x.later && !x.short ? ' `modify` changes only what is there.' : '') + (r.action === 'copy' && r.kind !== 'peer' ? ' The variable u' + r.v + ' keeps what it had before' + (x.keeps ? ': `' + x.keeps + '`.' : ', and that is nothing.') : '')); if (x.tip) { p(x.tip); } if (x.later) { p('A later rule adds it. Move this rule behind that one.'); } if (x.short) { p('The message uses the short name `' + x.short + ':`. The router compares the name as it is written.'); } return o; }
+    if (x.s === 'added') { o.push(h('p', { cls: 'sp-l' }, h('i', { cls: 'b', text: S.shown(x.text) }))); if (x.dup) { p('There ' + (x.dup === 1 ? 'was already one ' : 'were already ' + x.dup + ' ') + r.header + ' line' + (x.dup === 1 ? '' : 's') + '. Now there ' + 'are ' + (x.dup + 1) + '.'); } return o; }
+    if (x.s === 'removed') { x.lines.slice(0, 4).forEach(function (l) { o.push(h('p', { cls: 'sp-l' }, h('s', { text: S.shown(l.before.replace(/\r$/, '')) }))); }); return o; }
+    if (x.s === 'copied') { o.push(h('p', null, seg(x.lines[0].before, x.lines[0].at, x.lines[0].len, 'a'))); o.push(h('p', null, 'u' + r.v + ' = ', x.value ? h('code', { text: S.shown(x.value) }) : h('em', { text: 'empty' }))); if (x.more) { p('There ' + (x.more === 1 ? 'is one more ' : 'are ' + x.more + ' more ') + r.header + ' line' + (x.more === 1 ? '' : 's') + '. `copy` reads only the first.'); } return o; }
+    var hit = x.lines.filter(function (l) { return l.after !== undefined; }), miss = x.lines.filter(function (l) { return l.after === undefined && l.why; });
+    hit.slice(0, 4).forEach(function (l) { o.push(h('p', { cls: 'sp-pair' }, seg(l.before, l.at, l.len, 'a'), h('span', { cls: 'sp-arrow', 'aria-hidden': 'true', text: '\u2193' }), l.after.replace(/\r$/, '') === '' ? h('em', { text: 'The line is empty now, so the router leaves it out.' }) : seg(l.after, l.at, l.put.length, 'b'))); });
+    if (x.same) { p('It matches, but the new text is the same as the old.'); } if (hit.length) { return o; }
+    if (x.fresh) { p('The text it looks for is in a line that an earlier rule of this profile added. Rules cannot reach such SDP lines. Put the final text into the `add` rule.'); return o; }
+    miss.sort(function (a, b) { return (b.why.got || '').length - (a.why.got || '').length; }); miss.slice(0, 1).forEach(function (l) { o.push(h('p', null, l.why.got ? seg(l.before, l.why.from, l.why.at - l.why.from, 'a') : seg(l.before))); p('No match. ' + l.why.text + (l.why.bad && l.why.fix ? ' ' + l.why.fix : '')); }); if (miss.length > 1) { p('The other ' + (miss.length === 2 ? 'line' : miss.length - 1 + ' lines') + ' of this kind ' + (miss.length === 2 ? 'does' : 'do') + ' not match either.'); } if (r.action === 'copy' && x.s === 'nomatch' && r.kind !== 'peer') { p('u' + r.v + ' keeps what it had before' + (x.kept ? ': `' + x.kept + '`.' : ', and that is nothing.')); } return o;
+  }
+  function fixBox(r, text) { return h('div', { cls: 'sp-fix' }, h('pre', { text: text }), h('button', { type: 'button', cls: 'sm', text: 'Use this', on: { click: function () { put(r, text); } } })); }
+  function put(r, text, quiet) { // puts the better rule into the box. A numbered profile needs new numbers when one rule becomes two
+    var L = box.value.split('\n'), ind = /^\s*/.exec(L[r.line - 1])[0], N = text.split('\n'), more = N.length - 1, prof = cur;
+    if (r.tag !== null && more) { N = N.map(function (x, i) { return x.replace(/^rule \d+/, 'rule ' + (r.tag + i)); }); if (prof.rules.some(function (x) { return x.tag > r.tag && x.tag <= r.tag + more; })) { prof.rules.forEach(function (x) { if (x.tag > r.tag) { L[x.line - 1] = L[x.line - 1].replace(/^(.*?rule\s+(?:before\s+)?)\d+/i, function (z, a) { return a + (x.tag + more); }); } }); } }
+    L[r.line - 1] = N.map(function (x) { return ind + x; }).join('\n'); box.value = L.join('\n'); if (!quiet) { run(true); }
+  }
+  function rules(r, notes) {
+    var ul = h('ul', { cls: 'tk-list' }); r.trace.forEach(function (x) {
+      var L = notes.get(x), R = x.rule, lv = level(x, L), li = h('li', { cls: 'lv-' + lv }, TK.icon(lv)), d = h('div', null, h('code', { cls: 'sp-rule', text: R.raw }), R.error ? null : h('p', { cls: 'tk-sub', text: S.words(R) }), rest(x));
+      x.empty.forEach(function (v) { d.appendChild(h('p', { cls: 'sp-note' }, TK.rich('u' + v + ' is empty here. ' + (r.where[v] ? 'The copy rule for it did not match, or found nothing.' : r.trace.some(function (y) { return !y.rule.error && y.rule.v === v; }) ? (R.kind === 'sdp' ? 'The router runs all SDP rules first, so no SIP header is copied yet at this point.' : 'The copy rule for it runs later. Move it in front of this rule.') : 'No rule fills it.')))); });
+      L.forEach(function (w) { d.appendChild(h('div', { cls: 'sp-note lv-' + w.level }, h('strong', null, TK.rich(w.title)), h('p', null, TK.rich(w.why)), w.fix ? fixBox(R, w.fix) : null)); }); li.appendChild(d); ul.appendChild(li);
+    }); return ul;
+  }
+
+  /* ---------- the page ---------- */
+  function best(list, prof, way) { var b = 0, bs = -1; list.forEach(function (m, i) { var s = 0; prof.rules.forEach(function (r) { if (!r.error && !S.fits(r, m)) { s += 2; } }); if (m.way && m.way !== way) { s -= 1; } if (s > bs) { bs = s; b = i; } }); return b; }
+  function fixAll() { // one correction at a time, because each one can move the lines below it
+    var i, seen = {}, L; for (i = 0; i < 60; i++) { L = raw(true, true) || []; L = L.filter(function (x) { return !seen[x[0].raw + x[1]]; }); if (!L.length) { break; } seen[L[0][0].raw + L[0][1]] = 1; put(L[0][0], L[0][1], true); } run(true);
+  }
+  function run(keep, justFixes) {
+    TK.clear(out); $('opt').classList.add('tk-hide'); if (keep !== true) { chosen = { prof: null, msg: null, way: null }; } if (!box.value.trim()) { P = null; if (msg.value.trim()) { out.appendChild(TK.verdict('info', 'Now paste a SIP profile', 'I have your message. Put the profile into the first box, or use "Make a rule for me".')); } return; }
+    P = S.parse(box.value); if (!P.profiles.length) { var sip = S.messages(box.value).length; out.appendChild(TK.verdict('warn', sip ? 'This looks like a SIP message' : 'I found no SIP profile', sip ? 'It belongs in the second box. The first box is for the profile.' : 'I look for `voice class sip-profiles 1` and lines such as `request INVITE sip-header From modify "1001" "2002"`. ' + (/voice translation-rule/.test(box.value) ? 'For translation rules use the Voice Translation Rule Tester.' : ''))); return; }
+    var ids = P.profiles.map(function (f) { return f.id; }), used = P.profiles.filter(function (f) { return f.rules.length; }); chosen.prof = ids.indexOf(chosen.prof) >= 0 ? chosen.prof : (used[0] || P.profiles[0]).id; cur = P.profiles[ids.indexOf(chosen.prof)];
+    var at = P.attached.filter(function (a) { return a.id === cur.id; }), inn = at.length && at.every(function (a) { return a.way === 'in'; }); if (!chosen.way) { chosen.way = inn ? 'in' : 'out'; } var way = chosen.way;
+    var own = msg.value.trim(), note = ''; M = S.messages(own); if (own && !M.length) { if (/^\s*[\w\-]+\s*:\s*\S/m.test(own)) { M = S.messages('INVITE sip:+14155550188@198.51.100.20:5060 SIP/2.0\n' + own); note = 'Your text has no first line, so I put one in front and treat it as an INVITE.'; } else { note = 'I found no SIP message in the second box. It starts with a line such as `INVITE sip:1001@192.0.2.10 SIP/2.0`.'; } }
+    var mine = !M.length; if (mine) { M = S.messages(way === 'in' ? PROF_EX.did : OUT); if (!note) { note = 'You gave no message, so I use a normal INVITE from my own CUBE. For a sure answer paste a message of your call, from `debug ccsip messages`.'; } }
+    if (chosen.msg === null || chosen.msg >= M.length) { chosen.msg = best(M, cur, way); } var m = M[chosen.msg];
+    opt($('prof'), P.profiles.map(function (f) { return [f.id, (f.loose ? 'Rules without a profile' : 'Profile ' + f.id) + ' (' + n(f.rules.length, 'rule') + ')']; }), cur.id); $('prof').parentNode.classList.toggle('tk-hide', P.profiles.length < 2);
+    opt($('pick'), M.map(function (x, i) { return [i, (i + 1) + '. ' + (x.way === 'out' ? 'Sent: ' : x.way === 'in' ? 'Received: ' : '') + x.title]; }), chosen.msg); $('pick').parentNode.classList.toggle('tk-hide', M.length < 2); $('way').value = way; $('opt').classList.remove('tk-hide');
+    var peer = S.messages($('peer').value)[0] || null, needPeer = cur.rules.some(function (r) { return !r.error && r.kind === 'peer'; }); if (needPeer && !peer) { $('peerw').open = true; }
+    if (!cur.rules.length) { out.appendChild(TK.verdict('info', 'Profile ' + cur.id + ' has no rules', 'Add one, or use "Make a rule for me".')); return; }
+    var r = S.run(cur.rules, m, { inbound: way === 'in', peer: peer }), D = (r.trace.forEach(function (x) { x.typo = x.s === 'noheader' && x.rule.custom && x.rule.action !== 'add' && !!S.near(x.rule.name, m.head.map(S.headName).concat(S.SIPH)); }), compare(r)), notes = new Map(), refused = cur.rules.filter(function (x) { return x.error; }), miss = r.trace.filter(function (x) { return (x.s === 'nomatch' || x.s === 'noheader') && !idle(x); }), fine = r.trace.filter(function (x) { return idle(x) || /changed|added|removed|copied/.test(x.s) && !x.same; }), did = r.trace.filter(function (x) { return /changed|added|removed/.test(x.s) && !x.same; }), other = r.trace.filter(function (x) { return x.s === 'other'; }), U = S.uses(P, cur.id, way).warn, hbad = r.warn.filter(function (w) { return w.level === 'bad'; });
+    var todo = []; r.trace.forEach(function (x) { var L = S.lint(x.rule, way, cur.rules); if (!x.rule.error && x.rule.custom && x.rule.action !== 'add' && x.s === 'noheader') { var g = S.near(x.rule.name, m.head.map(S.headName).concat(S.SIPH)); if (g) { L.unshift({ level: 'warn', title: 'Did you mean ' + g + '?', why: 'The router takes any header name, so it does not warn about a spelling mistake.', fix: S.line(x.rule).replace('sip-header ' + x.rule.name + ' ', 'sip-header ' + ({ Allow: 'Allow-Header', Accept: 'Accept-Header', Session: 'Session-Header' }[g] || g) + ' ') }); } } if (x.s === 'noheader' && x.rule.v) { x.keeps = r.vars[x.rule.v] && r.where[x.rule.v] !== x.rule ? r.vars[x.rule.v] : ''; } if (x.s === 'nomatch' && x.rule.kind === 'sdp' && x.rule.method === 'INVITE' && /inactive|sendonly|recvonly/.test(x.rule.from || '')) { L.push({ level: 'warn', title: 'Hold comes in a later INVITE', why: 'The first INVITE of a call has no hold line. A rule for `INVITE` never sees the later ones.', fix: S.line(x.rule).replace('request INVITE', 'request REINVITE') }); } var wrong = x.s === 'nomatch' && x.lines && x.lines[0] && !x.fresh ? x.lines[0].before : null; if (wrong !== null) { var fixed = L.filter(function (w) { return w.level === 'bad' && w.fix && !/\n/.test(w.fix); })[0], better = S.mend(fixed ? S.rule(fixed.fix) : x.rule, wrong); if (better && fixed) { fixed.why += ' The number in your message starts with a plus sign, so the correction allows a plus too.'; fixed.fix = better; } else if (better) { L.push({ level: 'warn', title: 'The number starts with a plus sign', why: 'Your pattern wants a digit there. In a list such as `[0-9+]` the plus needs no backslash.', fix: better }); } } var fx = x.rule.error ? (/^(rule |request |response )/.test(x.rule.error.fix) ? x.rule.error.fix : '') : (L.filter(function (w) { return w.fix && w.level !== 'info'; })[0] || {}).fix; if (fx) { todo.push([x.rule, fx]); } notes.set(x, L); }); if (justFixes) { return todo; }
+    var lints = r.trace.filter(function (x) { return notes.get(x).some(function (w) { return w.level === 'bad'; }); });
+    if (note) { out.appendChild(TK.verdict(mine && own ? 'warn' : 'info', mine && own ? 'I could not read your message, so I test with a sample' : mine ? 'I use a sample message' : 'I added a first line', note)); }
+    var bits = []; if (refused.length) { bits.push('The router refuses ' + n(refused.length, 'line') + '.'); } if (miss.length) { bits.push(n(miss.length, 'rule') + ' found nothing to change.'); } if (other.length) { bits.push(n(other.length, 'rule') + ' ' + (other.length === 1 ? 'is' : 'are') + ' for other messages.'); }
+    var good = 'Below you see each change and the rule that made it.', where = mine ? 'the sample message' : 'this message';
+    if (refused.length === cur.rules.length) { out.appendChild(TK.verdict('bad', refused.length === 1 ? 'The router refuses this rule' : 'The router refuses all of these rules', 'The reasons are below, each with a correction.')); }
+    else if (hbad.length) { hbad.sort(function (x, y) { return /emergency/i.test(y.title) - /emergency/i.test(x.title); }); out.appendChild(TK.verdict('bad', /emergency/i.test(hbad[0].title) ? 'Danger: this changes an emergency call' : 'The new message is broken', hbad[0].title + '. ' + hbad[0].why + (hbad.length > 1 ? ' There ' + (hbad.length === 2 ? 'is one more problem' : 'are ' + (hbad.length - 1) + ' more problems') + ' below.' : ''))); }
+    else if (!did.length) { out.appendChild(TK.verdict(other.length === cur.rules.length ? 'info' : 'warn', other.length === cur.rules.length ? 'This profile is not for ' + where : 'This profile does not change ' + where, other.length === cur.rules.length ? r.trace[0].why + ' Paste the right message, or choose another one above.' : bits.join(' ') + ' The reasons are below.')); }
+    else if (U.some(function (w) { return w.level === 'bad'; })) { var ub = U.filter(function (w) { return w.level === 'bad'; })[0]; out.appendChild(TK.verdict('bad', 'The rules work, but the router will not run them as you want', ub.title + '. ' + ub.why)); }
+    else { out.appendChild(TK.verdict(refused.length || lints.length || miss.length ? 'warn' : 'ok', fine.length === cur.rules.length ? (fine.length === 1 ? 'The rule works on ' + where : (fine.length === 2 ? 'Both' : 'All ' + fine.length) + ' rules work on ' + where) : fine.length + ' of ' + n(cur.rules.length, 'rule') + ' work' + (fine.length === 1 ? 's' : '') + ' on ' + where, (bits.length ? bits.join(' ') + ' ' : '') + good)); }
+    if (m.way === 'out' && way === 'out' && !mine) { out.appendChild(TK.verdict('info', 'Is this profile already active on your router?', 'The debug prints a Sent message after the profile ran. So the changes may be in your paste already, and a rule that works will look like "no match" here. Use a debug from before the profile was active.')); }
+    if (m.way && m.way !== way && !mine) { out.appendChild(TK.verdict('warn', way === 'out' ? 'CUBE received this message' : 'CUBE sent this message', way === 'out' ? 'A normal profile changes what CUBE sends. Choose the same message as "Sent" from your debug, or set the direction to inbound.' : 'An inbound profile changes what CUBE receives. Choose the received message, or set the direction to outbound.')); }
+    var sw = h('div', { cls: 'tk-chips' }, h('button', { type: 'button', 'aria-pressed': full ? 'false' : 'true', text: 'Only what changed', on: { click: function () { full = false; run(true); } } }), h('button', { type: 'button', 'aria-pressed': full ? 'true' : 'false', text: 'Whole message', on: { click: function () { full = true; run(true); } } }));
+    if (D.any || full) { out.appendChild(TK.card('Before and after: ' + m.title, way === 'in' ? 'This is how CUBE sees the message after the profile.' : 'This is what CUBE sends.', sw, D.el, h('div', { cls: 'tk-bar' }, TK.copyBtn(function () { return S.text(r.after); }, 'Copy the new message')), r.trace.some(function (x) { return x.sdp && /changed|added|removed/.test(x.s); }) ? h('p', { cls: 'tk-foot', text: 'The router counts Content-Length again after SDP changes.' }) : null)); }
+    var all = r.warn.concat(U); if (all.length) { var ul = h('ul', { cls: 'tk-list' }); all.forEach(function (w) { ul.appendChild(h('li', { cls: 'lv-' + w.level }, TK.icon(w.level), h('div', null, h('strong', null, TK.rich(w.title)), h('p', null, TK.rich(w.why)), w.fix ? h('pre', { cls: 'sp-pre', text: w.fix }) : null))); }); out.appendChild(TK.card('Look at this before you use it', null, ul)); }
+    out.appendChild(TK.card('Rule by rule', 'In the order the router runs them: SDP rules first, then the others by number. Yellow is what the pattern found, green is new.', todo.length > 1 ? h('div', { cls: 'tk-bar', style: 'margin:.2rem 0 .8rem' }, h('button', { type: 'button', text: 'Use all ' + todo.length + ' corrections', on: { click: fixAll } })) : null, rules(r, notes)));
+    if (P.skipped.length) { var sk = h('ul'); P.skipped.slice(0, 8).forEach(function (x) { sk.appendChild(h('li', null, 'Line ' + x.line + ': ', h('code', { text: x.text }), ' ', x.why, '.')); }); out.appendChild(TK.card('Lines I left out', null, sk)); }
+    if (refused.length < cur.rules.length) { router(way, at, lints.length + refused.length || hbad.length); }
+  }
+  function router(way, at, open) {
+    var reqs = cur.rules.some(function (r) { return !r.error && r.dir === 'request'; }), res = cur.rules.some(function (r) { return !r.error && r.dir === 'response'; }), usual = (way === 'in') === (res && !reqs) ? '200' : '100', here = at.filter(function (a) { return a.way === way; }), free = P.profiles.concat(P.attached).reduce(function (z, x) { return Math.max(z, +x.id || 0); }, 0) + 1, id = h('input', { type: 'text', inputmode: 'numeric', value: usual, id: 'sp-dp', autocomplete: 'off' }), was = h('input', { type: 'text', inputmode: 'numeric', value: '', placeholder: 'none', id: 'sp-was', autocomplete: 'off' }), pn = h('input', { type: 'text', inputmode: 'numeric', value: here.length ? free : cur.id, id: 'sp-pn', autocomplete: 'off' }), A = h('div'), B = h('div'), C = h('div');
+    function draw() { var c = S.config(cur, { way: way, at: here, peer: id.value.replace(/\D/g, '') || usual, prev: was.value.replace(/\D/g, ''), id: pn.value.replace(/\D/g, '') || cur.id }); if (c.same) { c.off = '! Save the old rules before you paste the new ones:\nshow running-config | section sip-profiles ' + cur.id; } [[A, c.on, 'Copy the commands'], [B, c.off, 'Copy the way back'], [C, c.check, 'Copy the checks']].forEach(function (x) { TK.clear(x[0]); x[0].appendChild(TK.code(x[1], x[2])); }); same.classList.toggle('tk-hide', !c.same); } var same = h('div', { cls: 'sp-note lv-warn tk-hide' }, h('p', null, 'This number is in use. The router keeps every old rule that the new lines do not replace, and there is no simple way back. A new number is safer.')); var typed = false; function had() { if (typed) { return; } var d = P.peers.filter(function (x) { return x.tag === (id.value.replace(/\D/g, '') || usual); })[0], v = d && d[way === 'in' ? 'pin' : 'pout']; was.value = v && v !== cur.id ? v : ''; }
+    had(); id.addEventListener('input', function () { had(); draw(); }); was.addEventListener('input', function () { typed = true; draw(); }); pn.addEventListener('input', draw); draw();
+    var where = way === 'in' ? (reqs && res ? 'Incoming requests use the profile of the incoming dial-peer. Answers from the far end use the one of the outgoing dial-peer. For both you need it on both.' : res ? 'Answers come from the far end, so this belongs on the outgoing dial-peer.' : 'It belongs on the incoming dial-peer, the one the call arrives on.') : (reqs && res ? 'The request rules work on the dial-peer toward the far end. The response rules work on the incoming dial-peer, because answers go back to the caller. If you need both, put the profile on both dial-peers.' : res ? 'Answers go back to the caller, so this belongs on the incoming dial-peer.' : 'It belongs on the outgoing dial-peer, the one that sends the call out.');
+    out.appendChild(TK.card('Put it on the router', where, open ? h('div', { cls: 'sp-note lv-warn' }, h('p', null, 'Correct the problems above first. These commands hold your rules as they are now.')) : null, h('div', { cls: 'tk-grid', style: 'margin:.2rem 0 .8rem' }, h('div', { cls: 'tk-f' }, h('label', { 'for': 'sp-pn', text: 'Profile number' }), pn, h('small', { text: 'Choose one that is free on your router.' })), here.length ? null : h('div', { cls: 'tk-f' }, h('label', { 'for': 'sp-dp', text: 'Dial-peer' }), id, h('small', { text: 'In my examples 100 is where the call arrives and 200 is where it leaves. Write your own number.' })), here.length ? null : h('div', { cls: 'tk-f' }, h('label', { 'for': 'sp-was', text: 'Profile it has now' }), was, h('small', { text: 'Leave it empty if there is none. The way back needs it.' }))), here.length ? h('p', { cls: 'tk-foot' }, 'Your paste uses profile ' + cur.id + ' here: ' + here.map(function (a) { return a.at; }).join(', ') + '. The commands make a new profile and switch these places to it. The old profile stays, so the way back is quick.') : null, same, A,
+      h('p', { cls: 'tk-foot' }, TK.rich('A dial-peer has one profile for each direction. If yours has a profile already, this one **replaces** it, and its rules stop. Copy the rules you still need into the new one. Look first: `show running-config | section dial-peer voice`.'.replace(/\*\*/g, ''))),
+      h('details', { style: 'margin-top:.8rem' }, h('summary', { text: 'Take it off again' }), h('div', null, B)), h('details', { style: 'margin-top:.6rem' }, h('summary', { text: 'Check it on the router' }), h('div', null, h('p', null, TK.rich('First send the debug output to memory, not to the slow console. The guide "How to read CUBE SIP debugs" below shows the commands. Write down your logging settings first, so you can put them back. `debug voice translation` also shows SIP profiles: one line for each try, with the text and the pattern. In `debug ccsip messages` a Sent message is printed after the profile ran. Debugs load the router, so use them when it is quiet and stop them with `undebug all`.')), C))));
+  }
+
+  /* ---------- make a rule ---------- */
+  var F = [$('v0'), $('v1')], RC = S.recipes; (function () { var g = {}, sel = $('rec'); RC.forEach(function (r) { if (!g[r.group]) { g[r.group] = h('optgroup', { label: r.group }); sel.appendChild(g[r.group]); } g[r.group].appendChild(h('option', { value: r.id, text: r.title })); }); }());
+  var CHECK = { host: [/^[A-Za-z0-9][A-Za-z0-9.\-]*$/, 'a name such as sip.example.com'], ip: [/^\d{1,3}(\.\d{1,3}){3}$/, 'an address such as 192.0.2.10'], num: [/^\+?\d{2,20}$/, 'a number such as +12025550100'], name: [/^[A-Za-z][A-Za-z0-9\-]*$/, 'a header name such as X-Site'], text: [/\S/, 'some text'], dig: [/^\d{1,3}$/, 'a number such as 20 or 30'], code: [/^[1-6]\d\d$/, 'a code such as 503'], status: [/^[1-6]\d\d \S/, 'a code and a text, such as 486 Busy Here'], hold: [/^(inactive|sendonly|recvonly)$/, 'inactive, sendonly or recvonly'] };
+  function rec() { return RC.filter(function (r) { return r.id === $('rec').value; })[0]; }
+  function made() { var r = rec(), v = r.f.map(function (f, i) { return F[i].value.trim(); }), bad = null; r.f.forEach(function (f, i) { if (f[2] === 'num') { v[i] = v[i].replace(/[\s().\-]/g, ''); } if (!CHECK[f[2]][0].test(v[i])) { bad = bad || f[0] + ': write ' + CHECK[f[2]][1] + '.'; } }); var L = bad ? [] : r.make.apply(null, v), e = L.map(S.rule).filter(function (x) { return x.error; })[0]; return { r: r, lines: e ? [] : L, bad: bad || (e ? e.error.why : null) }; }
+  function preview() { var x = made(), b = TK.clear($('prev')); if (x.bad) { b.appendChild(TK.verdict('info', x.bad, '')); return; } b.appendChild(h('pre', { cls: 'sp-pre', text: x.lines.join('\n') })); if (x.r.note) { b.appendChild(h('p', { cls: 'tk-foot' }, TK.rich(x.r.note))); } if (x.r.way === 'keep') { b.appendChild(h('p', { cls: 'tk-foot' }, TK.rich('When the dial-peer uses `voice-class sip options-keepalive profile N`, this profile belongs under `voice class sip-options-keepalive N` as `sip-profiles N`.'))); } }
+  function pickRec() { var r = rec(); F.forEach(function (e, i) { var f = r.f[i], w = $('f' + i); w.classList.toggle('tk-hide', !f); if (f) { w.querySelector('label').textContent = f[0]; e.value = f[1]; } }); preview(); }
+  var last1 = null;
+  function insert(fresh) {
+    var x = made(); if (x.bad) { preview(); return; }
+    if (!fresh && last1 && last1.id === x.r.id && !/^(add|remove)$/.test(x.r.id)) { var B = box.value.split('\n'), W = last1.lines.slice(), K = B.filter(function (l) { var i = W.indexOf(l.trim().replace(/^rule \d+ /, '')); if (i >= 0) { W.splice(i, 1); return false; } return true; }); if (!W.length) { box.value = K.join('\n'); run(true); } } last1 = { id: x.r.id, lines: x.lines }; var p = P && P.profiles.filter(function (f) { return f.id === (cur && cur.id); })[0], L, last, t;
+    var hd = !fresh && p && !p.rules.length ? box.value.split('\n').map(function (l, i) { return new RegExp('^\\s*voice class sip-profiles ' + p.id + '\\s*$', 'i').test(l) ? i : -1; }).filter(function (i) { return i >= 0; })[0] : undefined;
+    if (hd !== undefined) { L = box.value.split('\n'); L.splice(hd + 1, 0, x.lines.map(function (l, i) { return ' rule ' + (i + 1) + ' ' + l; }).join('\n')); box.value = L.join('\n'); chosen = { prof: p.id, msg: null, way: x.r.way === 'in' ? 'in' : 'out' }; run(true); return; }
+    if (fresh || !p || !p.rules.length) { var id = 1; while (P && P.profiles.some(function (f) { return +f.id === id; })) { id++; } box.value = (box.value.trim() ? box.value.replace(/\s+$/, '') + '\n!\n' : '') + 'voice class sip-profiles ' + id + '\n' + x.lines.map(function (l, i) { return ' rule ' + (i + 1) + ' ' + l; }).join('\n'); chosen = { prof: String(id), msg: null, way: x.r.way === 'in' ? 'in' : 'out' }; run(true); return; }
+    L = box.value.split('\n'); last = Math.max.apply(null, p.rules.map(function (r) { return r.line; })); t = p.rules.some(function (r) { return r.tag !== null; }) ? Math.max.apply(null, p.rules.map(function (r) { return r.tag || 0; })) : null; L.splice(last, 0, x.lines.map(function (l, i) { return ' ' + (t === null ? '' : 'rule ' + (t + i + 1) + ' ') + l; }).join('\n')); box.value = L.join('\n'); run(true);
+  }
+  $('rec').addEventListener('change', pickRec); F.forEach(function (e) { e.addEventListener('input', preview); }); $('add').addEventListener('click', function () { insert(false); }); $('new').addEventListener('click', function () { insert(true); }); pickRec();
+
+  /* ---------- wiring ---------- */
+  TK.input(box, run); TK.input(msg, run); TK.input($('peer'), function () { run(true); }); $('go').addEventListener('click', function () { run(true); if (!out.firstChild) { out.appendChild(TK.verdict('info', 'Paste a SIP profile first', 'Or choose an example to see how it works. No profile yet? Open "Make a rule for me".')); } if (out.firstChild) { TK.reveal ? TK.reveal(out) : out.scrollIntoView({ block: 'nearest' }); } });
+  $('prof').addEventListener('change', function () { chosen = { prof: this.value, msg: null, way: null }; run(true); }); $('pick').addEventListener('change', function () { chosen.msg = +this.value; run(true); }); $('way').addEventListener('change', function () { chosen.way = this.value; run(true); });
+  $('paste').appendChild(TK.pasteBtn(box, run, 'Paste profile')); $('paste').appendChild(document.createTextNode(' ')); $('paste').appendChild(TK.pasteBtn(msg, run, 'Paste message'));
+  EX.forEach(function (x, i) { $('ex').appendChild(h('option', { value: i, text: x[0] })); }); $('ex').addEventListener('change', function () { if (this.value === '') { return; } var x = EX[+this.value]; box.value = x[1]; msg.value = x[2]; $('peer').value = ''; full = false; run(); this.value = ''; });
+  $('tomake').addEventListener('click', function () { $('make').open = true; $('rec').focus(); });
+  $('clr').addEventListener('click', function () { box.value = msg.value = $('peer').value = ''; run(); box.focus(); }); TK.lock($('priv'));
+}());
+//]]></script>
+
+</main><footer><p>Free, with no ads, no tracking and no sign-up. What you paste stays in your browser.</p><p>Made by <a href="https://iptbuzz.blogspot.com/">IPT Buzz</a>, a blog with lab-tested fixes for CUBE, CUCM and Expressway. Found a wrong answer? <a href="https://github.com/iptbuzz/iptbuzz.github.io/issues">Open an issue</a>, and leave out real names, numbers and addresses. Not affiliated with or endorsed by Cisco.</p></footer></body></html>

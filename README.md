@@ -1,8 +1,9 @@
 # Free Cisco voice tools
 
-Source of https://iptbuzz.github.io/ : eight browser tools for Cisco CUBE and CUCM. No ads, no tracking, no sign-up. What you paste stays in your browser.
+Source of https://iptbuzz.github.io/ : nine browser tools for Cisco CUBE and CUCM. No ads, no tracking, no sign-up. What you paste stays in your browser.
 
 - [Voice Translation Rule Tester](https://iptbuzz.github.io/cisco-voice-translation-rule-tester/): Test rules against a list of numbers. See which rule matches, the new number, and why the others did not match.
+- [CUBE SIP Profile Tester](https://iptbuzz.github.io/cube-sip-profile-tester/): Paste a SIP profile and a SIP message. See the message before and after, and why a rule did nothing.
 - [CUBE SIP Debug Analyzer](https://iptbuzz.github.io/cube-sip-debug-analyzer/): Paste debug ccsip messages. See the call as a ladder, and which side ended or refused it.
 - [CUBE Dial-Peer Tester](https://iptbuzz.github.io/cube-dial-peer-tester/): Paste dial-peers and a number. See the inbound and outbound match, and why the others lose.
 - [CUBE Config Health Check](https://iptbuzz.github.io/cube-config-health-check/): Paste a running config. Find toll fraud gaps, one-way audio, TLS mistakes and known bugs.
