@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cisco Voice Translation Rule Tester (Online, Free)</title><meta name="description" content="Test Cisco voice translation rules online. Paste rules and numbers, see which rule matches and the new number. With examples to copy."><link rel="canonical" href="https://iptbuzz.github.io/cisco-voice-translation-rule-tester/">
+<meta property="og:type" content="website"><meta property="og:title" content="Cisco Voice Translation Rule Tester (Online, Free)"><meta property="og:description" content="Test Cisco voice translation rules online. Paste rules and numbers, see which rule matches and the new number. With examples to copy."><meta property="og:url" content="https://iptbuzz.github.io/cisco-voice-translation-rule-tester/"><meta property="og:image" content="https://iptbuzz.github.io/logo.png"><meta name="twitter:card" content="summary">
+<link rel="icon" href="/logo.png"><style>:root{--night2:#10243a;--line:#dbe3eb;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#1b2836;font:400 1.04rem/1.65 var(--sans)}
+.top{background:#0a1424}.top div,main,footer{max-width:900px;margin:0 auto;padding:0 1.1rem}
+.top div{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;align-items:center;padding-top:.8rem;padding-bottom:.8rem}
+.top a{color:#cfe0ee;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{color:#fff;font-weight:700;margin-right:auto}
+main{padding-top:1.4rem;padding-bottom:2rem}h1{font-size:clamp(1.5rem,4.5vw,2.05rem);line-height:1.2;letter-spacing:-.02em;color:#0f1c2a;margin:.2rem 0 .8rem}
+h2{font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .6rem;color:#0f1c2a}h3{line-height:1.35}a{color:#0b6e75}img,svg{max-width:100%}
+pre{background:#0f1c2a;color:#e4edf5;padding:1rem;border-radius:10px;overflow:auto;font-size:.88rem;line-height:1.5}code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-radius:4px;overflow-wrap:anywhere}
+.ib-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45;background:#fff;display:block;overflow-x:auto}
+.ib-table th,.ib-table td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ib-table th{background:var(--night2);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:.9rem;padding:0;list-style:none}.cards li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.cards a{font-weight:700;display:block;margin-bottom:.25rem}footer{border-top:1px solid var(--line);color:#516273;font-size:.92rem;padding-top:1rem;padding-bottom:2rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Voice Translation Rule Tester", "url": "https://iptbuzz.github.io/cisco-voice-translation-rule-tester/", "description": "Test Cisco voice translation rules online. Paste rules and numbers, see which rule matches and the new number. With examples to copy.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "IPT Buzz", "url": "https://iptbuzz.blogspot.com/"}}</script></head>
+<body><header class="top"><div><a href="/">Cisco Voice Tools</a><a href="https://iptbuzz.blogspot.com/p/guides.html">Guides</a><a href="https://github.com/iptbuzz/iptbuzz.github.io">Source</a></div></header>
+<main><h1>Cisco Voice Translation Rule Tester (Online, Free)</h1>
+<style>.tk{--g:#0b7a53;--gb:#e9f8f1;--gl:#a9dfc7;--r:#b42318;--rb:#fef1f0;--rl:#f6c1bc;--y:#9a4a04;--yb:#fff7ea;--yl:#f2d19c;--b:#1d4f91;--bb:#eef5fd;--bl:#bcd5f2;font:400 1rem/1.6 var(--sans,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);color:#1b2836;margin:0 0 2rem}
+.tk *{box-sizing:border-box}.tk p{margin:.35rem 0}.tk h3,.tk h4{margin:0;color:#14202e;letter-spacing:-.01em}.tk h3{font-size:1.08rem}.tk h4{font-size:.95rem}
+.tk-app{border:1px solid #d3dde7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,36,58,.06),0 12px 32px -18px rgba(16,36,58,.35);overflow:hidden}
+.tk-head{display:flex;gap:.9rem;align-items:center;padding:1.05rem 1.25rem;background:radial-gradient(520px 200px at 92% -40%,rgba(45,212,191,.32),transparent 65%),linear-gradient(135deg,#0a1424,#10243a);color:#fff}
+.tk-head svg{width:42px;height:42px;flex:none}.tk-head strong{display:block;font-size:1.16rem;line-height:1.25;letter-spacing:-.01em}.tk-head span{color:#b9cbdd;font-size:.9rem;line-height:1.4;display:block}
+.tk-in{padding:1.1rem 1.25rem 1.2rem;background:linear-gradient(#f8fafc,#fff);border-bottom:1px solid #e3eaf1}
+.tk-lab{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin:0 0 .4rem;font-weight:700;font-size:.92rem;color:#14202e}.tk-lab small{font-weight:400;color:#516273;font-size:.82rem}
+.tk textarea,.tk input[type=text],.tk select{width:100%;border:1px solid #b9c6d3;border-radius:10px;background:#fff;color:#14202e;font:inherit;padding:.6rem .75rem;transition:border-color .15s,box-shadow .15s}
+.tk textarea{font:400 .8rem/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);min-height:9.5rem;resize:vertical;tab-size:2}
+.tk textarea:focus,.tk input:focus,.tk select:focus{outline:0;border-color:#0b6e75;box-shadow:0 0 0 3px rgba(45,212,191,.35)}.tk .drop{border-color:#0b6e75;background:#effcf9}
+.tk-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 0}
+.tk button{font:600 .9rem/1.2 inherit;font-family:inherit;border:1px solid #b9c6d3;background:#fff;color:#14202e;border-radius:9px;padding:.58rem .95rem;cursor:pointer;transition:background .15s,border-color .15s}
+.tk button:hover{border-color:#0b6e75;background:#f1fbf9}.tk button.go{background:#0b6e75;border-color:#0b6e75;color:#fff}.tk button.go:hover{background:#084f55}.tk button.sm{padding:.3rem .6rem;font-size:.78rem;border-radius:7px}.tk button:focus-visible,.tk a:focus-visible,.tk summary:focus-visible,.tk [tabindex]:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}
+.tk-ex{width:auto!important;padding:.5rem .7rem!important;font-size:.88rem!important;max-width:100%}
+.tk-priv{display:flex;gap:.4rem;align-items:center;margin-left:auto;color:#3d4b5a;font-size:.82rem}.tk-priv svg{width:15px;height:15px;flex:none;color:#0b7a53}
+.tk-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.tk-f label{display:block;font-weight:600;font-size:.84rem;margin:0 0 .25rem}.tk-f small{display:block;color:#516273;font-size:.78rem;line-height:1.4;margin:.2rem 0 0}
+.tk-out{padding:1.2rem 1.25rem 1.4rem}.tk-out:empty{display:none}.tk-out>*+*{margin-top:1rem}
+.tk-v{display:flex;gap:.85rem;border:1px solid var(--l);border-left:5px solid var(--c);background:var(--k);border-radius:12px;padding:.9rem 1.05rem}.tk-v>svg{width:26px;height:26px;flex:none;color:var(--c);margin-top:.1rem}.tk-v h3{font-size:1.14rem;color:var(--c)}.tk-v p{color:#24323f}
+.lv-ok{--c:var(--g);--k:var(--gb);--l:var(--gl)}.lv-bad,.lv-fail,.lv-cause{--c:var(--r);--k:var(--rb);--l:var(--rl)}.lv-warn{--c:var(--y);--k:var(--yb);--l:var(--yl)}.lv-info,.lv-wait{--c:var(--b);--k:var(--bb);--l:var(--bl)}
+.tk-c{border:1px solid #dde4ec;border-radius:12px;background:#fff;padding:.95rem 1.05rem}.tk-c>h3+*{margin-top:.6rem}.tk-sub{color:#516273;font-size:.86rem}
+.tk-do{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:.8rem}.tk-do>div{background:rgba(255,255,255,.75);border:1px solid var(--l,#dde4ec);border-radius:10px;padding:.65rem .8rem}.tk-do b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#516273;margin-bottom:.15rem}
+.tk code,.tk .mono{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);font-size:.86em}.tk p code,.tk li code,.tk td code{background:#eef2f6;border:1px solid #dde4ec;border-radius:5px;padding:.05em .35em;overflow-wrap:anywhere}
+.tk-tag{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--l,#d3dde7);background:var(--k,#f1f5f8);color:var(--c,#3d4b5a);border-radius:99px;font-size:.76rem;font-weight:700;padding:.1rem .6rem;white-space:nowrap}
+.tk-tabs{display:flex;gap:.5rem;overflow-x:auto;padding:.15rem .1rem .5rem;scrollbar-width:thin}.tk-tabs button{flex:0 0 auto;text-align:left;min-width:12.5rem;max-width:18rem;padding:.6rem .8rem;border-radius:11px;white-space:normal}.tk-tabs button[aria-selected=true]{border-color:#0b6e75;box-shadow:inset 0 0 0 1px #0b6e75;background:#effcf9}.tk-tabs i{display:block;font-style:normal;font-weight:400;font-size:.79rem;color:#516273;line-height:1.35;margin-top:.15rem}
+.tk-list{list-style:none;margin:0;padding:0}.tk-list>li{display:flex;gap:.7rem;padding:.65rem 0;border-top:1px solid #e8eef4}.tk-list>li:first-child{border-top:0;padding-top:.1rem}.tk-list>li>svg{width:20px;height:20px;flex:none;color:var(--c);margin-top:.15rem}.tk-list strong{color:#14202e}.tk-list div{min-width:0;flex:1}.tk-list p{font-size:.93rem;color:#33424f}
+.tk ol.tk-steps{counter-reset:s;list-style:none;margin:0;padding:0}.tk ol.tk-steps li{counter-increment:s;position:relative;padding:.35rem 0 .35rem 2.3rem}.tk ol.tk-steps li::before{content:counter(s);position:absolute;left:0;top:.38rem;width:1.6rem;height:1.6rem;border-radius:50%;background:#0b6e75;color:#fff;font:700 .8rem/1.6rem var(--sans,sans-serif);text-align:center}
+.tk-t{width:100%;border-collapse:collapse;font-size:.89rem}.tk-t th{background:none!important;color:#516273!important;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:.35rem .6rem;border:0;border-bottom:1px solid #d3dde7}.tk-t td{padding:.5rem .6rem;border:0;border-bottom:1px solid #edf1f5;vertical-align:top;background:none}.tk-wrap{overflow-x:auto}
+.tk details{border:1px solid #dde4ec;border-radius:12px;background:#fff}.tk summary{cursor:pointer;padding:.75rem 1.05rem;font-weight:700;color:#14202e}.tk details>div{padding:0 1.05rem 1rem}
+.tk-raw{background:#0f1720;color:#e6edf3;border-radius:10px;padding:.9rem 1rem;font:400 .78rem/1.55 var(--mono,Consolas,monospace);white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;margin:0}
+.tk pre.tk-raw{padding-top:.9rem!important}.tk-raw mark{background:#3b3208;color:#ffe08a;border-radius:3px;padding:0 .15em}
+.tk-foot{color:#516273;font-size:.84rem}.tk-hide{display:none!important}.tk-wide{grid-column:1/-1}.lv-none{--c:#3d4b5a;--k:#f1f5f8;--l:#d3dde7}.tk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:640px){.tk-head{padding:.9rem 1rem}.tk-in,.tk-out{padding-left:.9rem;padding-right:.9rem}.tk-priv{margin-left:0;width:100%}.tk button.go{flex:1 1 9rem}.tk-ex{flex:1 1 100%}.tk-app{border-radius:12px}.tk-c{padding:.8rem .85rem}
+.tk-t.stack thead{display:none}.tk-t.stack,.tk-t.stack tbody,.tk-t.stack tr,.tk-t.stack td{display:block;width:auto}.tk-t.stack tr{border-bottom:1px solid #d3dde7;padding:.45rem 0}.tk-t.stack td{border:0;padding:.15rem 0}.tk-t.stack td:empty{display:none}.tk-t.stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:#516273;font-size:.8rem}}
+@media print{.tk-in,.tk-tabs,.tk button{display:none!important}.tk-app{box-shadow:none}}
+.tk-code{border-radius:10px;overflow:hidden;background:#0f1720}.tk-codebar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem .6rem;background:#1c2733}.tk .tk-code pre.tk-raw{border-radius:0;margin:0}
+.tk-2{display:grid;gap:1rem;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}@media(max-width:760px){.tk-2{grid-template-columns:minmax(0,1fr)}}
+.tk-seg{font-family:var(--mono,Consolas,monospace);font-size:1rem;overflow-wrap:anywhere}.tk-seg i{font-style:normal;border-radius:4px;padding:.05em .1em}.tk-seg .a{background:#ffe3a3}.tk-seg .b{background:#b9ecd6}.tk-seg .c{color:#6b7b8b}
+.tk-kpi{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.tk-kpi>div{border:1px solid var(--l,#dde4ec);background:var(--k,#fff);border-radius:10px;padding:.55rem .75rem}.tk-kpi b{display:block;font-size:1.25rem;color:var(--c,#14202e);line-height:1.3}.tk-kpi span{font-size:.78rem;color:#516273}
+.tk-chips{display:flex;flex-wrap:wrap;gap:.4rem}.tk-chips button{padding:.35rem .75rem;border-radius:99px;font-size:.82rem}.tk .tk-chips button[aria-pressed=true]{background:#0b6e75!important;border-color:#0b6e75!important;color:#fff!important}
+.tk-scroll{overflow:auto;max-height:32rem;border:1px solid #dde4ec;border-radius:10px}.tk-scroll table{margin:0}.tk-scroll th{position:sticky;top:0;background:#f4f7fa!important;white-space:nowrap}.tk-scroll td{white-space:nowrap}
+.tk-row{cursor:pointer}.tk-row:hover td{background:#f1fbf9}.tk label.ck{display:inline-flex;gap:.4rem;align-items:center;font-size:.88rem;font-weight:400;margin:0 .9rem .35rem 0}.tk input[type=checkbox]{width:1rem;height:1rem;accent-color:#0b6e75}
+.tk input[type=number],.tk input[type=search]{width:100%;border:1px solid #b9c6d3;border-radius:10px;background:#fff;color:#14202e;font:inherit;padding:.6rem .75rem}.tk .tk-short{min-height:5.5rem}
+@media(max-width:640px){.tk button.sm{min-height:2.6rem;padding:.45rem .85rem;font-size:.86rem}}</style>
+<p>Paste your <code>voice translation-rule</code> lines from a Cisco router or CUBE and type some phone numbers. You see which rule changes each number, what comes out, and why the other rules did not match.</p>
+<div class="tk" id="tr"><div class="tk-app">
+  <div class="tk-head"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6e75"/><path d="M9 17h20m-5-5 5 5-5 5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 31H19m5-5-5 5 5 5" stroke="#2dd4bf" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Voice Translation Rule Tester</strong><span>See what a rule does before you put it on the router.</span></div></div>
+  <div class="tk-in">
+    <div class="tk-2">
+      <div><label class="tk-lab" for="tr-in"><span>Translation rules</span><small>A whole config is fine too.</small></label>
+      <textarea id="tr-in" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="voice translation-rule 1&#10; rule 1 /^9\(.*\)/ /\1/"></textarea></div>
+      <div><label class="tk-lab" for="tr-num"><span>Numbers to test</span><small>One per line.</small></label>
+      <textarea id="tr-num" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="914085551234&#10;+14085551234 =&gt; 4085551234"></textarea>
+      <p class="tk-foot">Add <code>=&gt;</code> and the result you want, and I mark right and wrong. Instead of a number you can write <code>reject</code>, <code>unchanged</code> or <code>empty</code>.</p></div>
+    </div>
+    <div class="tk-bar"><button type="button" class="go" id="tr-go">Test the numbers</button><span id="tr-paste"></span><select class="tk-ex" id="tr-ex" aria-label="Load an example"><option value="">Try an example...</option></select><button type="button" id="tr-clr">Clear</button><span class="tk-priv" id="tr-priv"></span></div>
+    <div class="tk-grid tk-hide" id="tr-opt" style="margin-top:.8rem">
+      <div class="tk-f"><label for="tr-set">Rule set</label><select id="tr-set"></select></div>
+      <div class="tk-f"><label for="tr-type">Kind of call</label><select id="tr-type"></select><small>ISDN calls carry a number type. SIP calls do not.</small></div>
+      <div class="tk-f tk-hide" id="tr-planw"><label for="tr-plan">Numbering plan</label><select id="tr-plan"></select></div>
+    </div>
+    <details style="margin-top:.8rem" id="tr-make"><summary>Make a rule for me</summary><div>
+      <div class="tk-grid"><div class="tk-f"><label for="tr-rec">What should happen?</label><select id="tr-rec"></select></div><div class="tk-f tk-hide" id="tr-f0"><label for="tr-v0"></label><input type="text" id="tr-v0" autocomplete="off"></div><div class="tk-f tk-hide" id="tr-f1"><label for="tr-v1"></label><input type="text" id="tr-v1" autocomplete="off"></div></div>
+      <div id="tr-prev" style="margin-top:.8rem"></div>
+      <div class="tk-bar"><button type="button" class="go" id="tr-add">Add it to my rules</button><button type="button" id="tr-new">Start a new set with it</button></div>
+    </div></details>
+  </div>
+  <div class="tk-out" id="tr-out" aria-live="polite"></div>
+</div></div>
+<h2>Cisco voice translation rule examples</h2>
+<p>I tested each of these on my own router. Copy one, change the digits, and try it in the tool above. The number at the start is the rule number, from 1 to 100. The router takes the first rule that fits and ignores the rest.</p>
+<div style="overflow-x:auto" tabindex="0"><table class="ib-table"><thead><tr><th>What you want</th><th>Rule</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>Add +1 to a ten-digit number</td><td><code>rule 1 /^\([2-9]..[2-9]......\)$/ /+1\1/</code></td><td><code>4085551234</code></td><td><code>+14085551234</code></td></tr>
+<tr><td>Add + to a number that starts with 1</td><td><code>rule 1 /^1\([2-9]..[2-9]......\)$/ /+1\1/</code></td><td><code>14085551234</code></td><td><code>+14085551234</code></td></tr>
+<tr><td>Turn 9 and 11 digits into +1 format</td><td><code>rule 1 /^91\([2-9]..[2-9]......\)$/ /+1\1/</code></td><td><code>914085551234</code></td><td><code>+14085551234</code></td></tr>
+<tr><td>Turn 9011 into +</td><td><code>rule 1 /^9011/ /+/</code></td><td><code>9011442079460123</code></td><td><code>+442079460123</code></td></tr>
+<tr><td>Remove the +</td><td><code>rule 1 /^\+/ //</code></td><td><code>+14085551234</code></td><td><code>14085551234</code></td></tr>
+<tr><td>Turn +1 into ten digits</td><td><code>rule 1 /^\+1\(..........\)$/ /\1/</code></td><td><code>+14085551234</code></td><td><code>4085551234</code></td></tr>
+<tr><td>Remove a leading 9</td><td><code>rule 1 /^9/ //</code></td><td><code>94085551234</code></td><td><code>4085551234</code></td></tr>
+<tr><td>Add 9 in front of eleven digits</td><td><code>rule 1 /^...........$/ /9&amp;/</code></td><td><code>14085551234</code></td><td><code>914085551234</code></td></tr>
+<tr><td>Keep the last four digits</td><td><code>rule 1 /^.*\(....\)$/ /\1/</code></td><td><code>+14085551234</code></td><td><code>1234</code></td></tr>
+<tr><td>Extension to full number</td><td><code>rule 1 /^12..$/ /+1408555&amp;/</code></td><td><code>1234</code></td><td><code>+14085551234</code></td></tr>
+<tr><td>Change the area code</td><td><code>rule 1 /^408555\(....\)$/ /415555\1/</code></td><td><code>4085551234</code></td><td><code>4155551234</code></td></tr>
+<tr><td>Show one main number for everybody</td><td><code>rule 1 /^.*$/ /+14085550100/</code></td><td><code>1234</code></td><td><code>+14085550100</code></td></tr>
+</tbody></table></div>
+<p>To block callers, use <code>rule 1 reject /^900/</code> and put the profile on the dial-peer with <code>call-block translation-profile incoming</code>. In an ordinary profile, a reject rule does not block anything.</p>
+<h2>How to use a rule on a dial-peer</h2>
+<p>A rule does nothing until a profile uses it. The profile says which number to change, and the dial-peer says for which calls.</p>
+<pre><code>voice translation-rule 1
+ rule 1 /^9/ //
+!
+voice translation-profile STRIP-9
+ translate called 1
+!
+dial-peer voice 200 voip
+ translation-profile outgoing STRIP-9</code></pre>
+<p>Use <code>translate calling</code> for the caller's number, and <code>translation-profile incoming</code> to change a number before the router looks for the outgoing dial-peer.</p>
+<h2>Test a voice translation rule on the router</h2>
+<p>The router has its own test command. It places no call.</p>
+<pre><code>CUBE#test voice translation-rule 1 94085551234
+Matched with rule 1
+Original number: 94085551234	Translated number: 4085551234
+Original number type: none	Translated number type: none
+Original number plan: none	Translated number plan: none</code></pre>
+<p>The tool above writes these commands for your numbers. It also shows what the router does not tell you: why a rule did not match.</p>
+<h2>Voice translation rule syntax: the signs that work</h2>
+<table class="ib-table"><thead><tr><th>Write</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>^</code> and <code>$</code></td><td>Start and end of the number</td><td><code>/^911$/</code> is exactly 911</td></tr>
+<tr><td><code>.</code></td><td>Any one character: a digit, but also <code>+</code>, <code>*</code> or <code>#</code></td><td><code>/^....$/</code> fits 1234, and also *408</td></tr>
+<tr><td><code>[2-9]</code></td><td>One character from a set. Use <code>[0-9]</code> when you want digits only</td><td><code>[^0]</code> is anything but 0</td></tr>
+<tr><td><code>*</code> <code>+</code> <code>?</code></td><td>Repeat the item before: any number of times, at least once, at most once</td><td><code>.*</code> is everything</td></tr>
+<tr><td><code>\(</code> <code>\)</code></td><td>Keep this part. Use it later as <code>\1</code> to <code>\9</code></td><td><code>/^9\(.*\)/ /\1/</code> removes the 9</td></tr>
+<tr><td><code>&amp;</code> or <code>\0</code></td><td>In the replacement: all that matched</td><td><code>/^....$/ /408555&amp;/</code></td></tr>
+<tr><td><code>\+</code> and <code>\*</code></td><td>A real plus or star</td><td><code>/^\+1/ //</code> removes +1</td></tr>
+</tbody></table>
+<h2>Seven traps I found on my router</h2>
+<ul>
+<li><strong>The question mark disappears.</strong> When you type or paste <code>?</code> into the command line, IOS shows help and drops the character. Press Ctrl+V before it, or use the <em>Copy for the terminal</em> button, which adds that key for you.</li>
+<li><strong>A repeated group is empty.</strong> With <code>/^\(12\)*3/ /9\1/</code> the number 12123 becomes 9, not 912. When <code>*</code> or <code>+</code> stands behind a group, IOS keeps nothing in <code>\1</code>. Put the sign inside the group, as in <code>\([0-9]*\)</code>.</li>
+<li><strong>Plain brackets are not groups.</strong> IOS reads <code>( )</code> as ordinary characters. It refuses the rule, or keeps it without a word, and no phone number ever matches. Write <code>\( \)</code>.</li>
+<li><strong>There is no "or".</strong> <code>|</code>, <code>\d</code> and <code>{4}</code> are all refused. Use two rules, <code>[0-9]</code> and <code>....</code>.</li>
+<li><strong>The same match twice is refused.</strong> The router says "Duplicate with rule 1", and the second rule is not saved.</li>
+<li><strong>A plus sign works only in front.</strong> If a rule would move <code>+</code> into the middle, or make a number without a plus longer than 32 characters, the number stays unchanged and later rules are not tried. A longer number with a leading plus is cut to 32 characters.</li>
+<li><strong>A number type stops SIP calls.</strong> A rule with <code>type national</code> never runs for SIP, because SIP numbers have no type.</li>
+</ul>
+<h2>How I tested it</h2>
+<p>I sent more than 2,300 rule and number pairs to my own router (Catalyst 8000V, IOS XE 17.12.5a) with <code>test voice translation-rule</code> and compared every answer. More than 900 of them came from a separate review. The few wrong answers it found, all with rare patterns, are corrected. I also placed real SIP calls to see what CUBE does with number types and with results it cannot use. This page gives the same answer as the router on all of them. Other releases may accept a character or two more or less.</p>
+<h2>Is it safe to paste?</h2>
+<p>Your text stays in this browser tab. The tool never sends or stores it.</p>
+<h2>Related guides</h2>
+<ul><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-matches-wrong-dial-peer-488-or.html">CUBE matches the wrong dial-peer</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-403-forbidden-on-forwarded-or.html">CUBE 403 on forwarded or outbound calls: caller ID and PAI</a></li></ul>
+<h2>More free tools</h2>
+<ul>
+  <li><a href="/cube-sip-debug-analyzer/">CUBE SIP Debug Analyzer</a> shows a call as a ladder and names the side that broke it.</li>
+  <li><a href="/cube-dial-peer-tester/">CUBE Dial-Peer Tester</a> shows which dial-peer a number matches.</li>
+  <li><a href="/cube-config-health-check/">CUBE Config Health Check</a> finds weak spots in a running config.</li>
+  <li><a href="/cucm-cdr-cause-codes/">CUCM CDR and Cause Code Reader</a> turns call records into plain words.</li>
+  <li><a href="/cucm-sql-query-builder/">CUCM SQL Query Builder</a> builds safe reports with run sql.</li>
+  <li><a href="/cucm-dbreplication-runtimestate/">CUCM Replication Status Reader</a> explains dbreplication runtimestate and the next step.</li>
+  <li><a href="/cisco-uc-certificate-checker/">Cisco UC Certificate Checker</a> checks usages, names and chain for each UC role.</li>
+  <li><a href="https://iptbuzz.blogspot.com/2026/12/cube-error-lookup-sip-codes-q850-causes.html">CUBE Error Lookup</a> explains a SIP code, cause number or log line.</li>
+</ul>
+<p>Not sure which one you need? See <a href="/">all free Cisco voice tools</a>.</p>
+<script>//<![CDATA[
+/* Cisco IOS XE voice translation rules. Behaviour measured on a Catalyst 8000V with IOS XE 17.12.5a. */
+(function (root, make) { if (typeof module === 'object' && module.exports) { module.exports = make(); } else { root.Xlate = make(); } }(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var TYPES = ['any', 'abbreviated', 'international', 'national', 'network', 'reserved', 'subscriber', 'unknown'], PLANS = ['any', 'data', 'ermes', 'isdn', 'national', 'private', 'reserved', 'telex', 'unknown'];
+  var LIT = /[0-9A-F,%&'#.\-]/, INCL = /[0-9A-F,%&'#.\-$()\[+^*?]/;
+
+  /* ---------- the match pattern ---------- */
+  function fail(msg, why, fix, at) { return { error: { router: msg, why: why, fix: fix || '', at: at } }; }
+  function compile(p) {
+    var dead = {}, i = 0, depth = 0, groups = 0, src = '', stack = [], width = false, last = null, toks = [], c, j, body, neg, nested = false, odd = false; function inside(t) { return !!t && ((t.t === 'group' && t.inner.some(function (x) { return (x.t === 'rep' && x.q !== '?') || inside(x) || (x.t === 'rep' && inside(x.of)); }))); }
+    // last: the piece a * + ? would repeat. wide: whether that piece always has at least one character
+    function piece(js, wide, tok) { src += js; last = { wide: wide, q: false, before: width }; if (wide) { width = true; } if (tok) { toks.push(tok); } }
+    if (p.length > 64) { return fail('Invalid input', 'The match pattern is longer than 64 characters.', 'Split it into two rules.', 64); }
+    while (i < p.length) {
+      c = p[i];
+      if (c === '\\') {
+        c = p[i + 1];
+        if (c === undefined) { return fail('Invalid input', 'The pattern ends with a backslash.', 'Remove it.', i); }
+        if (c === '(') { groups++; depth++; if (groups > 9) { return fail('too many ()', 'IOS allows nine groups in one rule.', 'Use fewer `\\( \\)` groups.', i); } stack.push({ width: width, toks: toks, n: groups }); width = false; toks = []; src += '('; last = null; i += 2; continue; }
+        if (c === ')') { if (!depth) { return fail('unmatched ()', 'There is a `\\)` without a `\\(` before it.', 'Add the missing `\\(`.', i); } depth--; var s = stack.pop(), w = width, inner = toks; toks = s.toks; width = s.width || w; src += ')'; last = { wide: w, q: false, before: s.width, from: s.n, to: groups }; toks.push({ t: 'group', n: s.n, inner: inner }); i += 2; continue; }
+        if (c === '0') { piece('0', true, { t: 'lit', c: c }); i += 2; continue; }
+        if (/\d/.test(c) && +c > 0 && +c <= groups && !stack.some(function (x) { return x.n === +c; })) { last = { wide: true, q: false, before: width, back: src.length }; src += dead[c] ? '(?:)' : '(?:\\' + c + ')'; odd = true; width = true; toks.push({ t: 'back', n: +c }); i += 2; continue; }
+        if (!/[0-9A-F,%&'#.\-$()\[\]+^*?\\]/.test(c) || /\d/.test(c)) { return fail('Invalid input', '`\\' + c + '` is not allowed. ' + (c === 'd' ? 'IOS does not know `\\d`.' : c === '|' ? 'IOS has no "or" in translation rules.' : ''), c === 'd' ? 'Use `[0-9]`.' : c === '|' ? 'Write two rules, one for each case.' : 'Remove the backslash.', i); }
+        piece(c === '-' || /[0-9A-F,%&'#]/.test(c) ? c : '\\' + c, true, { t: 'lit', c: c }); i += 2; continue;
+      }
+      if (c === '[') {
+        j = i + 1; neg = p[j] === '^'; if (neg) { j++; } body = '';
+        if (p[j] === ']') { body = ']'; j++; }
+        while (j < p.length && p[j] !== ']') { if (!INCL.test(p[j]) && p[j] !== '\\') { return fail('Invalid input', '`' + p[j] + '` is not allowed inside `[ ]`.', /[a-z]/.test(p[j]) ? 'Translation rules know digits and the letters A to F only.' : '', j); } body += p[j]; j++; }
+        if (j >= p.length) { return fail('unmatched []', 'The `[` has no closing `]`.', 'Add the `]`.', i); }
+        var rg = body.replace(/^\]/, '').match(/.-./g) || [], bad = rg.filter(function (x) { return x.charCodeAt(0) > x.charCodeAt(2); })[0];
+        if (bad) { return fail('invalid [] range', 'The range `' + bad + '` runs backwards.', 'Write the lower value first.', i); }
+        piece('[' + (neg ? '^' : '') + body.replace(/\\/g, '\\\\').replace(/\]/g, '\\]').replace(/\[/g, '\\[').replace(/^\^/, '\\^') + ']', true, { t: 'set', neg: neg, body: body }); i = j + 1; continue;
+      }
+      if (c === '*' || c === '+' || c === '?') {
+        if (!last) { return fail('?+* follows nothing', '`' + c + '` has nothing before it to repeat.', c === '+' ? 'For a real plus sign write `\\+`.' : c === '*' ? 'For the star key write `\\*`. For any digits write `.*`.' : '', i); }
+        if (last.q) { return fail('nested *?+', 'Two repeat signs in a row are not allowed.' + (c === '?' ? ' IOS has no lazy matching such as `*?`.' : ''), 'Keep one of them.', i); }
+        if (c !== '?' && !last.wide) { return fail('*+ operand could be empty', 'The part before `' + c + '` can be empty, so it cannot be repeated.', last.anchor && c === '+' ? 'For a real plus sign write `^\\+`.' : last.anchor ? 'For the star key write `^\\*`.' : 'Move the `' + c + '` inside or outside the group, not both.', i); }
+        if (c !== '?' && last.from) { for (j = last.from; j <= last.to; j++) { dead[j] = 1; } } if (c !== '?' && last.from && inside(toks[toks.length - 1])) { nested = true; } if (last.back !== undefined && c === '*') { src = src.slice(0, last.back); } else { src += c; } if (c !== '+' && last.before !== undefined) { width = last.before; } last = { wide: c === '+' && last.wide, q: true }; if (toks.length) { toks[toks.length - 1] = { t: 'rep', q: c, of: toks[toks.length - 1] }; } i++; continue;
+      }
+      if (c === '^' || c === '$') { src += c; last = { wide: false, q: false, anchor: true }; toks.push({ t: c === '^' ? 'start' : 'end' }); i++; continue; }
+      if (c === ']') { piece('\\]', true, { t: 'lit', c: c }); i++; continue; }
+      if (c === '.') { piece('.', true, { t: 'any' }); i++; continue; }
+      if (LIT.test(c)) { piece(c, true, { t: 'lit', c: c }); i++; continue; }
+      if ((c === '(' || c === ')') && /[*?]/.test(p[i + 1] || '')) { piece('\\' + c, true, { t: 'lit', c: c }); i++; continue; }
+      if ((c === '(' || c === ')') && p.indexOf('|') >= 0) { return fail('Invalid input', 'IOS has no "or" in translation rules, so `|` does not work.', 'Write one rule for each case.', i); }
+      if (c === '(' || c === ')') { return fail('', 'A plain `' + c + '` is an ordinary character in IOS, not a group. The router refuses the rule, or keeps it without a warning and then never matches a phone number.', 'Write the group as `\\(` and `\\)`.', i); }
+      if (c === '|') { return fail('Invalid input', 'IOS has no "or" in translation rules.', 'Write two rules, one for each case.', i); }
+      if (c === '{' || c === '}') { return fail('Invalid input', 'IOS does not know `{ }` counts.', 'Repeat the item instead: `....` for four digits.', i); }
+      if (c === ' ') { return fail('Invalid input', 'A space is not allowed.', 'Remove it.', i); }
+      if (/x/i.test(c)) { return fail('Invalid input', '`' + c + '` does not stand for any digit in IOS.', 'Write a dot for each digit, such as `9...`.', i); }
+      if (/[a-z]/i.test(c)) { return fail('Invalid input', '`' + c + '` is not allowed. Translation rules know digits and the letters A to F only.', 'A rule cannot match a name such as anonymous. Use a SIP profile for that.', i); }
+      return fail('Invalid input', '`' + c + '` is not allowed in a match pattern.', '', i);
+    }
+    if (depth) { return fail('unmatched ()', 'A `\\(` is not closed.', 'Add the missing `\\)`.', 0); }
+    try { return { re: new RegExp(src), groups: groups, toks: toks, dead: dead, nested: nested, odd: odd }; } catch (e) { return fail('Invalid input', 'I cannot read this pattern.', '', 0); }
+  }
+  /* ---------- the replacement ---------- */
+  function compileTo(t, groups, dead) {
+    var i, c, parts = [], warn = [];
+    if (t.length > 64) { return fail('Invalid input', 'The replacement is longer than 64 characters.', '', 64); }
+    for (i = 0; i < t.length; i++) {
+      c = t[i];
+      if (c === '\\') { c = t[++i]; if (c === undefined || !/\d/.test(c)) { return fail('Invalid input', 'In the replacement a backslash must be followed by a digit.', c === '+' ? 'Write a plain `+` as the first character.' : 'Use `\\1` to `\\9` for a group, or `\\0` for everything that matched.', i - 1); } if (+c > groups) { warn.push('`\\' + c + '` is empty, because the match part has ' + (groups ? 'only ' + groups + ' group' + (groups > 1 ? 's' : '') : 'no group') + '.'); } else if (dead && dead[c]) { warn.push('`\\' + c + '` is empty on the router, because its group is repeated with `*` or `+`. Put the repeat sign inside the group, for example `\\([0-9]*\\)`.'); } parts.push({ g: +c }); }
+      else if (c === '&') { parts.push({ g: 0 }); }
+      else if (c === '+') { if (i) { return fail('Invalid input', 'A `+` is allowed only as the first character of the replacement.', '', i); } parts.push({ s: '+' }); }
+      else if (/[0-9A-F*#,]/.test(c)) { if (c === ',') { warn.push('A comma goes into the number itself. On a SIP call it is not a pause, and the call will probably fail.'); } parts.push({ s: c }); }
+      else if (c === '.') { return fail('Invalid input', 'A dot is not allowed in the replacement.', 'To keep digits, put them in a group: `/^9\\(...\\)/ /\\1/`.', i); }
+      else if (c === '$' && t[i + 1] && /\d/.test(t[i + 1])) { return fail('Invalid input', 'IOS writes a kept group as `\\' + t[i + 1] + '`, not `$' + t[i + 1] + '`.', 'Use `\\' + t[i + 1] + '`.', i); }
+      else { return fail('Invalid input', '`' + c + '` is not allowed in the replacement.', 'It can hold digits, A to F, `*`, `#`, a leading `+`, `&` and `\\0` to `\\9`.', i); }
+    }
+    return { parts: parts, warn: warn };
+  }
+
+  /* ---------- reading the config ---------- */
+  function rule(line, n) {
+    line = line.replace(/(\/(?:\s+(?:type|plan|ty|pl)\S*\s.*?)?)\s+!.*$/i, '$1'); var o = { n: n, raw: line.trim(), from: '', to: '', reject: false, type: null, plan: null, error: null, warn: [] }, m, rest;
+    m = /^rule\s+(\S+)\s*(.*)$/i.exec(o.raw); var body = m ? m[2] : o.raw;
+    if (m) { if (!/^\d+$/.test(m[1]) || +m[1] < 1 || +m[1] > 100) { o.error = { router: 'Invalid input', why: 'Rule numbers go from 1 to 100.', fix: 'Renumber this rule.' }; return o; } o.n = +m[1]; }
+    function part(s) { // one /.../ part. A backslash protects the next character
+      if (s[0] !== '/') { return null; } for (var i = 1; i < s.length; i++) { if (s[i] === '\\') { i++; } else if (s[i] === '/') { return [s.slice(1, i), s.slice(i + 1)]; } } return null;
+    }
+    var rj = /^(r[a-z]*)\s*(?=\/)/i.exec(body); if (rj && 'reject'.indexOf(rj[1].toLowerCase()) === 0) { o.reject = true; body = body.slice(rj[0].length); }
+    var a = part(body); if (!a) { o.error = body[0] === '/' ? { router: 'Incomplete command', why: 'The closing `/` is missing.', fix: 'Write `rule 1 /match/ /replace/`.' } : { router: 'Invalid input', why: 'The match part must stand between two slashes.', fix: 'Write `rule 1 /match/ /replace/`.' + (/^[\^\d.]\S*\s+\S+/.test(body) ? ' This looks like the old `translation-rule` command, which works differently.' : '') }; return o; }
+    o.from = a[0]; rest = a[1];
+    if (!o.reject) {
+      if (rest && !/^\s/.test(rest)) { o.error = { router: 'Invalid input', why: 'There must be a space between the two parts.', fix: 'Write `/match/ /replace/`.' }; return o; }
+      rest = rest.trim(); var b = part(rest); if (!b) { o.error = rest[0] === '/' ? { router: 'Incomplete command', why: 'The closing `/` of the replacement is missing.', fix: 'Add it at the end.' } : { router: rest ? 'Invalid input' : 'Incomplete command', why: 'The replacement must stand between two slashes.', fix: 'To delete what matched, write `//`.' }; return o; }
+      o.to = b[0]; rest = b[1];
+    }
+    rest = rest.replace(/^\s*!.*$/, '').trim();
+    if (rest) {
+      var W = rest.split(/\s+/), t = [], amb = '', full = function (w, L) { w = w.toLowerCase(); if (L.indexOf(w) >= 0) { return w; } var h = L.filter(function (x) { return x.indexOf(w) === 0; }); if (h.length > 1) { amb = amb || w; } return h.length === 1 ? h[0] : w; }, isKey = function (w, k) { return w && k.indexOf(w.toLowerCase()) === 0; };
+      if (isKey(W[0], 'type')) { W.shift(); if (W.length && !isKey(W[0], 'plan')) { t[1] = full(W.shift(), TYPES); } else { t[1] = ''; } if (W.length && !(isKey(W[0], 'plan') && W[0].length > 1)) { t[2] = full(W.shift(), TYPES); } }
+      if (isKey(W[0], 'plan')) { W.shift(); t[3] = W.length ? full(W.shift(), PLANS) : ''; if (W.length) { t[4] = full(W.shift(), PLANS); } } t[5] = W.join(' '); var l = function (x) { return x; };
+      if (t[5]) { o.error = { router: 'Invalid input', why: 'I do not expect "' + t[5] + '" at the end of the rule.', fix: 'After the replacement only `type` and then `plan` may follow.' }; return o; }
+      if (amb) { o.error = { router: 'Ambiguous command', why: '"' + amb + '" fits more than one value.', fix: 'Write the whole word.' }; return o; }
+      if (t[1] === '' || t[3] === '') { o.error = { router: 'Incomplete command', why: 'A value is missing after `' + (t[1] === '' ? 'type' : 'plan') + '`.', fix: 'For example `type any national`.' }; return o; }
+      if (o.reject && (t[2] || t[4])) { o.error = { router: 'Invalid input', why: 'A reject rule takes one value after `type` or `plan`, the one to match.', fix: 'Remove the second value.' }; return o; }
+      if (t[1]) { if (!o.reject && !t[2]) { o.error = { router: 'Incomplete command', why: '`type` needs two values here: the type to match and the new type.', fix: 'For example `type any national`.' }; return o; } o.type = [l(t[1]), l(t[2]) || null]; }
+      if (t[3]) { if (!o.reject && !t[4]) { o.error = { router: 'Incomplete command', why: '`plan` needs two values here: the plan to match and the new plan.', fix: 'For example `plan any isdn`.' }; return o; } o.plan = [l(t[3]), l(t[4]) || null]; }
+      var bt = o.type && o.type.filter(function (x) { return x && TYPES.indexOf(x) < 0; })[0], bp = o.plan && o.plan.filter(function (x) { return x && PLANS.indexOf(x) < 0; })[0];
+      if (bt || bp) { o.error = { router: 'Invalid input', why: '"' + (bt || bp) + '" is not a ' + (bt ? 'number type' : 'numbering plan') + '.', fix: 'Known values: ' + (bt ? TYPES : PLANS).join(', ') + '.' }; return o; }
+      if ((o.type && o.type[1] === 'any') || (o.plan && o.plan[1] === 'any')) { o.error = { router: 'Invalid input', why: '`any` can be matched, but it cannot be the new value.', fix: 'Name a real value, such as national or unknown.' }; return o; }
+    }
+    var c = compile(o.from); if (c.error) { o.error = c.error; return o; } o.re = c.re; o.groups = c.groups; o.toks = c.toks; o.dead = c.dead; o.nested = c.nested; if (c.odd) { o.warn.push('A group named again in the match part, such as `\\1`, is rare, and IOS handles it in its own way. Check this rule on your router with the test command.'); }
+    if (!o.reject) { var r = compileTo(o.to, c.groups, c.dead); if (r.error) { r.error.inTo = true; o.error = r.error; return o; } o.parts = r.parts; o.warn = o.warn.concat(r.warn); }
+    return o;
+  }
+  function split(raw, n) { // (408|415) in one rule becomes one rule for each case
+    var m = /^(?:\s*rule\s+\d+\s+)?(rej\w*\s*)?\/((?:\\.|[^\/\\])*)\/\s*(?:\/((?:\\.|[^\/\\])*)\/)?(.*)$/i.exec(raw.trim()), g = m && /^(.*?)\\?\((?:\?:)?([^()|\\]+(?:\\?\|[^()|\\]+)+)\\?\)(.*)$/.exec(m[2]); if (!g && m && /^\^?[^()|]+(\|\^?[^()|]+)+$/.test(m[2])) { g = [0, '', m[2], '']; } if (!g || /\|/.test(g[1] + g[3])) { return ''; }
+    var alts = g[2].split(/\\?\|/); if (alts.length > 9) { return ''; } var keep = /[\\$][1-9]/.test(m[3] || '') || /\(/.test(g[1] + g[3]), L = alts.map(function (a, i) { return better('rule ' + (n + i) + ' ' + (m[1] || '') + '/' + g[1] + (keep ? '\\(' + a + '\\)' : a) + g[3] + '/' + (m[3] === undefined ? '' : ' /' + m[3] + '/') + m[4], n + i); }); return L.every(Boolean) ? L.join('\n') : '';
+  }
+  function better(raw, n) {
+    var m = /^(\s*rule\s+\d+\s+)?(rej\w*\s*)?\/(.*)$/i.exec(raw.trim()); if (!m) { return ''; } var cut = /^((?:\\.|[^\/\\])*)\/\s*(?:\/((?:\\.|[^\/\\])*)\/)?(.*)$/.exec(m[3]); if (!cut) { return ''; } var f = cut[1], t = cut[2], opts = [];
+    function fixFrom(x) { return x.replace(/\\?\((?:\?:)?([0-9](?:\\?\|[0-9])+)\\?\)/g, function (z, a) { return '[' + a.replace(/[\\|]/g, '') + ']'; }).replace(/\\d/g, '[0-9]').replace(/x/gi, '.').replace(/\\s/g, '').replace(/([*+?])\?/g, '$1').replace(/^\^\+/, '^\\+').replace(/^\+/, '\\+').replace(/(\[[^\]]*\]|\\?.)\{(\d{1,2})\}/g, function (z, a, k) { return new Array(Math.min(+k, 32) + 1).join(a); }).replace(/\(\?:/g, '('); }
+    var g = fixFrom(f), esc1 = g.replace(/(^|[^\\])\(/g, '$1\\(').replace(/(^|[^\\])\(/g, '$1\\(').replace(/(^|[^\\])\)/g, '$1\\)').replace(/(^|[^\\])\)/g, '$1\\)'), u = t === undefined ? undefined : t.replace(/\$(\d)/g, '\\$1').replace(/\\\+/g, '+'); opts = [[g, u], [esc1, u]];
+    for (var i = 0; i < opts.length; i++) { var c = compile(opts[i][0]); if (c.error) { continue; } if (m[2] ? false : u === undefined || compileTo(u, c.groups).error) { continue; } var out = 'rule ' + n + ' ' + (m[2] ? 'reject ' : '') + '/' + opts[i][0] + '/' + (m[2] ? '' : ' /' + u + '/') + (cut[3].trim() ? ' ' + cut[3].trim() : ''); if (!rule(out, n).error) { return out; } } return '';
+  }
+  function fromShow(t) { // the output of show voice translation-rule, back into rules
+    var o = [], c = null; function put() { if (c && c.from !== undefined) { o.push(' rule ' + c.n + (c.rej ? ' reject' : '') + ' /' + c.from + '/' + (c.rej ? '' : ' /' + (c.to || '') + '/') + ['type', 'plan'].map(function (k) { var x = c[k]; return x && x[0] && x[0] !== 'none' ? ' ' + k + ' ' + x[0] + (x[1] && x[1] !== 'none' && !c.rej ? ' ' + x[1] : '') : ''; }).join('')); } c = null; }
+    t.replace(/\r/g, '').split('\n').forEach(function (l) { var m; l = l.trim(); if ((m = /^Translation-rule tag:\s*(\d+)/i.exec(l))) { put(); o.push('voice translation-rule ' + m[1]); } else if ((m = /^Rule (\d+):\s*(.*)$/i.exec(l))) { put(); c = { n: m[1], rej: /block/i.test(m[2]) }; } else if (c && (m = /^Match pattern:\s*(.*)$/i.exec(l))) { c.from = m[1].trim(); } else if (c && (m = /^Replace pattern:\s*(.*)$/i.exec(l))) { c.to = m[1].trim(); } else if (c && (m = /^Match (type|plan):\s*(\S+)(?:\s+Replace \1:\s*(\S+))?/i.exec(l))) { c[m[1].toLowerCase()] = [m[2], m[3]]; } else if (l && !/^(show|sh) /i.test(l)) { put(); if (/^(voice|dial-peer|translat|rule)/i.test(l)) { o.push(l); } } }); put(); return o.join('\n');
+  }
+  function parse(text) {
+    var sets = [], cur = null, profiles = {}, prof = null, skipped = [], applied = [], peer = '', q = false, old = false;
+    function set(id, line) { cur = sets.filter(function (s) { return s.id === id; })[0]; if (!cur) { cur = { id: id, rules: [], line: line }; sets.push(cur); } prof = null; }
+    text = String(text || '').replace(/\u001b\[[\d;?]*[A-Za-z]/g, '').replace(/ ?-+ ?More ?-+ ?(?:[\x08 ]*\x08)?/gi, '').replace(/[\x07\x08]/g, ''); var show = /Translation-rule tag:/i.test(text); if (show) { text = fromShow(text); }
+    text.replace(/\u00a0/g, ' ').replace(/\x16/g, '').replace(/\r/g, '').split('\n').forEach(function (l0, i) {
+      var l = l0.replace(/^\s*[\w.\-]+(?:\([\w\-]+\))?[#>]\s*/, '').trim(), m; if (!l || l[0] === '!') { return; }
+      if ((m = /^voice translation-rule (\d+)/i.exec(l))) { old = false; set(m[1], i + 1); return; }
+      if ((m = /^voice translation-profile (\S+)/i.exec(l))) { prof = profiles[m[1]] = profiles[m[1]] || {}; cur = null; return; }
+      if (prof && (m = /^translate (called|calling|redirect-called|redirect-target|callback-number) (\d+)/i.exec(l))) { prof[m[1].toLowerCase()] = m[2]; return; }
+      if ((m = /^dial-peer voice (\d+)/i.exec(l))) { peer = 'dial-peer ' + m[1]; cur = null; prof = null; return; }
+      if ((m = /^trunk group (\S+)/i.exec(l))) { peer = 'trunk group ' + m[1]; cur = null; prof = null; return; }
+      if ((m = /^voice-port (\S+)/i.exec(l))) { peer = 'voice port ' + m[1]; cur = null; prof = null; return; }
+      if ((m = /^voice source-group (\S+)/i.exec(l))) { peer = 'source group ' + m[1]; cur = null; prof = null; return; }
+      if (/^(interface|controller|voice class|voice-card|sip-ua|line |router |ip |ntp |hostname|gateway|mgcp|telephony-service|ephone|call-manager-fallback|crypto |end\b|gatekeeper|ccm-manager|dspfarm|sccp )/i.test(l) && !(cur && /^\s/.test(l0))) { peer = ''; cur = null; prof = null; return; }
+      if ((m = /^voice service voip/i.exec(l))) { peer = 'voice service voip'; cur = null; prof = null; return; }
+      if ((m = /^(?:voip-incoming )?translation-profile (?:(incoming|outgoing) )?(\S+)/i.exec(l))) { applied.push({ where: /^voip-incoming/i.test(l) ? 'all inbound calls' : peer || 'a part of the config that I do not know', dir: (m[1] || 'incoming').toLowerCase(), name: m[2] }); return; }
+      if ((m = /^no rule (\d+)/i.exec(l)) && cur) { cur.rules = cur.rules.filter(function (r) { return r.n !== +m[1]; }); return; }
+      if ((cur || prof) && /^(exit|end|exec|remark)\b/i.test(l)) { return; }
+      if (old && /^rule\s/i.test(l)) { return; }
+      if (/^translation-rule \d+/i.test(l)) { old = true; skipped.push({ line: i + 1, text: l, why: 'This is the old translation-rule command. It works differently, and I do not test it.' }); cur = null; prof = null; return; }
+      if (/^rule\s/i.test(l) || (l[0] === '/' && /^\/.*\/\s+\/.*\//.test(l)) || (/^reject\s+\//i.test(l))) {
+        if (!cur) { set('1', i + 1); cur.implied = true; }
+        var next = cur.rules.reduce(function (a, r) { return Math.max(a, r.n); }, 0) + 1, r = rule(l, next); r.line = i + 1;
+        if (r.error) { r.better = better(l, r.n) || split(l, r.n); } if (l0.indexOf('?') >= 0) { q = true; }
+        if (!r.error) { var twin = cur.rules.filter(function (x) { return !x.error && x.n !== r.n && x.from === r.from && x.reject === r.reject && String(x.type && x.type[0]) === String(r.type && r.type[0]) && String(x.plan && x.plan[0]) === String(r.plan && r.plan[0]); })[0]; if (twin) { r.error = { router: 'Error: Duplicate with rule ' + twin.n, why: 'Rule ' + twin.n + ' already has the same match pattern, so the router refuses this one.', fix: 'Remove one of them.' }; } }
+        if (!r.error) { var old = cur.rules.filter(function (x) { return x.n === r.n; })[0]; if (old) { r.warn.push('It replaces an earlier rule ' + r.n + ' in your paste.'); } cur.rules = cur.rules.filter(function (x) { return x.n !== r.n; }); }
+        cur.rules.push(r); cur.rules.sort(function (a, b) { return a.n - b.n; }); return;
+      }
+      if (/^\s/.test(l0) || /^(rul|rule\d|rlue|reule|ruel)/i.test(l) || (cur && !cur.closed && /\/.*\//.test(l))) { if (cur) { skipped.push({ line: i + 1, text: l, inSet: cur.id, why: /^rule?\d/i.test(l) ? 'There must be a space after `rule`.' : 'I do not know this line, and I think the router does not know it either.' }); return; } }
+      cur = null; prof = null;
+    });
+    sets.forEach(function (s) { shadow(s); });
+    return { sets: sets, profiles: profiles, applied: applied, skipped: skipped, question: q, show: show, old: old || skipped.some(function (x) { return /old translation-rule/.test(x.why); }) };
+  }
+
+  /* ---------- running a number ---------- */
+  function valid(n) { return n[0] === '+' || (n.length <= 32 && /^[0-9A-F*#,]*$/.test(n)); }
+  function kindFits(rv, cv) { return !rv || rv === 'any' || rv === cv; }
+  function clean(n) { n = String(n || '').trim().replace(/^.*?<?(sips?|tel):/i, '').replace(/[@;>].*$/, '').replace(/^<|"/g, '').replace(/%23/g, '#').replace(/%2B/gi, '+'); return /^[\s()\-.\/+\d*#A-F]*$/i.test(n) ? n.replace(/[\s()\-.\/]/g, '').toUpperCase() : n.trim(); }
+  // call.type / call.plan: a SIP call counts as unknown. The router's own test command without a type matches only "any"
+  function translate(set, number, call) {
+    var t = (call && call.type) || 'unknown', p = (call && call.plan) || 'unknown', trace = [], i, r, m;
+    for (i = 0; i < set.rules.length; i++) {
+      r = set.rules[i];
+      if (r.error) { trace.push({ rule: r, s: 'refused' }); continue; }
+      if (r.type && !kindFits(r.type[0], t)) { trace.push({ rule: r, s: 'type', want: r.type[0], got: t }); continue; }
+      if (r.plan && !kindFits(r.plan[0], p)) { trace.push({ rule: r, s: 'plan', want: r.plan[0], got: p }); continue; }
+      if (r.nested && number.length > 20) { trace.push({ rule: r, s: 'no', why: 'This pattern repeats a part that already repeats. I do not test it with a number this long.' }); continue; }
+      m = r.re.exec(number); if (!m) { trace.push({ rule: r, s: 'no', why: whyNot(r, number) }); continue; }
+      var hit = { rule: r, before: number.slice(0, m.index), part: m[0], after: number.slice(m.index + m[0].length), groups: m.slice(1).map(function (x, k) { return r.dead[k + 1] ? '' : x || ''; }) };
+      if (r.reject) { trace.push({ rule: r, s: 'reject' }); return { status: 'reject', rule: r, hit: hit, out: number, trace: trace.concat(rest(set, i)) }; }
+      var rep = r.parts.map(function (x) { return x.s !== undefined ? x.s : x.g === 0 ? m[0] : hit.groups[x.g - 1] || ''; }).join(''), out = hit.before + rep + hit.after;
+      hit.rep = rep;
+      if (!valid(out)) { trace.push({ rule: r, s: 'error' }); return { status: 'error', rule: r, hit: hit, out: number, tried: out, why: out.length > 32 ? 'The result would have ' + out.length + ' characters. The limit is 32.' : /\+/.test(out) ? 'The `+` would end up inside the number.' : 'The result `' + out + '` holds characters that are not allowed in a number.', trace: trace.concat(rest(set, i)) }; }
+      trace.push({ rule: r, s: 'hit' }); var cut = out.length > 32; if (cut) { out = out.slice(0, 32); }
+      return { status: 'match', rule: r, hit: hit, out: out, cut: cut, type: r.type && r.type[1] ? r.type[1] : t, plan: r.plan && r.plan[1] ? r.plan[1] : p, trace: trace.concat(rest(set, i)) };
+    }
+    return { status: 'none', out: number, trace: trace };
+  }
+  function rest(set, i) { return set.rules.slice(i + 1).map(function (r) { return { rule: r, s: r.error ? 'refused' : 'skip' }; }); }
+  function whyNot(r, n) { // the shortest true reason
+    if (r.nested) { return 'The pattern does not fit this number.'; } var f = r.from, lone = compile(f.replace(/^\^/, '')), noEnd;
+    if (f[0] === '^' && lone.re && lone.re.test(n)) { return 'It is in the number, but not at the start.'; }
+    if (f[0] !== '^' && /[^\\]\$$/.test(f)) { noEnd = compile(f.slice(0, -1)); if (noEnd.re && noEnd.re.test(n)) { return 'It is in the number, but not at the end.'; } }
+    if (/[^\\]\$$/.test(f)) { noEnd = compile(f.slice(0, -1)); if (noEnd.re && noEnd.re.test(n)) { return 'The start fits, but the number has more digits after it.'; } }
+    if (/^\^?(\\\()?1/.test(f) && n[0] === '+') { return 'The number starts with `+`, and the rule does not expect that.'; }
+    var plain = /^\^((?:[0-9A-F*#]|\\[+*#.])+)/.exec(f), len = lengths(r.toks);
+    if (plain && !/[*?]/.test(f[plain[0].length] || '')) { var w = plain[1].replace(/\\/g, ''); if (n.indexOf(w) !== 0) { return 'The number does not start with ' + w + '.'; } }
+    if (len && n.length < len.min) { return 'The number is too short: ' + n.length + ' digits, and the rule needs ' + (len.max === len.min ? '' : 'at least ') + len.min + '.'; }
+    if (len && f[0] === '^' && /[^\\]\$$/.test(f) && n.length > len.max) { return 'The number is too long: ' + n.length + ' digits, and the rule takes ' + (len.max === len.min ? '' : 'at most ') + len.max + '.'; }
+    return 'The pattern does not fit this number.';
+  }
+  function lengths(toks) { var a = 0, b = 0; toks.forEach(function (t) { var x = t.t === 'group' ? lengths(t.inner) : t.t === 'rep' ? (function (y) { y = t.of.t === 'group' ? lengths(t.of.inner) : { min: t.of.t === 'start' || t.of.t === 'end' ? 0 : 1, max: 1 }; return { min: t.q === '+' ? y.min : 0, max: t.q === '?' ? y.max : Infinity }; }()) : t.t === 'start' || t.t === 'end' ? { min: 0, max: 0 } : { min: 1, max: 1 }; a += x.min; b += x.max; }); return { min: a, max: b }; }
+
+  /* ---------- rules that can never run ---------- */
+  function samples(toks, seed) { // numbers that fit a pattern
+    var A = '0123456789', out = ''; function rnd(n) { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; }
+    function gen(ts) { ts.forEach(function (t) { one(t); }); }
+    function one(t) { var k, set; if (t.t === 'lit') { out += t.c; } else if (t.t === 'any') { var z = rnd(12); out += z === 0 ? (out === '' ? '+' : '*') : z === 1 ? '#' : A[rnd(10)]; } else if (t.t === 'back') { out += '4'; } else if (t.t === 'group') { gen(t.inner); } else if (t.t === 'set') { var re = new RegExp('[' + (t.neg ? '^' : '') + t.body.replace(/\\/g, '\\\\').replace(/\]/g, '\\]').replace(/\[/g, '\\[') + ']'); set = (A + '*#+').split('').filter(function (c) { return re.test(c); }); out += set.length ? set[rnd(set.length)] : ''; } else if (t.t === 'rep') { k = t.q === '?' ? rnd(2) : t.q === '+' ? 1 + rnd(8) : rnd(9); while (k--) { one(t.of); } } }
+    gen(toks); if (!toks.length || toks[toks.length - 1].t !== 'end') { for (var k = rnd(9); k--;) { out += rnd(15) ? A[rnd(10)] : '*'; } } if (!toks.length || toks[0].t !== 'start') { var p = ''; for (k = rnd(5); k--;) { p += A[rnd(10)]; } out = (rnd(3) ? '' : '+') + p + out; } return out;
+  }
+  function shadow(set) {
+    set.rules.forEach(function (r, i) {
+      if (r.error || r.nested || r.toks.length > 40) { return; } var by = {}, ok = 0, tot = 0;
+      for (var s = 1; s <= 400; s++) { var n = samples(r.toks, s * 7919); if (!r.re.test(n)) { continue; } tot++; for (var j = 0; j < i; j++) { var e = set.rules[j]; if (!e.error && !e.nested && (!e.type || e.type[0] === 'any' || (r.type && r.type[0] === e.type[0])) && (!e.plan || e.plan[0] === 'any' || (r.plan && r.plan[0] === e.plan[0])) && e.re.test(n)) { by[e.n] = 1; ok++; break; } } }
+      if (tot > 60 && ok === tot) { r.shadow = Object.keys(by).map(Number); }
+    });
+  }
+
+  /* ---------- plain words ---------- */
+  function words(toks, top) {
+    var out = [], i, t, run; function many(n, one, more) { return n === 1 ? one : n + ' ' + more; }
+    for (i = 0; i < toks.length; i++) {
+      t = toks[i];
+      if (t.t === 'lit') { run = ''; while (toks[i] && toks[i].t === 'lit') { run += toks[i].c; i++; } i--; out.push(run); }
+      else if (t.t === 'back') { out.push('the same text as \\' + t.n + ' again'); }
+      else if (t.t === 'any') { run = 0; while (toks[i] && toks[i].t === 'any') { run++; i++; } i--; out.push(run === 1 ? 'any one character' : 'any ' + run + ' characters'); }
+      else if (t.t === 'set') { out.push(setWords(t)); }
+      else if (t.t === 'rep') { out.push(repeat(t)); }
+      else if (t.t === 'group') { var g = words(t.inner); out.push('a part kept as \\' + t.n + ' (' + (g || 'nothing') + ')'); }
+    }
+    return out.join(', then ');
+  }
+  function repeat(t) {
+    var of = t.of, q = t.q, many = q === '*' ? 'any number of ' : 'one or more ', w; if (of.t === 'any') { return q === '*' ? 'anything, even nothing' : q === '+' ? 'one or more characters' : 'one optional character'; }
+    if (of.t === 'group') { w = words(of.inner) || 'nothing'; return q === '?' ? 'an optional part kept as \\' + of.n + ' (' + w + ')' : 'a part that ' + (q === '*' ? 'can repeat or be missing' : 'can repeat') + ' (' + w + ')'; }
+    if (of.t === 'set') { w = setWords(of); return q === '?' ? 'an optional ' + w.replace(/^an? /, '').replace(/^one of /, '') : /^a digit from/.test(w) ? many + w.replace(/^a digit/, 'digits') : /^a character/.test(w) ? many + w.replace(/^a character that is/, 'characters that are') : (q === '*' ? 'any number of ' : 'one or more of ') + w.replace(/^one of /, ''); }
+    w = words([of]); return q === '?' ? 'an optional ' + w : q === '*' ? 'any number of ' + w + ', or none' : 'one or more of ' + w;
+  }
+  function setWords(t) { var b = t.body.replace(/(.)-(.)|(.)/g, function (z, x, y, k) { return (k || x + ' to ' + y) + ', '; }).replace(/, $/, '').replace(/, ([^,]*)$/, ' or $1'); return t.neg ? 'a character that is not ' + b : /^\d to \d$/.test(b) ? 'a digit from ' + b : 'one of ' + b; }
+  function explain(r) {
+    if (r.error) { return ''; } var a = r.toks[0] && r.toks[0].t === 'start', z = r.toks.length && r.toks[r.toks.length - 1].t === 'end', w = words(r.toks), s;
+    if (/^\^?\.\*\$?$/.test(r.from)) { s = 'Any number'; } else if (!w) { s = r.from === '' ? 'Any number' : a && z ? 'An empty number' : 'Any number'; }
+    else { s = (a && z ? 'The whole number must be ' : a ? 'The number must start with ' : z ? 'The number must end with ' : 'Anywhere in the number: ') + w; }
+    s += '. ';
+    if (!r.reject && /^(\^?|\$)$/.test(r.from) && r.parts.some(function (p) { return p.s !== undefined; })) { var add0 = r.parts.map(function (p) { return p.s || ''; }).join(''); return add0 + ' is added ' + (r.from === '$' ? 'at the end' : 'in front') + ' of any number. The rest stays.' + (r.type || r.plan ? ' The type or plan is changed as written.' : ''); }
+    if (r.reject) { return s + 'The rule then rejects the call, but only when it is used with call-block.'; }
+    var whole = (a && z) || (/\.[*+](\\\))*\$?$/.test(r.from) && a), bits = [], to; r.parts.forEach(function (p) { if (p.s !== undefined) { if (bits.length && bits[bits.length - 1].s) { bits[bits.length - 1].t += p.s; } else { bits.push({ s: 1, t: p.s }); } } else { bits.push({ t: p.g === 0 ? 'everything that matched' : r.dead[p.g] ? 'nothing (\\' + p.g + ' is empty)' : '\\' + p.g }); } }); to = bits.map(function (b) { return b.t; }).join(', then ');
+    s += r.parts.length ? (whole ? 'The number becomes ' : 'That part becomes ') + to + '.' : r.from === '' ? 'The number stays as it is.' : 'That part is deleted.';
+    if (!whole && !/^\.\*/.test(r.from) && w && r.from !== '') { s += (a ? ' The digits after it stay.' : z ? ' The digits before it stay.' : ' The other digits stay, and only the first place that fits is changed.'); }
+    if (r.type) { s += r.type[0] === 'any' ? ' The number type becomes ' + r.type[1] + '.' : ' Only for calls with number type ' + r.type[0] + (r.type[1] ? ', which becomes ' + r.type[1] : '') + '.'; if (['any', 'unknown'].indexOf(r.type[0]) < 0) { s += ' A SIP call has no such type, so this rule never runs for SIP.'; } }
+    if (r.plan) { s += r.plan[0] === 'any' ? ' The numbering plan becomes ' + r.plan[1] + '.' : ' Only for numbering plan ' + r.plan[0] + (r.plan[1] ? ', which becomes ' + r.plan[1] : '') + '.'; if (['any', 'unknown'].indexOf(r.plan[0]) < 0) { s += ' A SIP call has no such plan, so this rule never runs for SIP.'; } }
+    return s;
+  }
+
+  /* ---------- ready-made rules ---------- */
+  function esc(s) { return String(s).replace(/[+*]/g, '\\$&'); }
+  function dots(n) { return new Array(+n + 1).join('.'); }
+  var D = function (v, min, max) { v = parseInt(v, 10); return isNaN(v) ? min : Math.max(min, Math.min(max, v)); };
+  function digits(v) { return String(v || '').replace(/[\s()\-.\/]/g, ''); }
+  function bad(m) { return { error: m }; }
+  function plainNum(v, what) { v = digits(v); return /^\+?[0-9*#]{1,20}$/.test(v) ? v : bad(what + ' must be digits, with an optional + in front.'); }
+  function count(v) { v = String(v).trim(); return /^\d{1,2}$/.test(v) && +v > 0 && +v <= 32 ? +v : bad('Type a number of digits from 1 to 32.'); }
+  function blocks(a, b) { // 1250-1275 becomes 12[5-6]. and 127[0-5]
+    var n = a.length, o = [], ta = a.slice(1), tb = b.slice(1), lo = +a[0], hi = +b[0]; if (!n) { return ['']; } if (/^0+$/.test(a) && /^9+$/.test(b)) { return [dots(n)]; } if (lo === hi) { return blocks(ta, tb).map(function (x) { return a[0] + x; }); }
+    if (/[^0]/.test(ta)) { o = blocks(ta, ta.replace(/./g, '9')).map(function (x) { return a[0] + x; }); lo++; } var top = /[^9]/.test(tb) ? hi - 1 : hi; if (lo <= top) { o.push((lo === 0 && top === 9 ? '.' : lo === top ? String(lo) : '[' + lo + '-' + top + ']') + dots(n - 1)); } if (top < hi) { o = o.concat(blocks(tb.replace(/./g, '0'), tb).map(function (x) { return b[0] + x; })); } return o;
+  }
+  function range(v) { // 12.., 12xx or 1200-1299
+    v = String(v || '').replace(/\s/g, '').replace(/x/gi, '.'); var m = /^(\d+)-(\d+)$/.exec(v); if (!m) { return /^[0-9.\[\]\-]{1,40}$/.test(v) && !compile('^' + v + '$').error ? [v] : bad('Write the range as 12.. or 12xx or 1200-1299.'); }
+    if (m[1].length !== m[2].length || m[1] > m[2]) { return bad('Both ends of the range need the same number of digits, the lower one first.'); } var B = blocks(m[1], m[2]); return B.length > 20 ? bad('This range needs ' + B.length + ' rules. Split it into smaller ranges.') : B;
+  }
+  function sample(x, y) { var r = /^\+?1$/.test(y || '') ? '4085551234' : /(011|00)$/.test(x) ? '442079460123' : /1$/.test(x) ? '4085551234' : /^\+$/.test(x) ? '442079460123' : x === '0' ? '2079460123' : x === '9' ? '14085551234' : '5551234567890'.slice(0, Math.max(4, 10 - x.length)); return x + r; }
+  function national(x) { return /^\+1[2-9]/.test(x) ? x.slice(2) : /^1[2-9]\d{2,}/.test(x) ? x.slice(1) : x; }
+  function world(v) { var x = national(v.x); return x[0] === '+' || x.length + v.n <= 10 ? x : '+' + x; } // more than ten digits: with a country code
+  var RECIPES = [
+    { id: 'strip', name: 'Remove leading digits', f: [['x', 'Digits to remove', '9', 'num']], make: function (v) { return ['/^' + esc(v.x) + '/ //']; }, ex: function (v) { return [sample(v.x)]; } },
+    { id: 'swap', name: 'Replace leading digits', f: [['x', 'Starts with', '9011', 'num'], ['y', 'Change to', '+', 'to']], make: function (v) { return ['/^' + esc(v.x) + '/ /' + v.y + '/']; }, ex: function (v) { return [sample(v.x, v.y)]; } },
+    { id: 'prefix', name: 'Add digits in front', f: [['y', 'Digits to add', '9', 'num'], ['n', 'Only for numbers with this many digits', '11', 'count']], make: function (v) { return ['/^' + dots(v.n) + '$/ /' + v.y + '&/']; }, ex: function (v) { return [(v.n === 11 ? '14085551234' : v.n === 10 ? '4085551234' : '12345678901234567890123456789012').slice(0, v.n)]; } },
+    { id: 'us', name: 'US and Canada number to +1 format', f: [], make: function () { return ['/^1\\([2-9]..[2-9]......\\)$/ /+1\\1/', '/^\\([2-9]..[2-9]......\\)$/ /+1\\1/']; }, ex: function () { return ['4085551234', '14085551234']; } },
+    { id: 'us10', name: '+1 number to 10 digits', f: [], make: function () { return ['/^\\+1\\(..........\\)$/ /\\1/', '/^1\\(..........\\)$/ /\\1/']; }, ex: function () { return ['+14085551234', '14085551234']; } },
+    { id: 'us11', name: '+1 number to 11 digits', f: [], make: function () { return ['/^\\+1\\(..........\\)$/ /1\\1/']; }, ex: function () { return ['+14085551234']; } },
+    { id: 'plus', name: 'Remove a leading +', f: [], make: function () { return ['/^\\+/ //']; }, ex: function () { return ['+442079460123']; } },
+    { id: 'intl', name: '+ to 011 for US providers', f: [], make: function () { return ['/^\\+1\\(..........\\)$/ /1\\1/', '/^\\+/ /011/']; }, ex: function () { return ['+442079460123', '+14085551234']; } },
+    { id: 'last', name: 'Keep only the last digits', f: [['n', 'How many digits', '4', 'count']], make: function (v) { return ['/^.*\\(' + dots(v.n) + '\\)$/ /\\1/']; }, ex: function () { return ['+14085551234']; } },
+    { id: 'ext', name: 'Extension to full number', f: [['x', 'Extension range', '12xx', 'range'], ['y', 'Digits in front', '+1408555', 'num']], make: function (v) { return v.x.map(function (x) { return '/^' + x + '$/ /' + v.y + '&/'; }); }, ex: function (v) { return v.x.slice(0, 4).map(function (x) { return x.replace(/\[(\d)[^\]]*\]/g, '$1').replace(/\./g, '3'); }); } },
+    { id: 'did', name: 'Provider number to extension', f: [['x', 'Leading digits of your numbers', '408555', 'num'], ['n', 'Extension length', '4', 'count']], make: function (v) { var x = world(v); return [x[0] === '+' ? '/^\\+?' + x.slice(1) + '\\(' + dots(v.n) + '\\)$/ /\\1/' : '/^\\+?1?' + x + '\\(' + dots(v.n) + '\\)$/ /\\1/']; }, ex: function (v) { var x = world(v), t = '1234567890'.slice(0, Math.min(v.n, 10)); return x[0] === '+' ? [x + t, x.slice(1) + t] : ['+1' + x + t, x + t]; } },
+    { id: 'main', name: 'Show one main number for everyone', f: [['y', 'Main number', '+14085550100', 'num']], make: function (v) { return ['/^.*$/ /' + v.y + '/']; }, ex: function () { return ['1234']; } },
+    { id: 'block', name: 'Block callers', f: [['x', 'Caller number starts with', '900', 'num']], make: function (v) { var x = national(v.x); return ['reject /^' + (x[0] === '+' ? '\\+' + x.slice(1) : '\\+?1?' + x) + '/']; }, ex: function (v) { var x = national(v.x), r = '5551234'.slice(0, Math.max(0, 10 - x.replace('+', '').length)); return [(x[0] === '+' ? x : '+1' + x) + r, '+14085551234']; } }
+  ];
+  function recipe(id, v) {
+    var r = RECIPES.filter(function (x) { return x.id === id; })[0], a = {}, e = ''; v = v || {};
+    r.f.forEach(function (f) { var x = v[f[0]] === undefined ? f[2] : String(v[f[0]]), y = f[3] === 'num' ? plainNum(x, 'This field') : f[3] === 'count' ? count(x) : f[3] === 'range' ? range(x) : digits(x); if (f[3] === 'to' && !/^\+?[0-9*#]*$/.test(y)) { y = bad('The new digits can be 0 to 9, * and #, with an optional + in front.'); } if (y && y.error) { e = e || f[1] + ': ' + y.error; } a[f[0]] = y; });
+    if (e) { return { error: e, rules: [], tests: [] }; } return { rules: r.make(a), tests: r.ex(a) };
+  }
+
+  /* ---------- text to copy ---------- */
+  function config(set, ctrlV) { var t = 'voice translation-rule ' + set.id + '\n' + set.rules.filter(function (r) { return !r.error; }).map(function (r) { return ' rule ' + r.n + (r.reject ? ' reject' : '') + ' /' + r.from + '/' + (r.reject ? '' : ' /' + r.to + '/') + (r.type ? ' type ' + r.type.filter(Boolean).join(' ') : '') + (r.plan ? ' plan ' + r.plan.filter(Boolean).join(' ') : ''); }).join('\n'); return ctrlV ? t.replace(/\?/g, '\x16?') : t; }
+  function commands(set, nums, call) { var ty = set.rules.some(function (r) { return r.type || r.plan; }), t = ty ? ' type ' + ((call && call.type) || 'unknown') + ' plan ' + ((call && call.plan) || 'unknown') : ''; return nums.map(function (n) { return 'test voice translation-rule ' + set.id + ' ' + n + t; }).join('\n'); }
+  var WORD = /^(reject(ed)?|block(ed)?|none|no match|unchanged|no change|same|empty)$/i;
+  function howMany(x) { return (x.match(/\d/g) || []).length; }
+  function apart(a) { // several numbers in one line, or one number written with spaces?
+    var c = a.split(/\s*[,;]\s*/).filter(Boolean); if (c.length > 1 && c.every(function (x) { return howMany(x) > 1; })) { return c; } if ((a.match(/(^|\s)\+/g) || []).length > 1) { return a.split(/\s+(?=\+)/); }
+    var b = a.split(/\s+/), n = b.map(howMany); if (b.length < 2 || !n.every(function (x) { return x > 2; }) || a[0] === '+') { return [a]; } var same = n[0] > 3 && n.every(function (x) { return x === n[0]; }), big = n.some(function (x) { return x > 6; }) && !(b.length === 2 && n[0] < 5 && n[1] < 9); return same || big ? b : [a];
+  }
+  function tests(text) { // one number per line, with an optional expected result
+    var out = []; String(text || '').split('\n').forEach(function (l) {
+      l = l.replace(/^\s*(?:\d{1,3}[.)]|[-*\u2022])\s+(?=[+(\d<"]|sip|tel)/i, function (z, i, all) { return howMany(l.slice(z.length)) > 2 ? '' : z; }); var uri = /\b(sips?|tel):/i.test(l), m = /^\s*(.*?)\s*(?:=>|->|\u2192|\t| = )\s*(.*?)\s*$/.exec(l) || (!uri && (/^\s*([+\d(][^=]*?)\s*=\s*([^=]*?)\s*$/.exec(l) || /^\s*([+\d(].*?)\s+[>:]\s+(.*?)\s*$/.exec(l))), a = m ? m[1] : l.trim(), w = m && m[2] ? m[2] : null, L = m || uri ? [a] : apart(a); if (!a) { return; }
+      L.forEach(function (x) { var y = clean(x), odd = !uri && /\d\s+\d/.test(x) && x.trim()[0] !== '+' && [7, 10, 11].indexOf(howMany(x)) < 0 && !/^(00|011)/.test(y); if (y) { out.push({ n: y, want: w === null ? null : WORD.test(w) ? w.toLowerCase().replace(/^(rejected|block|blocked)$/, 'reject').replace(/^(no change|same)$/, 'unchanged') : clean(w) }); if (odd) { out[out.length - 1].joined = x.trim(); } } });
+    }); return out;
+  }
+  return { parse: parse, translate: translate, compile: compile, compileTo: compileTo, rule: rule, explain: explain, recipes: RECIPES, recipe: recipe, config: config, commands: commands, tests: tests, clean: clean, valid: valid, types: TYPES, plans: PLANS };
+}));
+/* shared page helpers. Everything is built with textContent, so pasted text can never run as code. */
+var TK = (function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var P = {
+    ok: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.6-1.6 2.4 2.4 5-5 1.6 1.6z', bad: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 12.6-1.6 1.6L12 13.6l-2.6 2.6-1.6-1.6 2.6-2.6-2.6-2.6 1.6-1.6 2.6 2.6 2.6-2.6 1.6 1.6-2.6 2.6z',
+    warn: 'M12 2.5 1.5 21h21L12 2.5zm1.1 15.6h-2.2v-2.2h2.2v2.2zm0-3.8h-2.2V9.2h2.2v5.1z', info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.1 15h-2.2v-6.4h2.2V17zm0-8.4h-2.2V6.4h2.2v2.2z', wait: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4 13.4-1.2 1.4-4-3.2V6.6h1.9v6l3.3 2.8z', lock: 'M12 1.8a5 5 0 0 0-5 5V9H5.5v12.2h13V9H17V6.8a5 5 0 0 0-5-5zm-3 7.2V6.8a3 3 0 0 1 6 0V9H9z' };
+  P.fail = P.bad; P.cause = P.bad;
+  function h(tag, a) {
+    var e = document.createElement(tag), i, k;
+    if (a) { for (k in a) { if (k === 'text') { e.textContent = a[k]; } else if (k === 'on') { for (i in a.on) { e.addEventListener(i, a.on[i]); } } else if (a[k] !== null && a[k] !== undefined && a[k] !== false) { e.setAttribute(k === 'cls' ? 'class' : k, a[k] === true ? '' : a[k]); } } }
+    for (i = 2; i < arguments.length; i++) { add(e, arguments[i]); } return e;
+  }
+  function add(e, c) { if (c === null || c === undefined || c === false || c === '') { return; } if (Array.isArray(c)) { c.forEach(function (x) { add(e, x); }); return; } e.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c))); }
+  function s(tag, a) { var e = document.createElementNS(NS, tag), k, i; for (k in a) { if (k === 'text') { e.textContent = a[k]; } else { e.setAttribute(k, a[k]); } } for (i = 2; i < arguments.length; i++) { if (arguments[i]) { e.appendChild(arguments[i]); } } return e; }
+  function icon(n) { return s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: P[n] || P.info, fill: 'currentColor' })); }
+  // commands inside sentences: `text in backticks` becomes code
+  function rich(t) { return String(t || '').split(/(`[^`]+`)/).map(function (x) { return x[0] === '`' && x.length > 2 ? h('code', { text: x.slice(1, -1) }) : x; }); }
+  function copyBtn(get, label) { var b = h('button', { type: 'button', cls: 'sm', text: label || 'Copy' }); b.addEventListener('click', function () { var t = typeof get === 'function' ? get() : get; function ok() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label || 'Copy'; }, 1500); } if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(ok, old); } else { old(); } function old() { var x = h('textarea', { cls: 'tk-sr' }); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); ok(); } catch (e) { b.textContent = 'Press Ctrl+C'; } x.remove(); } }); return b; }
+  function verdict(level, title, text, extra) { return h('div', { cls: 'tk-v lv-' + level, role: 'status' }, icon(level), h('div', { style: 'min-width:0;flex:1' }, h('h3', { text: title }), text ? h('p', null, rich(text)) : null, extra)); }
+  function row(level, title, text, extra) { return h('li', { cls: 'lv-' + level }, icon(level), h('div', null, h('strong', { text: title }), text ? h('p', null, rich(text)) : null, extra)); }
+  function card(title, sub) { var c = h('section', { cls: 'tk-c' }, h('h3', { text: title }), sub ? h('p', { cls: 'tk-sub', text: sub }) : null), i; for (i = 2; i < arguments.length; i++) { add(c, arguments[i]); } return c; }
+  function tag(level, text) { return h('span', { cls: 'tk-tag lv-' + level, text: text }); }
+  function clear(e) { while (e.firstChild) { e.removeChild(e.firstChild); } return e; }
+  // wires a textarea: paste and drop run at once, typing runs after a pause
+  function input(box, run, opt) {
+    opt = opt || {}; var t = null; function soon(ms) { clearTimeout(t); t = setTimeout(run, ms); }
+    box.addEventListener('paste', function () { soon(30); }); box.addEventListener('input', function () { soon(450); });
+    ['dragover', 'dragenter'].forEach(function (n) { box.addEventListener(n, function (e) { e.preventDefault(); box.classList.add('drop'); }); });
+    ['dragleave', 'drop'].forEach(function (n) { box.addEventListener(n, function () { box.classList.remove('drop'); }); });
+    box.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (!f) { return; } e.preventDefault(); file(f); });
+    function file(f) { if (f.size > (opt.max || 3e7)) { opt.big && opt.big(f); return; } if (opt.bytes) { f.arrayBuffer().then(function (b) { opt.bytes(new Uint8Array(b), f); }); } else { f.text().then(function (x) { box.value = x; run(); }); } }
+    return file;
+  }
+  // a Paste button: reads the clipboard when the browser allows it, otherwise it puts the cursor in the box
+  function pasteBtn(box, run, label) { var b = h('button', { type: 'button', text: label || 'Paste' }); b.addEventListener('click', function () { function hand() { box.focus(); box.select(); b.textContent = 'Press Ctrl+V'; setTimeout(function () { b.textContent = label || 'Paste'; }, 2500); } if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { if (t) { box.value = t; run(); } else { hand(); } }, hand); } else { hand(); } }); return b; }
+  function files(list, box, run, add) { var a = [].slice.call(list), n = a.length, out = []; if (!n) { return; } a.forEach(function (f, i) { f.text().then(function (x) { out[i] = x.replace(/\s+$/, ''); if (!--n) { box.value = (add && box.value.trim() ? box.value.replace(/\s+$/, '') + '\n' : '') + out.join('\n'); run(); } }); }); }
+  function save(name, text, type) { var u = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' })), l = h('a', { href: u, download: name }); document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
+  function saveBtn(name, get, label, type) { return h('button', { type: 'button', cls: 'sm', text: label, on: { click: function () { save(name, get(), type); } } }); }
+  // the copy button stands above the text, so it never hides a command
+  function code(text, label, extra) { return h('div', { cls: 'tk-code' }, h('div', { cls: 'tk-codebar' }, copyBtn(function () { return text; }, label || 'Copy'), extra || null), h('pre', { cls: 'tk-raw', text: text })); }
+  // tables: Excel gets text cells, so a phone number keeps its plus sign and its zeros
+  function esc(v) { return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clean(v) { return String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''); }
+  function isNum(v) { return typeof v === 'number'; }
+  function copyTable(get, label) {
+    var b = h('button', { type: 'button', cls: 'sm', text: label || 'Copy for Excel' }); function done(ok) { b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(function () { b.textContent = label || 'Copy for Excel'; }, 1600); }
+    b.addEventListener('click', function () {
+      var R = get(), tsv = R.map(function (r) { return r.map(function (v) { return clean(v).replace(/[\t\r\n]+/g, ' '); }).join('\t'); }).join('\r\n'), html = '<html><head><meta charset="utf-8"><style>td,th{white-space:nowrap}</style></head><body><table>' + R.map(function (r, i) { return '<tr>' + r.map(function (v) { return (i ? '<td' : '<th') + (isNum(v) ? '' : ' style="mso-number-format:\'\\@\'"') + '>' + esc(clean(v)) + (i ? '</td>' : '</th>'); }).join('') + '</tr>'; }).join('') + '</table></body></html>';
+      function plain() { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(tsv).then(function () { done(true); }, function () { old(); }); } else { old(); } }
+      function old() { var t = h('textarea', { style: 'position:fixed;left:-99rem' }); t.value = tsv; document.body.appendChild(t); t.select(); var k = false; try { k = document.execCommand('copy'); } catch (e) { k = false; } t.remove(); done(k); }
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) { try { navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([tsv], { type: 'text/plain' }) })]).then(function () { done(true); }, plain); return; } catch (e) { plain(); return; } } plain();
+    }); return b;
+  }
+  function xlsx(R, sheet) { // a small, uncompressed workbook. Text cells are text, numbers are numbers
+    var enc = new TextEncoder(), T = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) { c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; } T[n] = c >>> 0; }
+    function crc(b) { var x = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) { x = T[(x ^ b[i]) & 255] ^ (x >>> 8); } return (x ^ 0xFFFFFFFF) >>> 0; }
+    function col(i) { var o = ''; i++; while (i) { o = String.fromCharCode(65 + (i - 1) % 26) + o; i = Math.floor((i - 1) / 26); } return o; }
+    var W = (R[0] || []).map(function (v, i) { return Math.min(60, Math.max(8, R.slice(0, 200).reduce(function (m, r) { return Math.max(m, String(r[i] === undefined || r[i] === null ? '' : r[i]).length); }, 0) + 2)); });
+    var rows = R.map(function (r, y) { return '<row r="' + (y + 1) + '">' + r.map(function (v, x) { var ref = col(x) + (y + 1); return isNum(v) ? '<c r="' + ref + '"><v>' + v + '</v></c>' : '<c r="' + ref + '" t="inlineStr"' + (y ? '' : ' s="1"') + '><is><t xml:space="preserve">' + esc(clean(v)) + '</t></is></c>'; }).join('') + '</row>'; }).join('');
+    var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', M = 'http://schemas.openxmlformats.org/', F = [
+      ['[Content_Types].xml', X + '<Types xmlns="' + M + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels', X + '<Relationships xmlns="' + M + 'package/2006/relationships"><Relationship Id="rId1" Type="' + M + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml', X + '<workbook xmlns="' + M + 'spreadsheetml/2006/main" xmlns:r="' + M + 'officeDocument/2006/relationships"><sheets><sheet name="' + esc(sheet || 'Report') + '" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels', X + '<Relationships xmlns="' + M + 'package/2006/relationships"><Relationship Id="rId1" Type="' + M + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + M + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml', X + '<styleSheet xmlns="' + M + 'spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>'],
+      ['xl/worksheets/sheet1.xml', X + '<worksheet xmlns="' + M + 'spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' + W.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' + rows + '</sheetData></worksheet>']];
+    var out = [], dir = [], pos = 0; function le(v, b) { var a = []; while (b--) { a.push(v & 255); v = v >>> 8; } return a; } function push(a) { var u = a instanceof Uint8Array ? a : new Uint8Array(a); out.push(u); pos += u.length; }
+    F.forEach(function (f) { var nm = enc.encode(f[0]), d = enc.encode(f[1]), s = crc(d), at = pos, head = [].concat(le(20, 2), le(0x0800, 2), le(0, 2), le(0, 2), le(0x5A21, 2), le(s, 4), le(d.length, 4), le(d.length, 4), le(nm.length, 2), le(0, 2)); push([0x50, 0x4B, 3, 4].concat(head)); push(nm); push(d); dir.push([nm, head, at]); });
+    var start = pos; dir.forEach(function (x) { push([0x50, 0x4B, 1, 2].concat(le(20, 2), x[1], le(0, 2), le(0, 2), le(0, 2), le(0, 4), le(x[2], 4))); push(x[0]); }); var len = pos - start; push([0x50, 0x4B, 5, 6].concat(le(0, 2), le(0, 2), le(dir.length, 2), le(dir.length, 2), le(len, 4), le(start, 4), le(0, 2)));
+    return new Blob(out, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  function saveBlob(name, blob) { var u = URL.createObjectURL(blob), l = h('a', { href: u, download: name }); document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
+  function excelBtn(name, get, label) { return h('button', { type: 'button', cls: 'sm', text: label || 'Save as Excel file', on: { click: function () { saveBlob(name, xlsx(get())); } } }); }
+  function csv(R) { return '\ufeff' + R.map(function (r) { return r.map(function (v) { v = clean(v); if (/^[=@]/.test(v)) { v = "'" + v; } return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n'); }
+  // bring the answer into view after a button press, but not while somebody types
+  function reveal(e) { if (!e || !e.firstChild) { return; } var t = e.getBoundingClientRect().top; if (t > window.innerHeight * 0.55 || t < 0) { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  // redraw a part of the page and put the keyboard back where it was. Elements are found again by data-k
+  function keep(fn) { var a = document.activeElement, k = a && a.getAttribute && a.getAttribute('data-k'), y = window.pageYOffset, p = null; try { p = a && a.selectionStart; } catch (e) { p = null; } fn(); if (k) { var b = document.querySelector('[data-k="' + k.replace(/"/g, '') + '"]'); if (b && b !== document.activeElement) { b.focus({ preventScroll: true }); if (p !== null && p !== undefined && b.setSelectionRange) { try { b.setSelectionRange(p, p); } catch (e) { /* not a text field */ } } } window.scrollTo(window.pageXOffset, y); } }
+  function guard(out, fn) { return function () { try { fn.apply(null, arguments); } catch (e) { clear(out); out.appendChild(verdict('bad', 'I could not read this text', 'Something in it surprised me, so I show nothing rather than something wrong. Check that you pasted the complete text. (' + String(e && e.message || e).slice(0, 120) + ')')); } }; }
+  function lock(e) { e.appendChild(icon('lock')); e.appendChild(document.createTextNode('Stays in your browser. Nothing is uploaded.')); }
+  return { copyTable: copyTable, excelBtn: excelBtn, xlsx: xlsx, csv: csv, reveal: reveal, keep: keep, guard: guard, pasteBtn: pasteBtn, files: files, save: save, saveBtn: saveBtn, code: code, lock: lock, h: h, s: s, add: add, icon: icon, rich: rich, copyBtn: copyBtn, verdict: verdict, row: row, card: card, tag: tag, clear: clear, input: input };
+}());
+;
+(function () {
+  'use strict';
+  var h = TK.h, $ = function (i) { return document.getElementById('tr-' + i); }, box = $('in'), nums = $('num'), out = $('out'); if (!box) { return; }
+  var EX = [
+    ['Remove a 9 and send +1', 'voice translation-rule 1\n rule 1 /^91\\([2-9]..[2-9]......\\)$/ /+1\\1/\n rule 2 /^9\\([2-9]..[2-9]......\\)$/ /+1\\1/\n rule 3 /^9011\\(.*\\)/ /+\\1/', '914085551234 => +14085551234\n94085551234 => +14085551234\n9011442079460123 => +442079460123\n1001'],
+    ['Provider number to extension', 'voice translation-rule 10\n rule 1 /^\\+?1?408555\\(1...\\)$/ /\\1/\n rule 2 /^\\+?1?4085550100$/ /1999/', '+14085551234 => 1234\n14085551234 => 1234\n4085550100 => 1999\n4085552000'],
+    ['Rules with mistakes', 'voice translation-rule 20\n rule 1 /^9(.*)/ /\\1/\n rule 2 /^\\d+$/ /1000/\n rule 3 /^\\(...\\)555\\(....\\)$/ /\\2+\\1/\n rule 4 /^4/ /5/ type national national\n rule 5 /^408/ /415/\n rule 6 /^4085/ /4155/', '914085551234\n4085551234'],
+    ['Block some callers', 'voice translation-rule 30\n rule 1 reject /^\\+?1?900/\n rule 2 reject /^\\+53/\n!\nvoice translation-profile BLOCK-IN\n translate calling 30\n!\ndial-peer voice 100 voip\n call-block translation-profile incoming BLOCK-IN\n call-block disconnect-cause incoming call-reject', '+19005551234 => reject\n+5371234567 => reject\n+14085551234 => unchanged']
+  ];
+  var cfg = null, cur = null;
+  function opt(sel, list, val) { TK.clear(sel); list.forEach(function (x) { sel.appendChild(h('option', { value: x[0], text: x[1] })); }); if (val !== undefined) { sel.value = val; } }
+  opt($('type'), [['unknown', 'SIP call (no number type)']].concat(Xlate.types.filter(function (t) { return t !== 'any' && t !== 'unknown'; }).map(function (t) { return [t, 'ISDN call, type ' + t]; })).concat([['isdnu', 'ISDN call, type unknown']]));
+  opt($('plan'), Xlate.plans.filter(function (t) { return t !== 'any'; }).map(function (t) { return [t, t]; }), 'isdn');
+  function seg(r) { var x = r.hit; return h('span', { cls: 'tk-seg' }, x.before ? h('span', { cls: 'c', text: x.before }) : null, h('i', { cls: 'a', text: x.part || '\u2205', title: 'This part matched' }), x.after ? h('span', { cls: 'c', text: x.after }) : null); }
+  function segOut(r) { var x = r.hit; return h('span', { cls: 'tk-seg' }, x.before ? h('span', { cls: 'c', text: x.before }) : null, x.rep ? h('i', { cls: 'b', text: x.rep, title: 'This part is new' }) : null, x.after ? h('span', { cls: 'c', text: x.after }) : null, r.out === '' ? h('em', { text: '(empty)' }) : null); }
+  var WHY = { refused: 'This rule does not work on a router, so I left it out.', skip: 'Not reached. An earlier rule already decided.', hit: 'It matches.', reject: 'It matches and rejects the call.', error: 'It matches, but the result cannot be used.' };
+  function why(t) { return t.s === 'no' ? t.why : t.s === 'type' ? 'It wants number type ' + t.want + (t.got === 'unknown' ? ', and this call has none.' : ', and this call has ' + t.got + '.') : t.s === 'plan' ? 'It wants numbering plan ' + t.want + ', and this call has ' + t.got + '.' : WHY[t.s]; }
+  function passed(t, r) { if (t.want === null) { return null; } var w = t.want; if (w === 'reject') { return r.status === 'reject'; } if (w === 'empty') { return r.status === 'match' && r.out === ''; } if (/^(none|no match|unchanged)$/.test(w)) { return r.status === 'none' || (r.status === 'match' && r.out === t.n) || r.status === 'error'; } return r.status !== 'reject' && r.out === w; }
+  function run() {
+    TK.clear(out); $('opt').classList.add('tk-hide'); if (!box.value.trim()) { cfg = null; cur = null; if (nums.value.trim()) { out.appendChild(TK.verdict('info', 'Paste a rule first', 'I have your numbers. Now put a translation rule into the box on the left, or use "Make a rule for me".')); } return; }
+    cfg = Xlate.parse(box.value); if (!cfg.sets.length) { cur = null; out.appendChild(TK.verdict('warn', cfg.old ? 'This is the old translation-rule command' : 'I found no translation rules', cfg.old ? 'It works in another way than `voice translation-rule`, and I do not test it. Cisco replaced it long ago. Write the rules new, for example with "Make a rule for me".' : 'I look for lines such as `rule 1 /^9/ //`. You can paste the output of `show run | section translation`.')); return; }
+    if (cfg.old && cfg.sets.every(function (x) { return x.rules.every(function (r) { return r.error && /old `?translation-rule/.test(r.error.why + r.error.fix); }); })) { cur = null; out.appendChild(TK.verdict('warn', 'This is the old translation-rule command', 'It works in another way than `voice translation-rule`, and I do not test it. Cisco replaced it long ago. Write the rules new, for example with "Make a rule for me".')); return; }
+    var keep = $('set').value; opt($('set'), cfg.sets.map(function (s) { return [s.id, 'voice translation-rule ' + s.id + ' (' + s.rules.length + ' rule' + (s.rules.length === 1 ? '' : 's') + ')']; })); if (cfg.sets.some(function (s) { return s.id === keep; })) { $('set').value = keep; }
+    cur = cfg.sets.filter(function (s) { return s.id === $('set').value; })[0]; var typed = cur.rules.some(function (r) { return r.type || r.plan; }), many = cfg.sets.length > 1; if (!typed) { $('type').value = 'unknown'; }
+    $('opt').classList.toggle('tk-hide', !typed && !many); $('set').parentNode.classList.toggle('tk-hide', !many); $('type').parentNode.classList.toggle('tk-hide', !typed); var sip = $('type').value === 'unknown'; $('planw').classList.toggle('tk-hide', sip || !typed);
+    if (cfg.show) { out.appendChild(h('p', { cls: 'tk-foot', text: 'I read the output of show voice translation-rule and turned it back into rules.' })); }
+    if (cfg.old) { out.appendChild(TK.verdict('warn', 'Part of your paste is the old translation-rule command', 'I do not test that one. The rest is below.')); }
+    if (!cur.rules.length) { out.appendChild(TK.verdict('info', 'voice translation-rule ' + cur.id + ' has no rules', 'Add a line such as ` rule 1 /^9/ //`, or use "Make a rule for me".')); return; }
+    var call = { type: $('type').value === 'isdnu' ? 'unknown' : $('type').value, plan: sip ? 'unknown' : $('plan').value }, T = Xlate.tests(nums.value), R = T.map(function (t) { return { t: t, r: Xlate.translate(cur, t.n, call) }; }), errs = cur.rules.filter(function (r) { return r.error; }), dead = cur.rules.filter(function (r) { return r.shadow && !R.some(function (x) { return x.r.rule === r; }); }), want = R.filter(function (x) { return x.t.want !== null; }), bad = want.filter(function (x) { return !passed(x.t, x.r); }), lost = cfg.skipped.filter(function (x) { return x.inSet === cur.id; });
+    var score = want.length ? (bad.length ? (want.length === 1 ? 'The number does' : bad.length + ' of ' + want.length + ' numbers do') + ' not give the result you want.' : want.length === 1 ? 'The number gives the result you want.' : 'All ' + want.length + ' numbers give the result you want.') : '';
+    var glued = T.filter(function (t) { return t.joined; }); if (glued.length) { out.appendChild(TK.verdict('info', 'I read "' + glued[0].joined + '" as one number', 'If these are several numbers, put each one on its own line. For an expected result, write `=>` between them.')); }
+    if (lost.length) { out.appendChild(TK.verdict('bad', 'I could not read line ' + lost[0].line + ': ' + lost[0].text, lost[0].why + (lost.length > 1 ? lost.length === 2 ? ' There is 1 more such line.' : ' There are ' + (lost.length - 1) + ' more such lines.' : ''))); }
+    if (errs.length) { out.appendChild(TK.verdict('bad', errs.length === 1 ? 'Rule ' + errs[0].n + ' does not work on a router' : errs.length + ' rules do not work on a router', (errs.length === 1 ? errs[0].error.why + ' ' + errs[0].error.fix : 'They are marked below, each with the reason and a fix. I left them out of the test.') + (score ? ' ' + score : ''))); }
+    else if (want.length) { out.appendChild(TK.verdict(bad.length ? 'bad' : 'ok', bad.length ? score.replace(/\.$/, '') : want.length === 1 ? 'Right: ' + R[0].t.n + ' gives the result you want' : 'All ' + want.length + ' expected results are right', bad.length ? 'The marked numbers below are open and show why.' : '')); }
+    else if (R.length === 1) { var o = R[0].r; out.appendChild(TK.verdict(o.status === 'match' ? 'ok' : o.status === 'none' ? 'info' : 'bad', o.status === 'match' ? (o.out === R[0].t.n ? 'The number stays the same: ' : R[0].t.n + ' becomes ') + (o.out || 'an empty number') : o.status === 'none' ? 'No rule matches ' + R[0].t.n : o.status === 'reject' ? 'Rule ' + o.rule.n + ' rejects ' + R[0].t.n : 'Rule ' + o.rule.n + ' matches, but the router cannot use the result', o.status === 'none' ? 'The number goes on unchanged.' : o.status === 'error' ? o.why + ' The number stays ' + o.out + ', and later rules are not tried.' : 'By rule ' + o.rule.n + '.')); }
+    else if (!R.length) { out.appendChild(TK.verdict('info', 'I read ' + cur.rules.length + ' rule' + (cur.rules.length === 1 ? '' : 's') + '. Now type a number', 'Put one or more phone numbers into the second box.')); }
+    if (R.length) {
+      var body = h('div'), rows = R.slice(0, 200).map(function (x) {
+        var r = x.r, ok = passed(x.t, r), lv = ok === false ? 'bad' : r.status === 'match' ? 'ok' : r.status === 'none' ? 'none' : 'bad', d = h('details', { style: 'margin-bottom:.5rem' }), s = h('summary', null, h('span', { style: 'display:inline-flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center;max-width:calc(100% - 1.4rem);vertical-align:middle;font-weight:400' }, r.hit ? seg(r) : h('span', { cls: 'tk-seg', text: x.t.n }), h('span', { text: '\u2192', 'aria-label': 'becomes' }), r.status === 'match' ? segOut(r) : r.status === 'reject' ? h('strong', { text: 'rejected' }) : h('span', { cls: 'tk-seg' }, r.out, ' ', h('small', { text: r.status === 'error' ? '(unchanged, result not usable)' : '(unchanged)' })), TK.tag(lv, r.rule ? 'rule ' + r.rule.n : 'no rule'), ok === null ? null : TK.tag(ok ? 'ok' : 'bad', ok ? 'as expected' : 'expected ' + x.t.want)));
+        d.appendChild(s); var ul = h('ul', { cls: 'tk-list' }); if (r.status === 'error') { ul.appendChild(TK.row('bad', 'The router says "Couldn\'t translate number"', r.why + ' It keeps the old number and does not try later rules.')); } if (r.cut) { ul.appendChild(TK.row('warn', 'The router cuts the result to 32 characters', '')); }
+        r.trace.forEach(function (t) { ul.appendChild(TK.row(t.s === 'hit' ? 'ok' : t.s === 'no' || t.s === 'type' || t.s === 'plan' ? 'info' : t.s === 'skip' ? 'wait' : 'bad', 'Rule ' + t.rule.n + '  ' + t.rule.raw.replace(/^rule \d+ /i, ''), why(t))); });
+        if (r.type && r.status === 'match' && r.rule.type) { ul.appendChild(TK.row('info', 'New number type: ' + r.type, 'It matters on ISDN trunks only.')); }
+        d.appendChild(h('div', null, ul)); if (R.length === 1 || ok === false) { d.open = true; } return d;
+      }); rows.forEach(function (d) { body.appendChild(d); });
+      var plain = R.map(function (x) { return x.t.n + '\t' + (x.r.status === 'reject' ? 'rejected' : x.r.out) + '\t' + (x.r.rule ? 'rule ' + x.r.rule.n : 'no match'); }).join('\n');
+      out.appendChild(TK.card('Your numbers', 'Yellow is the part that matched, green is new. Open a number to see every rule.', body, h('div', { cls: 'tk-bar' }, TK.copyBtn(plain, 'Copy results'), TK.copyBtn(function () { return Xlate.commands(cur, T.map(function (t) { return t.n; }), call); }, 'Copy router test commands')), h('p', { cls: 'tk-foot', text: 'With the test commands you can compare on your own router. If the router prints nothing, no rule matched.' })));
+    }
+    var ul = h('ul', { cls: 'tk-list' }); cur.rules.forEach(function (r) {
+      var sh = dead.indexOf(r) >= 0, lv = r.error ? 'bad' : sh || r.warn.length ? 'warn' : 'ok', ex = []; if (r.error) { ex.push(h('p', null, TK.rich(r.error.why + ' ' + r.error.fix))); if (r.error.router) { ex.push(h('p', { cls: 'tk-foot' }, 'The router answers: ', h('code', { text: (/^(Error|Incomplete)/.test(r.error.router) ? '' : '% ') + r.error.router }))); } if (r.better && !cfg.show) { ex.push(h('div', { style: 'margin-top:.5rem' }, TK.code(r.better, 'Copy', h('button', { type: 'button', cls: 'sm', text: 'Use this instead', on: { click: function () { useThis(r); run(); } } })), h('p', { cls: 'tk-foot', text: r.better.indexOf('\n') > 0 ? 'One rule for each case does what you mean.' : 'I think this is what you mean: ' + Xlate.explain(Xlate.rule(r.better, r.n)) }))); } } else { ex.push(h('p', { text: Xlate.explain(r) })); if (sh) { ex.push(h('p', null, h('strong', { text: 'Never used. ' }), 'Rule ' + r.shadow.join(' and ') + ' already takes every number this rule would match. Put the more exact rule first.')); } r.warn.forEach(function (w) { ex.push(h('p', null, TK.rich(w))); }); }
+      ul.appendChild(h('li', { cls: 'lv-' + lv }, TK.icon(lv), h('div', null, h('code', { text: r.raw }), ex)));
+    });
+    var q = cur.rules.some(function (r) { return !r.error && /\?/.test(r.from); }), okRules = cur.rules.some(function (r) { return !r.error; });
+    out.appendChild(TK.card('What each rule does', dead.length || errs.length || lost.length ? null : 'Every rule is valid.', ul));
+    if (okRules) { out.appendChild(TK.card('Copy to the router', (q ? 'These rules have a question mark, and IOS drops it in a normal paste. "Copy for the terminal" puts the Ctrl+V key in front of it. Use that one for PuTTY, SecureCRT and other SSH windows.' : '') + (errs.length ? ' Rules that do not work are left out.' : '') || null, terminal(Xlate.config(cur), Xlate.config(cur, true)), h('p', { cls: 'tk-foot' }, TK.rich('Enter `configure terminal` first. Check the result with `show run | section translation-rule ' + cur.id + '`.')), used())); }
+  }
+  function terminal(text, ctrl) { if (text === ctrl) { return TK.code(text); } var b = TK.code(ctrl.replace(/\x16/g, ''), 'Copy as plain text, for notes'), bar = b.querySelector('.tk-codebar'), t = TK.copyBtn(function () { return ctrl; }, 'Copy for the terminal'); t.style.background = '#2dd4bf'; bar.insertBefore(t, bar.firstChild); return b; }
+  function useThis(r) { // puts the corrected rule into the box. When it needs more numbers, the later rules of the set move back
+    var L = box.value.split('\n'), ind = /^\s*/.exec(L[r.line - 1])[0], N = r.better.split('\n'), more = N.length - 1, inSet = false, clash = cur.rules.some(function (x) { return x !== r && x.n > r.n && x.n <= r.n + more; });
+    if (more && clash) { L = L.map(function (l, i) { var m = /^\s*voice translation-rule (\d+)/i.exec(l); if (m) { inSet = m[1] === cur.id; return l; } if (i === r.line - 1 || !(inSet || cur.implied)) { return l; } return l.replace(/^(\s*(?:\S+[#>])?\s*rule\s+)(\d+)/i, function (z, a, n) { return +n > r.n ? a + (+n + more) : z; }); }); }
+    L[r.line - 1] = N.map(function (x) { return ind + x; }).join('\n'); box.value = L.join('\n'); run();
+  }
+  function used() { // where the set is applied, or how to apply it
+    var P = Object.keys(cfg.profiles).filter(function (k) { return Object.keys(cfg.profiles[k]).some(function (w) { return cfg.profiles[k][w] === cur.id; }); }), L = [];
+    P.forEach(function (k) { Object.keys(cfg.profiles[k]).forEach(function (w) { if (cfg.profiles[k][w] === cur.id) { var A = cfg.applied.filter(function (a) { return a.name === k; }); L.push('Profile ' + k + ' uses it for the ' + w + ' number' + (A.length ? ', on ' + A.map(function (a) { return a.where + ' (' + a.dir + ')'; }).join(', ') : ', but nothing in your paste uses the profile') + '.'); } }); });
+    if (L.length) { return h('p', { cls: 'tk-foot', text: L.join(' ') }); }
+    var rej = cur.rules.some(function (r) { return r.reject; }), t = 'voice translation-profile MY-PROFILE\n translate ' + (rej ? 'calling' : 'called') + ' ' + cur.id + '\n!\ndial-peer voice 100 voip\n ' + (rej ? 'call-block translation-profile incoming MY-PROFILE\n call-block disconnect-cause incoming call-reject' : 'translation-profile outgoing MY-PROFILE');
+    return h('details', { style: 'margin-top:.8rem' }, h('summary', { text: 'How to put it to work' }), h('div', null, h('p', null, TK.rich(rej ? 'A reject rule blocks a call only through `call-block`. In a normal translation-profile it does nothing.' : 'Use `translate called` for the dialed number and `translate calling` for the caller ID. `outgoing` changes what CUBE sends, `incoming` changes what it received, before it looks for the next dial-peer.')), TK.code(t)));
+  }
+  // rule maker
+  opt($('rec'), Xlate.recipes.map(function (r) { return [r.id, r.name]; }));
+  function vals() { var r = Xlate.recipes.filter(function (x) { return x.id === $('rec').value; })[0], v = {}; r.f.forEach(function (f, i) { v[f[0]] = $('v' + i).value; }); return v; }
+  function made() { return Xlate.recipe($('rec').value, vals()); }
+  function fields() { var r = Xlate.recipes.filter(function (x) { return x.id === $('rec').value; })[0]; [0, 1].forEach(function (i) { var f = r.f[i]; $('f' + i).classList.toggle('tk-hide', !f); if (f) { $('f' + i).querySelector('label').textContent = f[1]; $('v' + i).value = f[2]; } }); prev(); }
+  function prev() { var m = made(); $('add').disabled = $('new').disabled = !!m.error; if (m.error) { TK.clear($('prev')).appendChild(TK.verdict('warn', 'Not ready yet', m.error)); return; } var s = Xlate.parse(m.rules.join('\n')).sets[0], p = $('prev'); TK.clear(p); if (!s) { return; } var e = s.rules.filter(function (r) { return r.error; })[0]; var tx = m.rules.map(function (r, i) { return 'rule ' + (i + 1) + ' ' + r; }).join('\n'); p.appendChild(terminal(tx, tx.replace(/\?/g, '\x16?'))); if (e) { p.appendChild(TK.verdict('bad', 'That does not make a valid rule', e.error.why + ' ' + e.error.fix)); return; } p.appendChild(h('p', { cls: 'tk-foot', text: m.tests.map(function (n) { var r = Xlate.translate(s, n); return n + ' \u2192 ' + (r.status === 'reject' ? 'rejected' : r.status === 'none' ? 'unchanged' : r.out); }).join(',  ') })); }
+  function put(fresh) { var m = made(); if (m.error) { return; } var c = Xlate.parse(box.value), s = fresh ? null : (cur && c.sets.filter(function (x) { return x.id === cur.id; })[0]) || c.sets[0], n, id; if (s) { n = s.rules.reduce(function (a, r) { return Math.max(a, r.n); }, 0); var there = s.rules.map(function (r) { return r.raw.replace(/^rule\s+\d+\s+/i, '').replace(/\s+/g, ' '); }); m.rules = m.rules.filter(function (r) { return there.indexOf(r) < 0; }); if (!m.rules.length) { TK.clear($('prev')).appendChild(TK.verdict('info', 'This rule is already in your set', 'I did not add it again.')); return; } var L = box.value.replace(/\s+$/, '').split('\n'), last = Math.max.apply(null, s.rules.map(function (r) { return r.line; }).concat([s.line])), add = m.rules.map(function (r, i) { return ' rule ' + (n + i + 1) + ' ' + r; }); L.splice.apply(L, [last, 0].concat(add)); box.value = L.join('\n'); } else { id = c.sets.reduce(function (a, x) { return Math.max(a, +x.id); }, 0) + 1; box.value = (box.value.trim() ? box.value.replace(/\s+$/, '') + '\n!\n' : '') + 'voice translation-rule ' + id + '\n' + m.rules.map(function (r, i) { return ' rule ' + (i + 1) + ' ' + r; }).join('\n'); } var have = Xlate.tests(nums.value).map(function (t) { return t.n; }), plus = m.tests.filter(function (t) { return have.indexOf(t) < 0; }); if (plus.length) { nums.value = (nums.value.trim() ? nums.value.replace(/\s+$/, '') + '\n' : '') + plus.join('\n'); } run(); if (id) { $('set').value = String(id); run(); } TK.reveal(out); }
+  $('rec').addEventListener('change', fields); [0, 1].forEach(function (i) { $('v' + i).addEventListener('input', prev); }); $('add').addEventListener('click', function () { put(false); }); $('new').addEventListener('click', function () { put(true); });
+  run = TK.guard(out, run); TK.input(box, run); TK.input(nums, run); $('paste').appendChild(TK.pasteBtn(box, run, 'Paste rules')); ['set', 'type', 'plan'].forEach(function (i) { $(i).addEventListener('change', run); });
+  $('go').addEventListener('click', function () { run(); if (!out.firstChild) { out.appendChild(TK.verdict('info', 'Paste a rule first', 'Or choose an example to see how it works.')); } TK.reveal(out); }); $('clr').addEventListener('click', function () { box.value = ''; nums.value = ''; run(); box.focus(); });
+  EX.forEach(function (e, i) { $('ex').appendChild(h('option', { value: String(i), text: e[0] })); }); $('ex').addEventListener('change', function () { var e = EX[this.value]; this.value = ''; if (e) { box.value = e[1]; nums.value = e[2]; run(); TK.reveal(out); } });
+  TK.lock($('priv')); fields();
+}());
+//]]></script>
+
+</main><footer><p>Free, with no ads, no tracking and no sign-up. What you paste stays in your browser.</p><p>Made by <a href="https://iptbuzz.blogspot.com/">IPT Buzz</a>, a blog with lab-tested fixes for CUBE, CUCM and Expressway. Found a wrong answer? <a href="https://github.com/iptbuzz/iptbuzz.github.io/issues">Open an issue</a>, and leave out real names, numbers and addresses. Not affiliated with or endorsed by Cisco.</p></footer></body></html>

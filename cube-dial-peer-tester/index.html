@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cisco Dial-Peer Tester: Which Dial-Peer Does a Number Match?</title><meta name="description" content="Paste your CUBE dial-peers and a number. See which inbound and outbound dial-peer matches, and why the others do not."><link rel="canonical" href="https://iptbuzz.github.io/cube-dial-peer-tester/">
+<meta property="og:type" content="website"><meta property="og:title" content="Cisco Dial-Peer Tester: Which Dial-Peer Does a Number Match?"><meta property="og:description" content="Paste your CUBE dial-peers and a number. See which inbound and outbound dial-peer matches, and why the others do not."><meta property="og:url" content="https://iptbuzz.github.io/cube-dial-peer-tester/"><meta property="og:image" content="https://iptbuzz.github.io/logo.png"><meta name="twitter:card" content="summary">
+<link rel="icon" href="/logo.png"><style>:root{--night2:#10243a;--line:#dbe3eb;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#1b2836;font:400 1.04rem/1.65 var(--sans)}
+.top{background:#0a1424}.top div,main,footer{max-width:900px;margin:0 auto;padding:0 1.1rem}
+.top div{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;align-items:center;padding-top:.8rem;padding-bottom:.8rem}
+.top a{color:#cfe0ee;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{color:#fff;font-weight:700;margin-right:auto}
+main{padding-top:1.4rem;padding-bottom:2rem}h1{font-size:clamp(1.5rem,4.5vw,2.05rem);line-height:1.2;letter-spacing:-.02em;color:#0f1c2a;margin:.2rem 0 .8rem}
+h2{font-size:1.35rem;line-height:1.3;margin:2.2rem 0 .6rem;color:#0f1c2a}h3{line-height:1.35}a{color:#0b6e75}img,svg{max-width:100%}
+pre{background:#0f1c2a;color:#e4edf5;padding:1rem;border-radius:10px;overflow:auto;font-size:.88rem;line-height:1.5}code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-radius:4px;overflow-wrap:anywhere}
+.ib-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45;background:#fff;display:block;overflow-x:auto}
+.ib-table th,.ib-table td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ib-table th{background:var(--night2);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:.9rem;padding:0;list-style:none}.cards li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.cards a{font-weight:700;display:block;margin-bottom:.25rem}footer{border-top:1px solid var(--line);color:#516273;font-size:.92rem;padding-top:1rem;padding-bottom:2rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CUBE Dial-Peer Tester", "url": "https://iptbuzz.github.io/cube-dial-peer-tester/", "description": "Paste your CUBE dial-peers and a number. See which inbound and outbound dial-peer matches, and why the others do not.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "IPT Buzz", "url": "https://iptbuzz.blogspot.com/"}}</script></head>
+<body><header class="top"><div><a href="/">Cisco Voice Tools</a><a href="https://iptbuzz.blogspot.com/p/guides.html">Guides</a><a href="https://github.com/iptbuzz/iptbuzz.github.io">Source</a></div></header>
+<main><h1>Cisco Dial-Peer Tester: Which Dial-Peer Does a Number Match?</h1>
+<style>.tk{--g:#0b7a53;--gb:#e9f8f1;--gl:#a9dfc7;--r:#b42318;--rb:#fef1f0;--rl:#f6c1bc;--y:#9a4a04;--yb:#fff7ea;--yl:#f2d19c;--b:#1d4f91;--bb:#eef5fd;--bl:#bcd5f2;font:400 1rem/1.6 var(--sans,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);color:#1b2836;margin:0 0 2rem}
+.tk *{box-sizing:border-box}.tk p{margin:.35rem 0}.tk h3,.tk h4{margin:0;color:#14202e;letter-spacing:-.01em}.tk h3{font-size:1.08rem}.tk h4{font-size:.95rem}
+.tk-app{border:1px solid #d3dde7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,36,58,.06),0 12px 32px -18px rgba(16,36,58,.35);overflow:hidden}
+.tk-head{display:flex;gap:.9rem;align-items:center;padding:1.05rem 1.25rem;background:radial-gradient(520px 200px at 92% -40%,rgba(45,212,191,.32),transparent 65%),linear-gradient(135deg,#0a1424,#10243a);color:#fff}
+.tk-head svg{width:42px;height:42px;flex:none}.tk-head strong{display:block;font-size:1.16rem;line-height:1.25;letter-spacing:-.01em}.tk-head span{color:#b9cbdd;font-size:.9rem;line-height:1.4;display:block}
+.tk-in{padding:1.1rem 1.25rem 1.2rem;background:linear-gradient(#f8fafc,#fff);border-bottom:1px solid #e3eaf1}
+.tk-lab{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin:0 0 .4rem;font-weight:700;font-size:.92rem;color:#14202e}.tk-lab small{font-weight:400;color:#516273;font-size:.82rem}
+.tk textarea,.tk input[type=text],.tk select{width:100%;border:1px solid #b9c6d3;border-radius:10px;background:#fff;color:#14202e;font:inherit;padding:.6rem .75rem;transition:border-color .15s,box-shadow .15s}
+.tk textarea{font:400 .8rem/1.5 var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);min-height:9.5rem;resize:vertical;tab-size:2}
+.tk textarea:focus,.tk input:focus,.tk select:focus{outline:0;border-color:#0b6e75;box-shadow:0 0 0 3px rgba(45,212,191,.35)}.tk .drop{border-color:#0b6e75;background:#effcf9}
+.tk-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 0}
+.tk button{font:600 .9rem/1.2 inherit;font-family:inherit;border:1px solid #b9c6d3;background:#fff;color:#14202e;border-radius:9px;padding:.58rem .95rem;cursor:pointer;transition:background .15s,border-color .15s}
+.tk button:hover{border-color:#0b6e75;background:#f1fbf9}.tk button.go{background:#0b6e75;border-color:#0b6e75;color:#fff}.tk button.go:hover{background:#084f55}.tk button.sm{padding:.3rem .6rem;font-size:.78rem;border-radius:7px}.tk button:focus-visible,.tk a:focus-visible,.tk summary:focus-visible,.tk [tabindex]:focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}
+.tk-ex{width:auto!important;padding:.5rem .7rem!important;font-size:.88rem!important;max-width:100%}
+.tk-priv{display:flex;gap:.4rem;align-items:center;margin-left:auto;color:#3d4b5a;font-size:.82rem}.tk-priv svg{width:15px;height:15px;flex:none;color:#0b7a53}
+.tk-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.tk-f label{display:block;font-weight:600;font-size:.84rem;margin:0 0 .25rem}.tk-f small{display:block;color:#516273;font-size:.78rem;line-height:1.4;margin:.2rem 0 0}
+.tk-out{padding:1.2rem 1.25rem 1.4rem}.tk-out:empty{display:none}.tk-out>*+*{margin-top:1rem}
+.tk-v{display:flex;gap:.85rem;border:1px solid var(--l);border-left:5px solid var(--c);background:var(--k);border-radius:12px;padding:.9rem 1.05rem}.tk-v>svg{width:26px;height:26px;flex:none;color:var(--c);margin-top:.1rem}.tk-v h3{font-size:1.14rem;color:var(--c)}.tk-v p{color:#24323f}
+.lv-ok{--c:var(--g);--k:var(--gb);--l:var(--gl)}.lv-bad,.lv-fail,.lv-cause{--c:var(--r);--k:var(--rb);--l:var(--rl)}.lv-warn{--c:var(--y);--k:var(--yb);--l:var(--yl)}.lv-info,.lv-wait{--c:var(--b);--k:var(--bb);--l:var(--bl)}
+.tk-c{border:1px solid #dde4ec;border-radius:12px;background:#fff;padding:.95rem 1.05rem}.tk-c>h3+*{margin-top:.6rem}.tk-sub{color:#516273;font-size:.86rem}
+.tk-do{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:.8rem}.tk-do>div{background:rgba(255,255,255,.75);border:1px solid var(--l,#dde4ec);border-radius:10px;padding:.65rem .8rem}.tk-do b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#516273;margin-bottom:.15rem}
+.tk code,.tk .mono{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);font-size:.86em}.tk p code,.tk li code,.tk td code{background:#eef2f6;border:1px solid #dde4ec;border-radius:5px;padding:.05em .35em;overflow-wrap:anywhere}
+.tk-tag{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--l,#d3dde7);background:var(--k,#f1f5f8);color:var(--c,#3d4b5a);border-radius:99px;font-size:.76rem;font-weight:700;padding:.1rem .6rem;white-space:nowrap}
+.tk-tabs{display:flex;gap:.5rem;overflow-x:auto;padding:.15rem .1rem .5rem;scrollbar-width:thin}.tk-tabs button{flex:0 0 auto;text-align:left;min-width:12.5rem;max-width:18rem;padding:.6rem .8rem;border-radius:11px;white-space:normal}.tk-tabs button[aria-selected=true]{border-color:#0b6e75;box-shadow:inset 0 0 0 1px #0b6e75;background:#effcf9}.tk-tabs i{display:block;font-style:normal;font-weight:400;font-size:.79rem;color:#516273;line-height:1.35;margin-top:.15rem}
+.tk-list{list-style:none;margin:0;padding:0}.tk-list>li{display:flex;gap:.7rem;padding:.65rem 0;border-top:1px solid #e8eef4}.tk-list>li:first-child{border-top:0;padding-top:.1rem}.tk-list>li>svg{width:20px;height:20px;flex:none;color:var(--c);margin-top:.15rem}.tk-list strong{color:#14202e}.tk-list div{min-width:0;flex:1}.tk-list p{font-size:.93rem;color:#33424f}
+.tk ol.tk-steps{counter-reset:s;list-style:none;margin:0;padding:0}.tk ol.tk-steps li{counter-increment:s;position:relative;padding:.35rem 0 .35rem 2.3rem}.tk ol.tk-steps li::before{content:counter(s);position:absolute;left:0;top:.38rem;width:1.6rem;height:1.6rem;border-radius:50%;background:#0b6e75;color:#fff;font:700 .8rem/1.6rem var(--sans,sans-serif);text-align:center}
+.tk-t{width:100%;border-collapse:collapse;font-size:.89rem}.tk-t th{background:none!important;color:#516273!important;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:.35rem .6rem;border:0;border-bottom:1px solid #d3dde7}.tk-t td{padding:.5rem .6rem;border:0;border-bottom:1px solid #edf1f5;vertical-align:top;background:none}.tk-wrap{overflow-x:auto}
+.tk details{border:1px solid #dde4ec;border-radius:12px;background:#fff}.tk summary{cursor:pointer;padding:.75rem 1.05rem;font-weight:700;color:#14202e}.tk details>div{padding:0 1.05rem 1rem}
+.tk-raw{background:#0f1720;color:#e6edf3;border-radius:10px;padding:.9rem 1rem;font:400 .78rem/1.55 var(--mono,Consolas,monospace);white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;margin:0}
+.tk pre.tk-raw{padding-top:.9rem!important}.tk-raw mark{background:#3b3208;color:#ffe08a;border-radius:3px;padding:0 .15em}
+.tk-foot{color:#516273;font-size:.84rem}.tk-hide{display:none!important}.tk-wide{grid-column:1/-1}.lv-none{--c:#3d4b5a;--k:#f1f5f8;--l:#d3dde7}.tk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:640px){.tk-head{padding:.9rem 1rem}.tk-in,.tk-out{padding-left:.9rem;padding-right:.9rem}.tk-priv{margin-left:0;width:100%}.tk button.go{flex:1 1 9rem}.tk-ex{flex:1 1 100%}.tk-app{border-radius:12px}.tk-c{padding:.8rem .85rem}
+.tk-t.stack thead{display:none}.tk-t.stack,.tk-t.stack tbody,.tk-t.stack tr,.tk-t.stack td{display:block;width:auto}.tk-t.stack tr{border-bottom:1px solid #d3dde7;padding:.45rem 0}.tk-t.stack td{border:0;padding:.15rem 0}.tk-t.stack td:empty{display:none}.tk-t.stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:#516273;font-size:.8rem}}
+@media print{.tk-in,.tk-tabs,.tk button{display:none!important}.tk-app{box-shadow:none}}
+.tk-code{border-radius:10px;overflow:hidden;background:#0f1720}.tk-codebar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem .6rem;background:#1c2733}.tk .tk-code pre.tk-raw{border-radius:0;margin:0}
+.tk-2{display:grid;gap:1rem;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}@media(max-width:760px){.tk-2{grid-template-columns:minmax(0,1fr)}}
+.tk-seg{font-family:var(--mono,Consolas,monospace);font-size:1rem;overflow-wrap:anywhere}.tk-seg i{font-style:normal;border-radius:4px;padding:.05em .1em}.tk-seg .a{background:#ffe3a3}.tk-seg .b{background:#b9ecd6}.tk-seg .c{color:#6b7b8b}
+.tk-kpi{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.tk-kpi>div{border:1px solid var(--l,#dde4ec);background:var(--k,#fff);border-radius:10px;padding:.55rem .75rem}.tk-kpi b{display:block;font-size:1.25rem;color:var(--c,#14202e);line-height:1.3}.tk-kpi span{font-size:.78rem;color:#516273}
+.tk-chips{display:flex;flex-wrap:wrap;gap:.4rem}.tk-chips button{padding:.35rem .75rem;border-radius:99px;font-size:.82rem}.tk .tk-chips button[aria-pressed=true]{background:#0b6e75!important;border-color:#0b6e75!important;color:#fff!important}
+.tk-scroll{overflow:auto;max-height:32rem;border:1px solid #dde4ec;border-radius:10px}.tk-scroll table{margin:0}.tk-scroll th{position:sticky;top:0;background:#f4f7fa!important;white-space:nowrap}.tk-scroll td{white-space:nowrap}
+.tk-row{cursor:pointer}.tk-row:hover td{background:#f1fbf9}.tk label.ck{display:inline-flex;gap:.4rem;align-items:center;font-size:.88rem;font-weight:400;margin:0 .9rem .35rem 0}.tk input[type=checkbox]{width:1rem;height:1rem;accent-color:#0b6e75}
+.tk input[type=number],.tk input[type=search]{width:100%;border:1px solid #b9c6d3;border-radius:10px;background:#fff;color:#14202e;font:inherit;padding:.6rem .75rem}.tk .tk-short{min-height:5.5rem}
+@media(max-width:640px){.tk button.sm{min-height:2.6rem;padding:.45rem .85rem;font-size:.86rem}}</style>
+<p>Paste the dial-peer part of your CUBE config, enter a number, and see which inbound and outbound dial-peers the router will use, in which order, and why. It also points out common configuration mistakes.</p>
+<div class="tk" id="dp"><div class="tk-app">
+  <div class="tk-head"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6e75"/><path d="M10 24h9m0 0 9-11h9M19 24h18M19 24l9 11h9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="24" r="4" fill="#2dd4bf"/></svg><div><strong>CUBE Dial-Peer Tester</strong><span>One number in. Every matching dial-peer out, in the order the router tries them.</span></div></div>
+  <div class="tk-in">
+    <label class="tk-lab" for="dp-in"><span>CUBE configuration</span><small>The whole <span class="mono">show run</span> is fine. Remove passwords first if you like: they are not needed.</small></label>
+    <textarea id="dp-in" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="dial-peer voice 100 voip&#10; destination-pattern 91[2-9]..[2-9]......&#10; session target ipv4:192.0.2.20&#10; ..."></textarea>
+    <div class="tk-grid" style="margin-top:.85rem">
+      <div class="tk-f"><label for="dp-called">Called number</label><input type="text" id="dp-called" inputmode="tel" autocomplete="off" placeholder="912125551234"><small>As it arrives at CUBE</small></div>
+      <div class="tk-f"><label for="dp-calling">Calling number</label><input type="text" id="dp-calling" inputmode="tel" autocomplete="off" placeholder="1001"></div>
+      <div class="tk-f"><label for="dp-via">Neighbor that sends the call</label><input type="text" id="dp-via" autocomplete="off" placeholder="192.0.2.10"><small>Its address, for incoming uri via. Add the port if you match on it</small></div>
+    </div>
+    <details style="margin-top:.8rem"><summary>More SIP headers (optional)</summary><div><div class="tk-grid">
+      <div class="tk-f"><label for="dp-req">Host in the request line</label><input type="text" id="dp-req" autocomplete="off" placeholder="192.0.2.1:5060;transport=tls"></div>
+      <div class="tk-f"><label for="dp-to">User in the To header</label><input type="text" id="dp-to" autocomplete="off" placeholder="same as called"></div>
+      <div class="tk-f"><label for="dp-from">Host in the From header</label><input type="text" id="dp-from" autocomplete="off" placeholder="same as the neighbor"></div></div></div></details>
+    <div class="tk-bar"><button type="button" class="go" id="dp-go">Test this call</button><button type="button" id="dp-ex">Load an example</button><button type="button" id="dp-clr">Clear</button><span class="tk-priv" id="dp-priv"></span></div>
+  </div>
+  <div class="tk-out" id="dp-out" aria-live="polite"></div>
+</div></div>
+<h2>How CUBE chooses the outbound dial-peer</h2>
+<p>If the inbound dial-peer has <code>destination dpg</code>, CUBE uses that list and ignores patterns. Otherwise every dial-peer whose pattern fits the start of the number is a candidate. Then CUBE sorts them:</p>
+<ol><li><strong>Longest match first.</strong> It counts the exact digits in the pattern, not the dots.</li><li><strong>Then the lowest <code>preference</code>.</strong> 0 is the default and the best.</li><li><strong>Then random,</strong> if two are still equal.</li></ol>
+<p>If the first one fails, CUBE usually tries the next. By default it stops when the called party is busy (cause 17) or does not answer (cause 19), and after a dial-peer with <code>huntstop</code>. The <code>voice hunt</code> command changes this.</p>
+<p>Four details surprised me when I checked this against a real router:</p>
+<ul>
+  <li>A pattern matches the <strong>start</strong> of a number. <code>555....</code> also matches 55570011. End it with <code>$</code> to stop that.</li>
+  <li><code>$</code> counts as one more matched digit, so <code>5557001$</code> beats <code>5557001</code>.</li>
+  <li>A group such as <code>[2-5]</code> counts as one digit. Digits inside <code>( )</code> count as none.</li>
+  <li>A dot also matches a leading <code>+</code>.</li>
+</ul>
+<h2>How CUBE chooses the inbound dial-peer</h2>
+<p>It checks these in order and stops at the first that matches:</p>
+<ol><li><code>incoming uri via</code></li><li><code>incoming uri request</code></li><li><code>incoming uri to</code></li><li><code>incoming uri from</code></li><li><code>incoming called-number</code> or <code>incoming called e164-pattern-map</code>, whichever matches more digits</li><li><code>answer-address</code> or <code>incoming calling e164-pattern-map</code>, whichever matches more digits</li><li><code>destination-pattern</code>, compared with the <strong>calling</strong> number</li><li>Nothing fits: dial-peer 0, with default settings</li></ol>
+<p>Number 7 is the trap. An ordinary outbound route can catch an inbound call. My <a href="https://iptbuzz.blogspot.com/2026/12/cube-matches-wrong-dial-peer-488-or.html">dial-peer guide</a> shows what that looks like. In my tests a <code>destination e164-pattern-map</code> did not have this problem.</p>
+<p><strong><code>preference</code> does nothing here.</strong> When two inbound dial-peers matched equally well, my router always took the one that comes first in the running config, even when the other had the better preference. Cisco's general hunting text says preference, then random.</p>
+<h2>How I tested it</h2>
+<p>I loaded 36 patterns on a real CUBE (Catalyst 8000V, IOS XE 17.12.5a) and compared this tool with the router: 60 numbers with <code>show dialplan number</code> and real calls, 226 inbound calls that covered every rule above, 46 translation-rule tests with <code>test voice translation-rule</code>, and all eight <code>dial-peer hunt</code> settings. The tool agrees with the router on every one of these. They are my own test cases, so a config that is built very differently can still surprise it. Check anything important on the router.</p>
+<h2>What the router taught me</h2>
+<ul><li>A dial-peer with <strong>no session target</strong> is skipped, even when it has the longest match.</li><li>A dial-peer in a <code>dpg</code> group needs a pattern of its own, or it is skipped. Any valid one will do, such as <code>BAD.BAD</code>.</li><li>Members of a group without a <code>preference</code> are tried in random order.</li><li>If every member of the group is shut down, the call gets 404. If the <em>group</em> is shut down, CUBE goes back to normal matching.</li><li>A translation rule with <code>type international</code> is skipped for a SIP call.</li><li><code>\+</code> in a pattern map is accepted but matched nothing. Use a plain <code>+</code>.</li><li><code>num-exp</code> and <code>voip-incoming translation-profile</code> change the number before the outbound match.</li><li>A <code>reject</code> rule in an ordinary <code>translation-profile</code> does not block a call. Only <code>call-block translation-profile incoming</code> does.</li><li>A second <code>dtmf-relay</code> line replaces the first one. Put all methods in one line.</li></ul>
+<h2>What it does not do</h2>
+<ul><li>It treats every call as arriving by SIP. Calls that come in on a PRI or an analog port are not tested.</li><li>Class of restriction (COR), trunk groups, carrier IDs and VRF filters are ignored.</li><li>Routing by <code>destination uri</code>, <code>route-string</code>, <code>provision-policy</code> or a calling-number map is not tested. The tool warns you when your config uses one.</li><li>Pattern maps loaded from a file are not in the config, so they cannot be tested.</li><li>It does not know whether a dial-peer is down because of a keepalive. Check <code>show dial-peer voice summary</code>.</li></ul>
+<h2>Check the same thing on the router</h2>
+<pre><code>show dialplan number 912125551234 timeout
+test voice translation-rule 1 912125551234
+debug voip dialpeer inout</code></pre>
+<p>Without <code>timeout</code>, the first command leaves out every pattern that ends in <code>T</code>. A SIP call does use them.</p>
+<h2>Is it safe to paste my config?</h2>
+<p>Your config stays in this browser tab. The tool never sends or stores it, and it keeps working if you disconnect from the network after the page loads.</p>
+<h2>Related guides</h2>
+<ul><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-matches-wrong-dial-peer-488-or.html">CUBE matches the wrong dial-peer</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-error-lookup-sip-codes-q850-causes.html">CUBE error lookup</a></li><li><a href="https://iptbuzz.blogspot.com/2026/12/cube-toll-fraud-rejection-cause-21.html">CUBE toll fraud protection</a></li></ul>
+<h2>More free tools</h2>
+<ul>
+  <li><a href="/cube-sip-debug-analyzer/">CUBE SIP Debug Analyzer</a> shows a call as a ladder and names the side that broke it.</li>
+  <li><a href="/cisco-voice-translation-rule-tester/">Voice Translation Rule Tester</a> shows what a rule does to a number.</li>
+  <li><a href="/cube-config-health-check/">CUBE Config Health Check</a> finds weak spots in a running config.</li>
+  <li><a href="/cucm-cdr-cause-codes/">CUCM CDR and Cause Code Reader</a> turns call records into plain words.</li>
+  <li><a href="/cucm-sql-query-builder/">CUCM SQL Query Builder</a> builds safe reports with run sql.</li>
+  <li><a href="/cucm-dbreplication-runtimestate/">CUCM Replication Status Reader</a> explains dbreplication runtimestate and the next step.</li>
+  <li><a href="/cisco-uc-certificate-checker/">Cisco UC Certificate Checker</a> checks usages, names and chain for each UC role.</li>
+  <li><a href="https://iptbuzz.blogspot.com/2026/12/cube-error-lookup-sip-codes-q850-causes.html">CUBE Error Lookup</a> explains a SIP code, cause number or log line.</li>
+</ul>
+<p>Not sure which one you need? See <a href="/">all free Cisco voice tools</a>.</p>
+<script>//<![CDATA[
+/* CUBE dial-peer tester and config checker: engine only. Runs in a browser or in Node. Nothing is sent anywhere. */
+(function (root, make) {
+  if (typeof module === 'object' && module.exports) { module.exports = make(); } else { root.DialTool = make(); }
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /* ---------- number patterns ---------- */
+  // Returns {re, digits, variable} or null. "digits" is what the router reports as matched digits: explicit digits outside ( ), classes and $ count 1, dots 0.
+  function pattern(p) {
+    var i = 0, out = '', digits = 0, variable = false, end = false, depth = 0, last = '', c, m;
+    p = String(p || '').trim().replace(/^"|"$/g, '');
+    if (!p) { return null; }
+    if (p[0] === '+') { out += '\\+'; digits++; i = 1; last = '\\+'; }
+    for (; i < p.length; i++) {
+      c = p[i];
+      if (/[0-9A-Da-d*#]/.test(c)) { last = (c === '*' ? '\\*' : c.toUpperCase()); out += last; if (!depth) { digits++; } }
+      else if (c === '.') { last = '[0-9A-D*#+]'; out += last; }
+      else if (c === '[') {
+        m = /^\[(\^?)([^\]]*)\]/.exec(p.slice(i)); if (!m) { return null; }
+        last = '[' + m[1] + m[2].replace(/,/g, '').replace(/([*#\\\]])/g, '\\$1') + ']'; out += last; i += m[0].length - 1; if (!depth) { digits++; }
+      }
+      else if (c === '(') { out += '(?:'; depth++; } else if (c === ')') { if (!depth) { return null; } out += ')'; depth--; last = ')'; }
+      else if (c === '?' || c === '%' || c === '+') { if (!last) { return null; } out += c === '%' ? '*' : c; }
+      else if (c === 'T' || c === 't') { variable = true; break; }
+      else if (c === '$') { end = true; digits++; break; }
+      else if (c === ',' || c === '-' || c === ' ') { /* pauses and separators are ignored */ }
+      else { return null; }
+    }
+    if (depth) { return null; }
+    try { return { re: new RegExp('^' + out + (end ? '$' : '')), digits: digits, variable: variable, text: p }; } catch (e) { return null; }
+  }
+  function dialed(n) { return String(n || '').replace(/%([0-9a-f]{2})/gi, function (m, h) { return String.fromCharCode(parseInt(h, 16)); }).replace(/[\s().\-]/g, '').replace(/^(?:sips?|tel):/i, '').replace(/@.*$/, '').replace(/#$/, '').toUpperCase(); }
+  function test(p, number) { var x = typeof p === 'string' ? pattern(p) : p; return !!x && x.re.test(number); }
+
+  /* ---------- config ---------- */
+  function parse(text) {
+    var lines = String(text || '').replace(/[\u200b-\u200f\ufeff]/g, '').replace(/\u00a0/g, ' ').replace(/ ?-{2}More-{2} ?(?:[\b\x08]+ *[\b\x08]*)?/g, '').replace(/[^\n][\x08]/g, '').replace(/[\x08]/g, '').replace(/\r/g, '').split('\n'), flat = !lines.some(function (l) { return /^\s+\S/.test(l); }), cfg = { flat: false, unread: [], numexp: [], voipIn: '', peers: [], uri: {}, maps: {}, codecs: {}, groups: {}, dpg: {}, rules: {}, profiles: {}, hunt: 0, tenants: {}, sipua: [], voip: [], trust: [], keepalive: {}, warnings: [], version: '' };
+    var ctx = null, m, sub = '';
+    lines.forEach(function (raw, n) {
+      var l = raw.replace(/\s+$/, ''), t = l.trim().replace(/[ \t]+/g, ' ');
+      if (!t || t === '!') { if (t === '!' && !/^\s/.test(raw)) { ctx = null; } return; }
+      if ((m = /^version (\S+)/.exec(t))) { cfg.version = m[1]; }
+      if ((m = /^no dial-peer voice (\d+)/i.exec(t))) { cfg.peers = cfg.peers.filter(function (p) { return p.tag !== +m[1]; }); ctx = null; return; }
+      if ((m = /^dial-peer voice (\d+)(?: (voip|pots|mmoip|vofr|voatm))?(?: system)?$/i.exec(t))) { var had = cfg.peers.filter(function (p) { return p.tag === +m[1]; })[0]; if (!had) { m[2] = m[2] || 'voip'; had = { tag: +m[1], type: m[2].toLowerCase(), line: n + 1, pref: 0, huntstop: false, shutdown: false, lines: [], uriIn: {}, codecs: [], bind: {}, tenant: '', ka: '', dtmf: '', srtp: '', port: '', target: '', group: '' }; cfg.peers.push(had); } ctx = { k: 'peer', o: had }; return; }
+      if ((m = /^dial-peer hunt (\d)/.exec(t))) { cfg.hunt = +m[1]; ctx = null; return; }
+      if (/^dial-?p\w* v\w* \d+/i.test(t) && !/^\s/.test(raw)) { cfg.unread.push({ line: n + 1, text: t, why: 'a shortened command. I read only full commands, as show run prints them' }); ctx = null; return; }
+      if (/^dial-peer /i.test(t) && !/^\s/.test(raw)) { ctx = null; return; }
+      if ((m = /^translation-rule (\d+)$/i.exec(t)) && !/^\s/.test(raw)) { cfg.unread.push({ line: n + 1, text: t, why: 'an old translation-rule, which I do not apply' }); ctx = null; return; }
+      if ((m = /^voice class uri (\S+) sip/i.exec(t))) { ctx = { k: 'uri', o: cfg.uri[m[1]] || { name: m[1], hosts: [], user: '', pattern: '' } }; cfg.uri[m[1]] = ctx.o; return; }
+      if ((m = /^voice class e164-pattern-map (\d+)/i.exec(t))) { ctx = { k: 'map', o: cfg.maps[m[1]] || { id: m[1], pats: [], url: '' } }; cfg.maps[m[1]] = ctx.o; return; }
+      if ((m = /^voice class codec (\d+)/i.exec(t))) { ctx = { k: 'codec', o: cfg.codecs[m[1]] || [] }; cfg.codecs[m[1]] = ctx.o; return; }
+      if ((m = /^voice class server-group (\d+)/i.exec(t))) { ctx = { k: 'group', o: cfg.groups[m[1]] || [] }; cfg.groups[m[1]] = ctx.o; return; }
+      if ((m = /^voice class dpg (\d+)/i.exec(t))) { ctx = { k: 'dpg', o: cfg.dpg[m[1]] || [] }; cfg.dpg[m[1]] = ctx.o; return; }
+      if ((m = /^voice class tenant (\d+)/i.exec(t))) { ctx = { k: 'tenant', o: cfg.tenants[m[1]] || [] }; cfg.tenants[m[1]] = ctx.o; return; }
+      if ((m = /^voice class sip-options-keepalive (\d+)/i.exec(t))) { ctx = { k: 'x', o: [] }; cfg.keepalive[m[1]] = ctx.o; return; }
+      if ((m = /^voice translation-rule (\d+)/i.exec(t))) { ctx = { k: 'rule', o: cfg.rules[m[1]] || [] }; cfg.rules[m[1]] = ctx.o; return; }
+      if ((m = /^voice translation-profile (\S+)/i.exec(t))) { ctx = { k: 'prof', o: cfg.profiles[m[1]] || {} }; cfg.profiles[m[1]] = ctx.o; return; }
+      if (/^voice service voip/i.test(t)) { ctx = { k: 'voip', o: cfg.voip }; sub = ''; return; }
+      if (/^sip-ua/i.test(t)) { ctx = { k: 'list', o: cfg.sipua }; return; }
+      if ((m = /^num-exp (\S+) (\S+)/i.exec(t))) { cfg.numexp.push({ from: m[1], to: m[2] }); ctx = null; return; }
+      if ((m = /^voip-incoming translation-profile (\S+)/i.exec(t))) { cfg.voipIn = m[1]; ctx = null; return; }
+      if (!/^\s/.test(raw) && ctx && ctx.k === 'peer' && /^(voice-class|call-block|media |no (?!dial-peer|voice (?!-)|ip (?!qos)|interface|aaa|logging|crypto|num-exp|call )|ip qos|corlist|progress_ind)/i.test(t)) { /* a dial-peer line pasted without its indent */ if (!/^media (profile|class) /i.test(t) || /^media-class/i.test(t)) { cfg.flat = true; } }
+      else if (!/^\s/.test(raw) && /^(interface|router|line |ip (?!address trusted|qos)|crypto (?!signaling)|hostname|aaa|voice |voice-port|voice-card|call-manager|telephony|ephone|mgcp|gateway|end$|control-plane|class-map|policy-map|access-list|snmp|logging|ntp|username|banner|vrf|license|card|controller|boot|no (?!ip address trusted|allow|silent|supplementary|sip-register|call |session|vad|modem|shut)|call |gatekeeper|sccp|dspfarm|media (profile|class))/i.test(t)) { ctx = null; return; }
+      if (!ctx) { return; }
+      var o = ctx.o;
+      if (ctx.k === 'peer') { o.lines.push(t); peerLine(o, t, cfg); }
+      else if (ctx.k === 'uri') { if ((m = /^host (?:(ipv4|dns|ipv6):)?(\S+)/i.exec(t))) { o.hosts.push(m[2].replace(/^\[|\]$/g, '')); } else if ((m = /^user-id (\S+)/i.exec(t))) { o.user = m[1]; } else if ((m = /^pattern (.+)/i.exec(t))) { o.pattern = m[1]; } else if ((m = /^phone context (\S+)/i.exec(t))) { o.context = m[1]; } }
+      else if (ctx.k === 'map') { if ((m = /^e164 (\S+)/i.exec(t))) { o.pats.push(m[1]); } else if ((m = /^url (\S+)/i.exec(t))) { o.url = m[1]; } else if (/^shutdown/.test(t)) { o.shutdown = true; } }
+      else if (ctx.k === 'codec') { if ((m = /^codec preference (\d+) (\S+)/i.exec(t))) { o.push({ n: +m[1], c: m[2].toLowerCase() }); } }
+      else if (ctx.k === 'group') { if (/^shutdown/i.test(t)) { o.shutdown = true; } else if (/^no shutdown/i.test(t)) { o.shutdown = false; } else if ((m = /^(ipv4|ipv6|dns)[ :](\S+)(?:.*?port (\d+))?(?:.*?preference (\d+))?/i.exec(t))) { o.push({ host: m[2], port: m[3] || '', pref: +(m[4] || 0) }); } }
+      else if (ctx.k === 'dpg') { if (/^shutdown/i.test(t)) { o.shutdown = true; } else if ((m = /^dial-peer (\d+)(?: preference (\d+))?/i.exec(t))) { o.slice().forEach(function (x) { if (x.tag === +m[1]) { o.splice(o.indexOf(x), 1); } }); o.push({ tag: +m[1], pref: +(m[2] || 0) }); } }
+      else if (ctx.k === 'rule') { if ((m = /^rule (\d+) ?(?:(reject) )?(\/(?:[^\/\\]|\\.)*\/)(?: (\/(?:[^\/\\]|\\.)*\/))?/i.exec(t))) { o.slice().forEach(function (x, q) { if (x.n === +m[1]) { o.splice(o.indexOf(x), 1); } }); o.push({ n: +m[1], reject: !!m[2], from: m[3].slice(1, -1), to: (m[4] || '//').slice(1, -1), extra: t.slice(m[0].length).trim() }); } else if (/^rule /i.test(t)) { cfg.unread.push({ line: n + 1, text: t, why: 'a translation rule I cannot read' }); } }
+      else if (ctx.k === 'prof') { if ((m = /^translate (called|calling|redirect-called|redirect-target|callback-number) (\d+)/i.exec(t))) { o[m[1]] = m[2]; } }
+      else if (ctx.k === 'voip') { if (/^ip address trusted list/i.test(t)) { sub = 'trust'; o.push(t); } else if (sub === 'trust' && (m = /^(ipv4|ipv6) (\S+)(?: (\S+))?/i.exec(t))) { cfg.trust.push({ ip: m[2], mask: m[3] || '' }); } else { sub = ''; o.push(t); } }
+      else if (Array.isArray(o)) { o.push(t); }
+    });
+    if (flat && cfg.peers.length) { cfg.flat = true; }
+    return cfg;
+  }
+  function peerLine(o, t, cfg) {
+    var m;
+    if ((m = /^destination-pattern (.+)/i.exec(t))) { o.dest = m[1].trim(); }
+    else if ((m = /^incoming called-number (.+)/i.exec(t))) { o.inCalled = m[1].trim(); }
+    else if ((m = /^answer-address (.+)/i.exec(t))) { o.answer = m[1].trim(); }
+    else if ((m = /^incoming uri (via|from|to|request) (\S+)/i.exec(t))) { o.uriIn[m[1].toLowerCase()] = m[2]; }
+    else if ((m = /^incoming (called|calling) e164-pattern-map (\d+)/i.exec(t))) { o[m[1].toLowerCase() === 'called' ? 'inCalledMap' : 'inCallingMap'] = m[2]; }
+    else if ((m = /^destination e164-pattern-map (\d+)/i.exec(t))) { o.destMap = m[1]; }
+    else if ((m = /^destination (uri|route-string|calling e164-pattern-map|provision-policy)\b/i.exec(t)) || (m = /^(dnis-map|carrier-id target|trunk-group-label target)\b/i.exec(t))) { o.other = m[1].toLowerCase() === 'dnis-map' || /target/i.test(m[1]) ? m[1] : 'destination ' + m[1]; }
+    else if ((m = /^destination dpg (\d+)/i.exec(t))) { o.dpg = m[1]; }
+    else if ((m = /^preference (\d+)/i.exec(t))) { o.pref = +m[1]; }
+    else if (/^huntstop/i.test(t)) { o.huntstop = true; }
+    else if (/^shutdown/i.test(t)) { o.shutdown = true; }
+    else if (/^no shutdown/i.test(t)) { o.shutdown = false; }
+    else if (/^no huntstop/i.test(t)) { o.huntstop = false; }
+    else if (/^no destination-pattern/i.test(t)) { o.dest = ''; }
+    else if (/^no session target/i.test(t)) { o.target = ''; }
+    else if (/^no session server-group/i.test(t)) { o.group = ''; }
+    else if (/^no destination dpg/i.test(t)) { o.dpg = ''; }
+    else if ((m = /^translate-outgoing /i.exec(t))) { cfg.unread.push({ line: 0, text: 'dial-peer ' + o.tag + ': ' + t, why: 'an old translation, which I do not apply' }); }
+    else if ((m = /^description (.+)/i.exec(t))) { o.desc = m[1]; }
+    else if ((m = /^session target (.+)/i.exec(t))) { o.target = m[1].trim(); }
+    else if ((m = /^session server-group (\d+)/i.exec(t))) { o.group = m[1]; }
+    else if ((m = /^session protocol (\S+)/i.exec(t))) { o.proto = m[1].toLowerCase(); }
+    else if ((m = /^voice-class codec (\d+)/i.exec(t))) { o.vcc = m[1]; }
+    else if ((m = /^codec (\S+)/i.exec(t))) { o.codecs.push(m[1].toLowerCase()); }
+    else if ((m = /^call-block translation-profile incoming (\S+)/i.exec(t))) { o.block = m[1]; }
+    else if ((m = /^translation-profile (incoming|outgoing) (\S+)/i.exec(t))) { o[m[1].toLowerCase() === 'incoming' ? 'tpIn' : 'tpOut'] = m[2]; }
+    else if ((m = /^voice-class sip bind (control|media) source-interface (\S+)/i.exec(t))) { o.bind[m[1].toLowerCase()] = m[2]; }
+    else if ((m = /^voice-class sip tenant (\d+)/i.exec(t))) { o.tenant = m[1]; }
+    else if ((m = /^voice-class sip options-keepalive(.*)/i.exec(t))) { o.ka = m[1].trim() || 'on'; }
+    else if ((m = /^dtmf-relay (.+)/i.exec(t))) { o.dtmf = m[1].trim(); }
+    else if ((m = /^srtp(.*)/i.exec(t))) { o.srtp = m[1].trim() || 'on'; }
+    else if ((m = /^port (\S+)/i.exec(t))) { o.port = m[1]; }
+    else if ((m = /^trunkgroup (\S+)/i.exec(t))) { o.port = 'trunk group ' + m[1]; }
+    else if (/^no digit-strip/i.test(t)) { o.nostrip = true; }
+    else if ((m = /^forward-digits (\S+)/i.exec(t))) { o.forward = m[1].toLowerCase(); }
+    else if ((m = /^prefix (\S+)/i.exec(t))) { o.prefix = m[1]; }
+    else if (/^corlist (incoming|outgoing)/i.test(t)) { o.cor = true; }
+    else if (/^session target sip-server/i.test(t)) { o.target = 'sip-server'; }
+    else if ((m = /^call-block disconnect-cause incoming (\S+)/i.exec(t))) { o.blockCause = m[1]; }
+  }
+
+  /* ---------- voice translation rules ---------- */
+  function toJs(p) { // IOS style: \( \) are groups, plain ( ) are literal, + ? * . [] ^ $ work as usual
+    var out = '', i, c;
+    for (i = 0; i < p.length; i++) {
+      c = p[i];
+      if (c === '\\') { i++; c = p[i]; if (c === '(' || c === ')') { out += c; } else if (c === undefined) { out += '\\\\'; } else { out += '\\' + c; } }
+      else if (c === '(' || c === ')' || c === '{' || c === '}' || c === '|') { out += '\\' + c; }
+      else { out += c; }
+    }
+    return out;
+  }
+  function translate(rules, number) {
+    for (var i = 0; i < (rules || []).length; i++) {
+      var r = rules[i], re, m, ty = /\btype (\S+)/i.exec(r.extra || ''), pl = /\bplan (\S+)/i.exec(r.extra || '');
+      if ((ty && !/^(any|unknown)$/i.test(ty[1])) || (pl && !/^(any|unknown)$/i.test(pl[1]))) { continue; } // a SIP call has no number type, and the router skips such a rule
+      try { re = new RegExp(toJs(r.from)); } catch (e) { continue; }
+      m = re.exec(number); if (!m) { continue; }
+      if (r.reject) { return { rule: r, reject: true, out: number }; }
+      var rep = r.to.replace(/\\(\d)|\\(.)|&/g, function (x, g, o) { return g !== undefined ? (g === '0' ? m[0] : (m[+g] || '')) : o !== undefined ? o : m[0]; });
+      return { rule: r, out: number.slice(0, m.index) + rep + number.slice(m.index + m[0].length) };
+    }
+    return null;
+  }
+  function applyProfile(cfg, name, what, number) {
+    var p = cfg.profiles[name], id = p && p[what]; if (!id) { return null; }
+    if (!cfg.rules[id]) { return { missing: id, out: number }; }
+    var r = translate(cfg.rules[id].slice().sort(function (a, b) { return a.n - b.n; }), number);
+    return r ? { rule: r.rule, id: id, out: r.out, reject: r.reject } : null;
+  }
+
+  /* ---------- matching ---------- */
+  function mapMatch(cfg, id, number) {
+    var mp = cfg.maps[id], best = null; if (!mp || mp.shutdown) { return null; }
+    mp.pats.forEach(function (p) { var x = pattern(p); if (x && x.re.test(number) && (!best || x.digits > best.digits)) { best = x; } });
+    return best;
+  }
+  function bare(h) { h = String(h || '').trim().replace(/^sips?:/i, '').replace(/^[^@]*@/, '').replace(/[;?>].*$/, ''); var m = /^\[([^\]]+)\](?::\d+)?$/.exec(h); return m ? m[1] : (h.match(/:/g) || []).length === 1 ? h.replace(/:\d+$/, '') : h; }
+  function rx(p) { try { return new RegExp(p.replace(/^\+/, '\\+'), 'i'); } catch (e) { return null; } }
+  function uriMatch(cfg, name, val) { // val {user, host}
+    var u = cfg.uri[name], h; if (!u || !val) { return false; }
+    if (u.hosts.length) { h = bare(val.host).toLowerCase(); return u.hosts.some(function (x) { x = x.toLowerCase(); if (x === h) { return true; } if (!/[*\\^$]/.test(x)) { return false; } var q = rx('^(?:' + x + ')$'); return !!h && !!q && q.test(h); }); }
+    if (u.user) { h = rx(u.user); return !!h && new RegExp('^(?:' + h.source + ')').test(val.user || ''); }
+    if (u.pattern) { h = rx(u.pattern); return !!h && h.test((val.user ? val.user + '@' : '') + (val.host || '')); }
+    return false;
+  }
+  // SIP inbound order, as documented by Cisco and checked against a real router
+  var RULES = [
+    ['via', 'incoming uri via', function (c, p, k) { return p.uriIn.via && uriMatch(c, p.uriIn.via, { host: k.via }) ? 1 : 0; }],
+    ['request', 'incoming uri request', function (c, p, k) { return p.uriIn.request && uriMatch(c, p.uriIn.request, { user: k.called, host: k.requestHost }) ? 1 : 0; }],
+    ['to', 'incoming uri to', function (c, p, k) { return p.uriIn.to && uriMatch(c, p.uriIn.to, { user: k.toUser || k.called, host: k.toHost || k.requestHost }) ? 1 : 0; }],
+    ['from', 'incoming uri from', function (c, p, k) { return p.uriIn.from && uriMatch(c, p.uriIn.from, { user: k.calling, host: k.fromHost || k.via }) ? 1 : 0; }],
+    ['called', 'incoming called-number', function (c, p, k) { var x = p.inCalled ? pattern(p.inCalled) : null, y = p.inCalledMap ? mapMatch(c, p.inCalledMap, k.called) : null, d = -1; if (x && x.re.test(k.called)) { d = x.digits; } if (y && y.digits > d) { d = y.digits; } return d + 1; }],
+    ['answer', 'answer-address', function (c, p, k) { var x = p.answer ? pattern(p.answer) : null, y = p.inCallingMap ? mapMatch(c, p.inCallingMap, k.calling) : null, d = -1; if (x && k.calling && x.re.test(k.calling)) { d = x.digits; } if (y && y.digits > d) { d = y.digits; } return d + 1; }],
+    ['origin', 'destination-pattern compared with the CALLING number', function (c, p, k) { var x = p.dest ? pattern(p.dest) : null; return x && k.calling && x.re.test(k.calling) ? x.digits + 1 : 0; }]
+  ];
+  function inbound(cfg, call) {
+    var peers = cfg.peers.filter(function (p) { return p.type === 'voip'; }), i, k = call;
+    for (i = 0; i < RULES.length; i++) {
+      var hits = peers.filter(function (p) { return !p.shutdown; }).map(function (p) { return { p: p, d: RULES[i][2](cfg, p, k) }; }).filter(function (h) { return h.d > 0; });
+      if (hits.length) {
+        // longest match wins; a tie goes to the peer that comes first in the config. The router ignores preference and tag number here.
+        hits.forEach(function (h, n) { h.n = n; }); hits.sort(function (a, b) { return b.d - a.d || a.n - b.n; });
+        var w = hits[0].p, text = RULES[i][1];
+        if (RULES[i][0] === 'called' && w.inCalledMap && !(w.inCalled && pattern(w.inCalled) && pattern(w.inCalled).re.test(k.called) && pattern(w.inCalled).digits + 1 === hits[0].d)) { text = 'incoming called e164-pattern-map'; }
+        if (RULES[i][0] === 'answer' && w.inCallingMap && !(w.answer && pattern(w.answer) && pattern(w.answer).re.test(k.calling) && pattern(w.answer).digits + 1 === hits[0].d)) { text = 'incoming calling e164-pattern-map'; }
+        return { peer: w, rule: RULES[i][0], ruleText: text, others: hits.slice(1).map(function (h) { return h.p; }), tie: hits.length > 1 && hits[1].d === hits[0].d };
+      }
+    }
+    return { peer: null, rule: 'none', ruleText: 'nothing matched, so CUBE uses its built-in dial-peer 0', others: [] };
+  }
+  var HUNT = { 0: ['d', 'p', 'r'], 1: ['d', 'p', 'u'], 2: ['p', 'd', 'r'], 3: ['p', 'd', 'u'], 4: ['u', 'd', 'p'], 5: ['u', 'p', 'd'], 6: ['r'], 7: ['u'] };
+  function numexp(cfg, n) { // num-exp 71.. 77771.. : applied before the outbound match (checked on a router)
+    var best = null; cfg.numexp.forEach(function (x) { var re = new RegExp('^' + x.from.replace(/[^0-9*#.+]/g, '').replace(/[*+#]/g, '\\$&').replace(/\./g, '(.)') + '$'), m = re.exec(n), d = x.from.replace(/\./g, '').length; if (m && (!best || d > best.d)) { var k = 1; best = { d: d, by: 'num-exp ' + x.from + ' ' + x.to, out: x.to.replace(/\./g, function () { return m[k++] || ''; }) }; } });
+    return best;
+  }
+  function idle(p, cfg) { if (p.group && cfg && cfg.groups[p.group] && cfg.groups[p.group].shutdown) { return 'its server group ' + p.group + ' is shut down'; } return p.type === 'pots' ? (p.port ? '' : 'it has no port') : p.target || p.group ? '' : 'it has no session target, so the router skips it'; }
+  function outbound(cfg, number, inPeer) {
+    var list = [], out = [], unknown = [];
+    if (inPeer && inPeer.dpg && !cfg.dpg[inPeer.dpg]) { unknown.push('The inbound dial-peer uses dial-peer group ' + inPeer.dpg + ', which is not in what you pasted.'); return { list: list, out: out, dpg: inPeer.dpg, order: HUNT[0], unknown: unknown }; }
+    if (inPeer && inPeer.dpg && !cfg.dpg[inPeer.dpg].shutdown) {
+      cfg.dpg[inPeer.dpg].slice().sort(function (a, b) { return a.pref - b.pref; }).forEach(function (e) { var p = cfg.peers.filter(function (x) { return x.tag === e.tag; })[0]; if (!p) { unknown.push('Dial-peer ' + e.tag + ' of the group is not in what you pasted.'); return; } var no = p.shutdown ? 'it is shut down' : !p.dest && !p.destMap && !p.other ? 'it has no outbound pattern, so it is not up' : idle(p, cfg); (no ? out : list).push({ peer: p, digits: 0, pref: e.pref, why: no || 'chosen by destination dpg ' + inPeer.dpg, off: !!no, shutdown: p.shutdown }); });
+      list.forEach(function (e, q) { e.tie = list.some(function (x, w) { return w !== q && x.pref === e.pref; }); });
+      return { list: list, out: out, dpg: inPeer.dpg, order: HUNT[0], unknown: unknown };
+    }
+    cfg.peers.forEach(function (p) {
+      var x = p.dest ? pattern(p.dest) : null, best = null, via = '';
+      if (x && x.re.test(number)) { best = x; via = 'destination-pattern ' + p.dest; }
+      if (p.destMap) { var y = mapMatch(cfg, p.destMap, number); if (y && (!best || y.digits > best.digits)) { best = y; via = 'e164-pattern-map ' + p.destMap + ' entry ' + y.text; } }
+      if (p.destMap && !p.shutdown && (!cfg.maps[p.destMap] || (cfg.maps[p.destMap].url && !cfg.maps[p.destMap].pats.length))) { unknown.push('Dial-peer ' + p.tag + ' uses pattern map ' + p.destMap + ', and its numbers are not in what you pasted.'); }
+      if (best) { var no = p.shutdown ? 'it is shut down' : idle(p, cfg); (no ? out : list).push({ peer: p, digits: best.digits, pref: p.pref, why: no ? 'It matches, but ' + no + '.' : via, shutdown: p.shutdown, off: !!no }); }
+      else if (p.dest || p.destMap) { out.push({ peer: p, why: 'pattern does not match' }); }
+    });
+    var h = cfg.hunt, cmp = HUNT[h] || HUNT[0]; // u = least recently used, r = random
+    function key(a, b) { for (var i = 0; i < cmp.length; i++) { if (cmp[i] === 'd' && a.digits !== b.digits) { return b.digits - a.digits; } if (cmp[i] === 'p' && a.pref !== b.pref) { return a.pref - b.pref; } } return 0; }
+    list.sort(function (a, b) { return key(a, b) || a.peer.tag - b.peer.tag; });
+    list.forEach(function (e, i) { e.tie = (i > 0 && key(list[i - 1], e) === 0) || (i < list.length - 1 && key(e, list[i + 1]) === 0); });
+    var stop = -1; list.forEach(function (e, i) { if (stop < 0 && e.peer.huntstop) { stop = i; } }); if (stop >= 0) { list.forEach(function (e, i) { if (i > stop && key(list[stop], e) !== 0) { e.blocked = list[stop].peer.tag; } else if (i > stop) { e.maybe = true; } }); }
+    return { list: list, out: out, order: cmp, unknown: unknown };
+  }
+  function strip(p, n) { // a POTS dial-peer drops the leading digits it matched exactly, unless told otherwise
+    var lead = /^\+?[0-9*#A-D]*/i.exec(p.dest || '')[0], x = n, m;
+    if (p.forward === 'all' || p.nostrip) { x = n; } else if (/^\d+$/.test(p.forward || '')) { x = +p.forward ? n.slice(-p.forward) : ''; } else if (lead && n.indexOf(lead) === 0) { x = n.slice(lead.length); }
+    m = (p.prefix || '').replace(/,/g, ''); return m + x;
+  }
+  function simulate(cfg, call) {
+    var k = { called: dialed(call.called), calling: dialed(call.calling), via: (call.via || '').trim().replace(/^sips?:/i, ''), requestHost: (call.requestHost || '').trim(), fromHost: (call.fromHost || '').trim(), toHost: (call.toHost || '').trim(), toUser: dialed(call.toUser) };
+    var i = inbound(cfg, k), steps = [], n = k.called, c = k.calling;
+    if (cfg.voipIn) { ['called', 'calling'].forEach(function (w) { var x = applyProfile(cfg, cfg.voipIn, w, w === 'called' ? n : c); if (x && !x.reject && x.rule && x.out !== (w === 'called' ? n : c)) { steps.push({ what: w, from: w === 'called' ? n : c, to: x.out, by: 'voip-incoming translation-profile ' + cfg.voipIn + ', rule ' + x.id + '/' + x.rule.n }); if (w === 'called') { n = x.out; } else { c = x.out; } } }); }
+    if (i.peer && i.peer.tpIn) {
+      var a = applyProfile(cfg, i.peer.tpIn, 'called', n), b = applyProfile(cfg, i.peer.tpIn, 'calling', c);
+      if (a && a.out !== n) { steps.push({ what: 'called', from: n, to: a.out, by: 'translation-profile incoming ' + i.peer.tpIn + ', rule ' + a.id + '/' + a.rule.n }); n = a.out; }
+      if (b && b.out !== c) { steps.push({ what: 'calling', from: c, to: b.out, by: 'translation-profile incoming ' + i.peer.tpIn + ', rule ' + b.id + '/' + b.rule.n }); c = b.out; }
+      [[a, 'called'], [b, 'calling']].forEach(function (x) { if (x[0] && x[0].reject) { steps.push({ what: 'reject-unused', by: 'Rule ' + x[0].id + '/' + x[0].rule.n + ' rejects this ' + x[1] + ' number, but it is used in an ordinary translation-profile. My router did not block the call. Only call-block translation-profile incoming blocks calls.' }); } });
+    }
+    var blocked = null;
+    if (i.peer && i.peer.block) { ['called', 'calling'].forEach(function (w) { var x = applyProfile(cfg, i.peer.block, w, w === 'called' ? k.called : k.calling); if (x && x.reject && !blocked) { blocked = 'The ' + w + ' number matches reject rule ' + x.id + '/' + x.rule.n + ' in call-block translation-profile ' + i.peer.block + '.'; } }); }
+    var needs = [], stopAt = i.peer ? RULES.map(function (x) { return x[0]; }).indexOf(i.rule) : 99; [['via', 'via', 'the address of the neighbor'], ['request', 'requestHost', 'the host in the request line'], ['to', 'toHost', 'the To header'], ['from', 'fromHost', 'the host in the From header']].forEach(function (x, q) {
+      if (q > stopAt || (q === stopAt)) { return; } cfg.peers.forEach(function (p) {
+        var u = !p.shutdown && p.uriIn[x[0]] && cfg.uri[p.uriIn[x[0]]]; if (!u || (u.user && !u.hosts.length)) { return; } var v = x[0] === 'to' ? k.toHost || k.requestHost : k[x[1]], port = /:\\?\d/.test(u.pattern) || /^:\d/.test(u.pattern);
+        if (!v) { needs.push({ tag: p.tag, rule: x[0], text: 'Dial-peer ' + p.tag + ' matches on ' + x[2] + (u.pattern ? ' (pattern ' + u.pattern + ')' : '') + ', and you did not enter it.' }); } else if (port && !/:\d+/.test(v)) { needs.push({ tag: p.tag, rule: x[0], text: 'Dial-peer ' + p.tag + ' also looks at the port (pattern ' + u.pattern + '). Enter ' + v + ':5060, for example.' }); }
+      });
+    });
+    var ne = numexp(cfg, n); if (ne && ne.out !== n) { steps.push({ what: 'called', from: n, to: ne.out, by: ne.by }); n = ne.out; }
+    var o = outbound(cfg, n, i.peer);
+    o.list.forEach(function (e) { if (e.peer.tpOut) { var x = applyProfile(cfg, e.peer.tpOut, 'called', n), y = applyProfile(cfg, e.peer.tpOut, 'calling', c); e.sendCalled = x ? x.out : n; e.sendCalling = y ? y.out : c; } else { e.sendCalled = n; e.sendCalling = c; } if (e.peer.type === 'pots') { e.sendCalled = strip(e.peer, e.sendCalled); } });
+    return { call: k, inbound: i, steps: steps, called: n, calling: c, outbound: o, blocked: blocked, needs: needs, other: o.dpg ? [] : cfg.peers.filter(function (p) { return p.other && !p.shutdown; }) };
+  }
+
+  /* ---------- config checks ---------- */
+  function check(cfg) {
+    var F = [], voip = cfg.peers.filter(function (p) { return p.type === 'voip'; }), live = voip.filter(function (p) { return !p.shutdown; }), V = cfg.voip.join('\n'), haveVoip = cfg.voip.length > 0 || cfg.trust.length > 0;
+    function tags(l) { var t = l.map(function (p) { return p.tag; }); return t.length > 8 ? t.slice(0, 8).join(', ') + ' and ' + (t.length - 8) + ' more' : t.join(', '); }
+    function add(level, title, why, fix, guide, peers) { F.push({ level: level, title: title, why: why, fix: fix || '', guide: guide || '', peers: (peers || []).map(function (p) { return p.tag; }) }); }
+    if (!cfg.peers.length) { return F; }
+    var deliberate = live.filter(function (p) { return Object.keys(p.uriIn).length || p.inCalled || p.inCalledMap || p.inCallingMap || p.answer; });
+    if (!deliberate.length) { add('bad', 'No dial-peer has a deliberate inbound match', 'Calls will land on dial-peer 0, or on whichever dial-peer happens to match the calling number. Codec, DTMF and bind settings you configured may not apply.', 'Give each neighbor an inbound dial-peer with incoming uri via and a voice class uri that lists its address.', 'dp', live); }
+    else if (!live.some(function (p) { return p.uriIn.via; })) { add('info', 'No dial-peer matches by neighbor address', 'You match inbound calls by number or by other headers. A number can arrive from more than one neighbor.', 'incoming uri via is checked first and ties a dial-peer to one neighbor.', 'dp', deliberate); }
+    // missing references
+    live.forEach(function (p) {
+      Object.keys(p.uriIn).forEach(function (k) { if (!cfg.uri[p.uriIn[k]]) { add('bad', 'Dial-peer ' + p.tag + ' uses a voice class uri that is not in this config', 'incoming uri ' + k + ' ' + p.uriIn[k] + ' can never match.', 'Paste the whole config, or create voice class uri ' + p.uriIn[k] + ' sip.', 'dp', [p]); } else { var u = cfg.uri[p.uriIn[k]]; if (!u.hosts.length && !u.user && !u.pattern) { add('bad', 'voice class uri ' + u.name + ' is empty', 'Dial-peer ' + p.tag + ' depends on it and cannot match.', 'Add a host, for example host ipv4:192.0.2.10.', 'dp', [p]); } } });
+      [['vcc', 'codecs', 'voice class codec'], ['group', 'groups', 'voice class server-group'], ['destMap', 'maps', 'voice class e164-pattern-map'], ['inCalledMap', 'maps', 'voice class e164-pattern-map'], ['inCallingMap', 'maps', 'voice class e164-pattern-map'], ['dpg', 'dpg', 'voice class dpg'], ['tenant', 'tenants', 'voice class tenant'], ['tpIn', 'profiles', 'voice translation-profile'], ['tpOut', 'profiles', 'voice translation-profile']].forEach(function (r) {
+        if (p[r[0]] && !cfg[r[1]][p[r[0]]]) { add('warn', 'Dial-peer ' + p.tag + ' refers to ' + r[2] + ' ' + p[r[0]] + ', which is not in what you pasted', 'If it is missing on the router too, that part of the dial-peer does nothing.', 'Paste the whole config, or create it.', '', [p]); }
+      });
+    });
+    Object.keys(cfg.profiles).forEach(function (n) { Object.keys(cfg.profiles[n]).forEach(function (k) { if (!cfg.rules[cfg.profiles[n][k]]) { add('warn', 'Translation profile ' + n + ' uses rule ' + cfg.profiles[n][k] + ', which is not in what you pasted', 'Numbers will not be changed as intended.', '', ''); } }); });
+    // toll fraud
+    if (/^no ip address trusted authenticate/m.test(V)) { add('bad', 'Toll fraud protection is turned off', 'no ip address trusted authenticate lets any address on the network place calls through this router.', 'First add every address that sends you calls to the trusted list. Then turn on ip address trusted authenticate in a quiet period and test inbound calls from each provider. Calls from an address you forgot are rejected. To go back: no ip address trusted authenticate.', 'tf'); }
+    cfg.trust.forEach(function (t) { if (t.ip === '0.0.0.0') { add('bad', 'The trusted list contains every address', 'ipv4 0.0.0.0 0.0.0.0 has the same effect as turning toll fraud protection off.', 'First add the signaling address of every provider and server that sends you calls. Then remove the 0.0.0.0 entry in a quiet period and test inbound calls.', 'tf'); } else { var bits = maskBits(t.mask); if (bits !== null && bits < 16) { add('warn', 'A very wide range is trusted: ' + t.ip + ' ' + t.mask, 'Every address in it can place calls through this router.', 'List the addresses you need first, then remove the wide range in a quiet period and test inbound calls.', 'tf'); } } });
+    var pots = cfg.peers.some(function (p) { return p.type === 'pots' && !p.shutdown; }); if (cfg.voip.length && live.length > 1 && !/^allow-connections sip to sip/m.test(V)) { add(pots ? 'info' : 'bad', 'SIP to SIP calls are not allowed', 'allow-connections sip to sip is missing under voice service voip.' + (pots ? ' That is fine if this router only joins SIP with a PRI or analog ports. It is needed to join two SIP calls.' : ' CUBE needs it to join two SIP calls.'), 'voice service voip, then allow-connections sip to sip.', ''); }
+    var mute = cfg.peers.filter(function (p) { return p.type === 'pots' && !p.shutdown && p.dest && /^\+?[0-9*#A-D]+\$?$/i.test(p.dest) && !p.nostrip && !p.forward && !p.prefix && /:(?:23|15|D)\b|:\d|trunk group/i.test(p.port || ''); });
+    if (mute.length) { add('bad', 'Dial-peer ' + tags(mute) + ' sends no digits', 'A POTS dial-peer removes the digits it matched exactly, and this pattern has no others. ' + (mute.some(function (p) { return /^9?911/.test(p.dest); }) ? 'Emergency calls would fail.' : 'The call would fail.'), 'Add forward-digits all, or no digit-strip.', '', mute); }
+    if (cfg.unread.length) { add('warn', 'I left out ' + cfg.unread.length + ' line' + (cfg.unread.length > 1 ? 's' : ''), cfg.unread.slice(0, 5).map(function (u) { return (u.line ? 'Line ' + u.line + ', ' : '') + '"' + u.text + '": ' + u.why + '.'; }).join(' '), 'Results that depend on them may be wrong.', ''); }
+    Object.keys(cfg.uri).forEach(function (n) { var u = cfg.uri[n]; if ((u.user && !rx(u.user)) || (u.pattern && !rx(u.pattern))) { add('warn', 'I cannot read voice class uri ' + n, (u.user || u.pattern) + ' is left out of the results.', '', ''); } });
+    live.forEach(function (p) { if (p.group && cfg.groups[p.group] && cfg.groups[p.group].shutdown) { add('bad', 'Server group ' + p.group + ' is shut down', 'Dial-peer ' + p.tag + ' sends calls to it, so the router skips that dial-peer.', 'Enter no shutdown in voice class server-group ' + p.group + ', if that is not on purpose.', 'sg', [p]); } });
+    var nodt = live.filter(function (p) { return !p.dtmf && (p.target || p.group || Object.keys(p.uriIn).length || p.inCalled); }); if (nodt.length) { add('info', 'Dial-peer ' + tags(nodt) + ' has no dtmf-relay', 'Key presses then travel only as sound in the audio. Many IVRs miss them.', 'Usually dtmf-relay rtp-nte. Add sip-kpml toward CUCM.', '', nodt); }
+    live.forEach(function (p) { if (p.dpg && cfg.dpg[p.dpg] && cfg.dpg[p.dpg].length) { var mem = cfg.dpg[p.dpg].map(function (e) { return cfg.peers.filter(function (x) { return x.tag === e.tag; })[0]; }).filter(Boolean); if (mem.length && mem.every(function (m) { return m.tag === p.tag || sameSide(p, m); })) { add('warn', 'Dial-peer ' + p.tag + ' sends calls back to the neighbor they came from', 'Its dial-peer group ' + p.dpg + ' leads to the same side. That is a loop, unless you want calls to turn around there.', 'Check the group number.', 'dp', [p]); } } });
+    var viaSeen = {}; live.forEach(function (p) { if (p.uriIn.via) { (viaSeen[p.uriIn.via] = viaSeen[p.uriIn.via] || []).push(p); } }); Object.keys(viaSeen).forEach(function (k) { if (viaSeen[k].length > 1) { add('warn', 'Dial-peers ' + tags(viaSeen[k]) + ' use the same incoming uri via', 'CUBE takes the one that comes first in the config. The others never match this way.', 'Keep one inbound dial-peer for each neighbor.', 'dp', viaSeen[k]); } });
+    live.forEach(function (p) { if (p.group && cfg.groups[p.group] && !cfg.groups[p.group].length) { add('bad', 'Server group ' + p.group + ' is empty', 'Dial-peer ' + p.tag + ' sends calls to it and has nowhere to go.', 'Add its servers.', 'sg', [p]); } });
+    // protocol, codec, target
+    var h323 = live.filter(function (p) { return p.proto !== 'sipv2'; }); if (h323.length) { add('warn', 'Dial-peer ' + tags(h323) + ' does not use SIP', 'Without session protocol sipv2 this is not a SIP dial-peer. IOS XE 17.6.1 and later do not support H.323 at all.', 'Add session protocol sipv2.', '', h323); }
+    var nocodec = live.filter(function (p) { return !p.vcc && !p.codecs.length; }); if (nocodec.length) { add('warn', 'Dial-peer ' + tags(nocodec) + ' has no codec setting', 'It then allows only G.729 (g729r8). A caller that offers only G.711 is refused with 488.', 'Use the same voice-class codec list on both legs.', '488', nocodec); }
+    function ends(p, inb) { var l = [], u = p.uriIn.via && cfg.uri[p.uriIn.via]; if (inb && u) { l = u.hosts.slice(); } if (p.target) { l.push(p.target.replace(/^(ipv4|ipv6|dns):/i, '').replace(/:\d+$/, '')); } if (p.group) { l = l.concat((cfg.groups[p.group] || []).map(function (x) { return x.host; })); } return l; }
+    function sameSide(a, b) { var x = ends(a, true), y = ends(b, false); return x.some(function (h) { return y.indexOf(h) >= 0; }); } // both face the same neighbor
+    var ins = deliberate.filter(function (p) { return codecList(cfg, p); }), outsP = live.filter(function (p) { return (p.dest || p.destMap || p.dpg) && codecList(cfg, p); });
+    ins.forEach(function (a) { outsP.forEach(function (b) { if (/BAD/i.test(b.dest || '') && !(a.dpg && (cfg.dpg[a.dpg] || []).some(function (e) { return e.tag === b.tag; }))) { return; } if (a !== b && !(a.dpg && cfg.dpg[a.dpg] && !cfg.dpg[a.dpg].some(function (e) { return e.tag === b.tag; }))) { var x = codecList(cfg, a), y = codecList(cfg, b); if (x.length && y.length && !sameSide(a, b) && x.concat(y).indexOf('transparent') < 0 && !x.some(function (c) { return y.indexOf(c) >= 0; })) { add('warn', 'Dial-peers ' + a.tag + ' and ' + b.tag + ' share no codec', a.tag + ' allows ' + x.join(', ') + '. ' + b.tag + ' allows ' + y.join(', ') + '. A call between them fails with 503 unless you have a transcoder.', 'Put one codec in common in both lists.', '488', [a, b]); } } }); });
+    var notarget = live.filter(function (p) { return (p.dest || p.destMap) && !p.target && !p.group; }); if (notarget.length) { add('bad', 'Dial-peer ' + tags(notarget) + ' has a destination but nowhere to send the call', 'There is no session target and no session server-group.', 'Add one of them.', '', notarget); }
+    // bind: the dial-peer wins, then the tenant, then the global setting
+    function eff(p, k) { var re = new RegExp('^bind ' + k + ' source-interface (\\S+)', 'i'), hit = p.bind[k]; [(p.tenant && cfg.tenants[p.tenant]) || [], cfg.voip].forEach(function (l) { l.forEach(function (x) { var m = re.exec(x); if (!hit && m) { hit = m[1]; } }); }); return hit; }
+    live.forEach(function (p) {
+      if ((p.bind.control || p.bind.media) && !(eff(p, 'control') && eff(p, 'media'))) { add('warn', 'Dial-peer ' + p.tag + ' binds only ' + (p.bind.control ? 'signaling' : 'audio'), 'The other one follows the routing table and may use an address the neighbor cannot reach. That gives one-way audio or dropped calls.', 'Bind control and media to the interface that faces this neighbor. The router refuses a bind change on a dial-peer with active calls.', 'aud', [p]); }
+      else if (p.bind.control && p.bind.media && p.bind.control !== p.bind.media) { add('info', 'Dial-peer ' + p.tag + ' sends signaling and audio from different interfaces', p.bind.control + ' for signaling, ' + p.bind.media + ' for audio. That is fine only if the neighbor can reach both.', '', 'aud', [p]); }
+    });
+    // keepalive
+    var kg = live.filter(function (p) { return p.ka && !/profile/i.test(p.ka) && p.group; }); if (kg.length) { add('bad', 'Dial-peer ' + tags(kg) + ' has an OPTIONS keepalive that will never run', 'With a server group, a keepalive set directly on the dial-peer sends no OPTIONS, so a dead server is never taken out.', 'Use a sip-options-keepalive profile.', 'opt', kg); }
+    var kp = live.filter(function (p) { return /profile/i.test(p.ka); }); if (kp.length && /^17\.(12|15|18)/.test(cfg.version)) { add('info', 'Check your exact release for a keepalive bug', 'On 17.12.5a a dial-peer with a keepalive profile goes down after one missed OPTIONS (CSCwq14252). It is fixed in 17.12.7, 17.15.5 and 17.18.2.', 'show version', 'opt', kp); }
+    var sg = live.filter(function (p) { return p.group && (cfg.groups[p.group] || []).length > 1; }); if (sg.length && /^17\.(12|15|18)/.test(cfg.version)) { add('info', 'Server group failover can lose audio on some releases', 'On 17.12.5a, bug CSCws37828 sends audio to the failed server after failover. It is fixed in 17.12.7, 17.15.5, 17.18.3 and 26.1.1.', 'show version', 'sg', sg); }
+    // SIP profiles inbound switch
+    var pin = live.filter(function (p) { return p.lines.some(function (l) { return /^voice-class sip profiles \d+ inbound/i.test(l); }) || (p.tenant && (cfg.tenants[p.tenant] || []).some(function (l) { return /^sip-profiles \d+ inbound/i.test(l); })); }); if (pin.length && cfg.voip.length && !/^sip-profiles inbound/m.test(V)) { add('bad', 'Inbound SIP profiles are configured but switched off', 'Dial-peer ' + tags(pin) + ' uses an inbound profile. It has no effect without the global command.', 'voice service voip, sip, sip-profiles inbound.', '', pin); }
+    // TLS
+    var tls = live.filter(function (p) { return p.lines.concat((p.tenant && cfg.tenants[p.tenant]) || []).some(function (l) { return /^session transport tcp tls/i.test(l); }); }); if (tls.length && cfg.sipua.length && !cfg.sipua.some(function (l) { return /^crypto signaling/i.test(l); }) && !Object.keys(cfg.tenants).some(function (t) { return cfg.tenants[t].some(function (l) { return /tls-profile|crypto signaling/i.test(l); }); }) && !live.some(function (p) { return p.lines.some(function (l) { return /tls-profile/i.test(l); }); })) { add('bad', 'TLS is used but no certificate is bound', 'Dial-peer ' + tags(tls) + ' uses TLS and there is no crypto signaling line under sip-ua.', 'Add crypto signaling with your trustpoint.', 'tls', tls); }
+    var ot = live.filter(function (p) { return p.other; }); if (ot.length) { add('warn', 'Dial-peer ' + tags(ot) + ' routes by something other than the called number', ot[0].other + ' is not tested here. A URI match wins over a number match, so results for some calls may be wrong.', 'Test those calls on the router with debug voip dialpeer inout.', '', ot); }
+    // same pattern twice
+    var seen = {}; var inGroup = {}; Object.keys(cfg.dpg).forEach(function (d) { cfg.dpg[d].forEach(function (e) { inGroup[e.tag] = 1; }); });
+    live.forEach(function (p) { if (p.dest && !/BAD/i.test(p.dest) && !inGroup[p.tag]) { var k = p.dest + '|' + p.pref; (seen[k] = seen[k] || []).push(p); } if (p.destMap && !inGroup[p.tag]) { var k2 = 'pattern map ' + p.destMap + '|' + p.pref; (seen[k2] = seen[k2] || []).push(p); } });
+    cfg.peers.forEach(function (p) { if (p.type === 'pots' && !p.shutdown && p.dest && p.port && !inGroup[p.tag]) { var k3 = p.dest + '|' + p.pref; (seen[k3] = seen[k3] || []).push(p); } });
+    Object.keys(seen).forEach(function (k) { if (seen[k].length > 1 && [0, 2, 6].indexOf(cfg.hunt) >= 0) { add('warn', 'Dial-peers ' + tags(seen[k]) + ' have the same pattern and the same preference', 'CUBE picks between them at random for each call.', 'If you want a main route and a backup, give them different preference values. The lowest number is tried first.', 'dp', seen[k]); } });
+    if (cfg.hunt) { add('info', 'dial-peer hunt ' + cfg.hunt + ' changes the normal order', 'The default (0) is longest match, then preference, then random.', '', 'dp'); }
+    if (cfg.flat) { add('info', 'Your paste lost its indentation', 'I read it anyway, but sections are harder to tell apart. If a result looks wrong, paste the config with its leading spaces.', '', ''); }
+    Object.keys(cfg.dpg).forEach(function (d) { cfg.dpg[d].forEach(function (e) { var p = cfg.peers.filter(function (x) { return x.tag === e.tag; })[0]; if (!p) { add('warn', 'Dial-peer group ' + d + ' names dial-peer ' + e.tag + ', which is not in what you pasted', 'If it is missing on the router too, that entry does nothing.', '', ''); } else if (!p.dest && !p.destMap && !p.other && !p.shutdown) { add('bad', 'Dial-peer ' + p.tag + ' is in dial-peer group ' + d + ' but has no outbound pattern', 'Cisco says an outbound dial-peer is up only when it has a matching method, even when a group chooses it.', 'Add any valid pattern, for example destination-pattern BAD.BAD.', 'dp', [p]); } }); });
+    Object.keys(cfg.maps).forEach(function (m) { var u = cfg.maps[m].pats.filter(function (x) { return !pattern(x); }); if (u.length) { add('warn', 'I cannot read an entry in pattern map ' + m, u.slice(0, 3).join(', ') + ' is left out of the results.', 'Check it on the router with show voice class e164-pattern-map ' + m + '.', ''); } });
+    if (live.concat(cfg.peers).some(function (p) { return p.cor; })) { add('info', 'This config uses class of restriction (corlist)', 'I do not test it. It can block a call that otherwise matches.', '', ''); }
+    var bad = live.filter(function (p) { return p.dest && !pattern(p.dest); }); if (bad.length) { add('warn', 'I cannot read the pattern on dial-peer ' + tags(bad), 'It is left out of the results.', '', '', bad); }
+    var urls = Object.keys(cfg.maps).filter(function (m) { return cfg.maps[m].url && !cfg.maps[m].pats.length; }); if (urls.length) { add('info', 'Pattern map ' + urls.join(', ') + ' is loaded from a file', 'Its numbers are not in the config, so they are not tested here.', '', ''); }
+    var order = { bad: 0, warn: 1, info: 2 }; F.sort(function (a, b) { return order[a.level] - order[b.level]; });
+    return F;
+  }
+  function maskBits(m) { if (!m) { return 32; } if (/^\/?\d+$/.test(m)) { return +m.replace('/', ''); } var p = m.split('.').map(Number); if (p.length !== 4) { return null; } var b = p.reduce(function (a, x) { return a + ('00000000' + x.toString(2)).slice(-8); }, ''); return b.indexOf('0') < 0 ? 32 : b.indexOf('0'); }
+  function codecList(cfg, p) { if (p.vcc) { return cfg.codecs[p.vcc] ? cfg.codecs[p.vcc].map(function (x) { return x.c === 'g729br8' ? 'g729r8' : x.c; }) : null; } if (p.codecs.length) { return p.codecs[0] === 'transparent' ? null : p.codecs.map(function (x) { return x === 'g729br8' ? 'g729r8' : x; }); } return ['g729r8']; }
+  function secrets(text) { return /(password|secret|key|community|credentials)\s+(\d\s+)?\S{4,}/i.test(String(text || '')); }
+  return { check: check, secrets: secrets, codecList: codecList, pattern: pattern, test: test, dialed: dialed, parse: parse, translate: translate, inbound: inbound, outbound: outbound, simulate: simulate, RULES: RULES, toJs: toJs };
+}));
+/* shared page helpers. Everything is built with textContent, so pasted text can never run as code. */
+var TK = (function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var P = {
+    ok: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.6-1.6 2.4 2.4 5-5 1.6 1.6z', bad: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 12.6-1.6 1.6L12 13.6l-2.6 2.6-1.6-1.6 2.6-2.6-2.6-2.6 1.6-1.6 2.6 2.6 2.6-2.6 1.6 1.6-2.6 2.6z',
+    warn: 'M12 2.5 1.5 21h21L12 2.5zm1.1 15.6h-2.2v-2.2h2.2v2.2zm0-3.8h-2.2V9.2h2.2v5.1z', info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.1 15h-2.2v-6.4h2.2V17zm0-8.4h-2.2V6.4h2.2v2.2z', wait: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4 13.4-1.2 1.4-4-3.2V6.6h1.9v6l3.3 2.8z', lock: 'M12 1.8a5 5 0 0 0-5 5V9H5.5v12.2h13V9H17V6.8a5 5 0 0 0-5-5zm-3 7.2V6.8a3 3 0 0 1 6 0V9H9z' };
+  P.fail = P.bad; P.cause = P.bad;
+  function h(tag, a) {
+    var e = document.createElement(tag), i, k;
+    if (a) { for (k in a) { if (k === 'text') { e.textContent = a[k]; } else if (k === 'on') { for (i in a.on) { e.addEventListener(i, a.on[i]); } } else if (a[k] !== null && a[k] !== undefined && a[k] !== false) { e.setAttribute(k === 'cls' ? 'class' : k, a[k] === true ? '' : a[k]); } } }
+    for (i = 2; i < arguments.length; i++) { add(e, arguments[i]); } return e;
+  }
+  function add(e, c) { if (c === null || c === undefined || c === false || c === '') { return; } if (Array.isArray(c)) { c.forEach(function (x) { add(e, x); }); return; } e.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c))); }
+  function s(tag, a) { var e = document.createElementNS(NS, tag), k, i; for (k in a) { if (k === 'text') { e.textContent = a[k]; } else { e.setAttribute(k, a[k]); } } for (i = 2; i < arguments.length; i++) { if (arguments[i]) { e.appendChild(arguments[i]); } } return e; }
+  function icon(n) { return s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: P[n] || P.info, fill: 'currentColor' })); }
+  // commands inside sentences: `text in backticks` becomes code
+  function rich(t) { return String(t || '').split(/(`[^`]+`)/).map(function (x) { return x[0] === '`' && x.length > 2 ? h('code', { text: x.slice(1, -1) }) : x; }); }
+  function copyBtn(get, label) { var b = h('button', { type: 'button', cls: 'sm', text: label || 'Copy' }); b.addEventListener('click', function () { var t = typeof get === 'function' ? get() : get; function ok() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label || 'Copy'; }, 1500); } if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(ok, old); } else { old(); } function old() { var x = h('textarea', { cls: 'tk-sr' }); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); ok(); } catch (e) { b.textContent = 'Press Ctrl+C'; } x.remove(); } }); return b; }
+  function verdict(level, title, text, extra) { return h('div', { cls: 'tk-v lv-' + level, role: 'status' }, icon(level), h('div', { style: 'min-width:0;flex:1' }, h('h3', { text: title }), text ? h('p', null, rich(text)) : null, extra)); }
+  function row(level, title, text, extra) { return h('li', { cls: 'lv-' + level }, icon(level), h('div', null, h('strong', { text: title }), text ? h('p', null, rich(text)) : null, extra)); }
+  function card(title, sub) { var c = h('section', { cls: 'tk-c' }, h('h3', { text: title }), sub ? h('p', { cls: 'tk-sub', text: sub }) : null), i; for (i = 2; i < arguments.length; i++) { add(c, arguments[i]); } return c; }
+  function tag(level, text) { return h('span', { cls: 'tk-tag lv-' + level, text: text }); }
+  function clear(e) { while (e.firstChild) { e.removeChild(e.firstChild); } return e; }
+  // wires a textarea: paste and drop run at once, typing runs after a pause
+  function input(box, run, opt) {
+    opt = opt || {}; var t = null; function soon(ms) { clearTimeout(t); t = setTimeout(run, ms); }
+    box.addEventListener('paste', function () { soon(30); }); box.addEventListener('input', function () { soon(450); });
+    ['dragover', 'dragenter'].forEach(function (n) { box.addEventListener(n, function (e) { e.preventDefault(); box.classList.add('drop'); }); });
+    ['dragleave', 'drop'].forEach(function (n) { box.addEventListener(n, function () { box.classList.remove('drop'); }); });
+    box.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (!f) { return; } e.preventDefault(); file(f); });
+    function file(f) { if (f.size > (opt.max || 3e7)) { opt.big && opt.big(f); return; } if (opt.bytes) { f.arrayBuffer().then(function (b) { opt.bytes(new Uint8Array(b), f); }); } else { f.text().then(function (x) { box.value = x; run(); }); } }
+    return file;
+  }
+  // a Paste button: reads the clipboard when the browser allows it, otherwise it puts the cursor in the box
+  function pasteBtn(box, run, label) { var b = h('button', { type: 'button', text: label || 'Paste' }); b.addEventListener('click', function () { function hand() { box.focus(); box.select(); b.textContent = 'Press Ctrl+V'; setTimeout(function () { b.textContent = label || 'Paste'; }, 2500); } if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { if (t) { box.value = t; run(); } else { hand(); } }, hand); } else { hand(); } }); return b; }
+  function files(list, box, run, add) { var a = [].slice.call(list), n = a.length, out = []; if (!n) { return; } a.forEach(function (f, i) { f.text().then(function (x) { out[i] = x.replace(/\s+$/, ''); if (!--n) { box.value = (add && box.value.trim() ? box.value.replace(/\s+$/, '') + '\n' : '') + out.join('\n'); run(); } }); }); }
+  function save(name, text, type) { var u = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' })), l = h('a', { href: u, download: name }); document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
+  function saveBtn(name, get, label, type) { return h('button', { type: 'button', cls: 'sm', text: label, on: { click: function () { save(name, get(), type); } } }); }
+  // the copy button stands above the text, so it never hides a command
+  function code(text, label, extra) { return h('div', { cls: 'tk-code' }, h('div', { cls: 'tk-codebar' }, copyBtn(function () { return text; }, label || 'Copy'), extra || null), h('pre', { cls: 'tk-raw', text: text })); }
+  // tables: Excel gets text cells, so a phone number keeps its plus sign and its zeros
+  function esc(v) { return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clean(v) { return String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''); }
+  function isNum(v) { return typeof v === 'number'; }
+  function copyTable(get, label) {
+    var b = h('button', { type: 'button', cls: 'sm', text: label || 'Copy for Excel' }); function done(ok) { b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(function () { b.textContent = label || 'Copy for Excel'; }, 1600); }
+    b.addEventListener('click', function () {
+      var R = get(), tsv = R.map(function (r) { return r.map(function (v) { return clean(v).replace(/[\t\r\n]+/g, ' '); }).join('\t'); }).join('\r\n'), html = '<html><head><meta charset="utf-8"><style>td,th{white-space:nowrap}</style></head><body><table>' + R.map(function (r, i) { return '<tr>' + r.map(function (v) { return (i ? '<td' : '<th') + (isNum(v) ? '' : ' style="mso-number-format:\'\\@\'"') + '>' + esc(clean(v)) + (i ? '</td>' : '</th>'); }).join('') + '</tr>'; }).join('') + '</table></body></html>';
+      function plain() { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(tsv).then(function () { done(true); }, function () { old(); }); } else { old(); } }
+      function old() { var t = h('textarea', { style: 'position:fixed;left:-99rem' }); t.value = tsv; document.body.appendChild(t); t.select(); var k = false; try { k = document.execCommand('copy'); } catch (e) { k = false; } t.remove(); done(k); }
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) { try { navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([tsv], { type: 'text/plain' }) })]).then(function () { done(true); }, plain); return; } catch (e) { plain(); return; } } plain();
+    }); return b;
+  }
+  function xlsx(R, sheet) { // a small, uncompressed workbook. Text cells are text, numbers are numbers
+    var enc = new TextEncoder(), T = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) { c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; } T[n] = c >>> 0; }
+    function crc(b) { var x = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) { x = T[(x ^ b[i]) & 255] ^ (x >>> 8); } return (x ^ 0xFFFFFFFF) >>> 0; }
+    function col(i) { var o = ''; i++; while (i) { o = String.fromCharCode(65 + (i - 1) % 26) + o; i = Math.floor((i - 1) / 26); } return o; }
+    var W = (R[0] || []).map(function (v, i) { return Math.min(60, Math.max(8, R.slice(0, 200).reduce(function (m, r) { return Math.max(m, String(r[i] === undefined || r[i] === null ? '' : r[i]).length); }, 0) + 2)); });
+    var rows = R.map(function (r, y) { return '<row r="' + (y + 1) + '">' + r.map(function (v, x) { var ref = col(x) + (y + 1); return isNum(v) ? '<c r="' + ref + '"><v>' + v + '</v></c>' : '<c r="' + ref + '" t="inlineStr"' + (y ? '' : ' s="1"') + '><is><t xml:space="preserve">' + esc(clean(v)) + '</t></is></c>'; }).join('') + '</row>'; }).join('');
+    var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', M = 'http://schemas.openxmlformats.org/', F = [
+      ['[Content_Types].xml', X + '<Types xmlns="' + M + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels', X + '<Relationships xmlns="' + M + 'package/2006/relationships"><Relationship Id="rId1" Type="' + M + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml', X + '<workbook xmlns="' + M + 'spreadsheetml/2006/main" xmlns:r="' + M + 'officeDocument/2006/relationships"><sheets><sheet name="' + esc(sheet || 'Report') + '" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels', X + '<Relationships xmlns="' + M + 'package/2006/relationships"><Relationship Id="rId1" Type="' + M + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + M + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml', X + '<styleSheet xmlns="' + M + 'spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>'],
+      ['xl/worksheets/sheet1.xml', X + '<worksheet xmlns="' + M + 'spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' + W.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' + rows + '</sheetData></worksheet>']];
+    var out = [], dir = [], pos = 0; function le(v, b) { var a = []; while (b--) { a.push(v & 255); v = v >>> 8; } return a; } function push(a) { var u = a instanceof Uint8Array ? a : new Uint8Array(a); out.push(u); pos += u.length; }
+    F.forEach(function (f) { var nm = enc.encode(f[0]), d = enc.encode(f[1]), s = crc(d), at = pos, head = [].concat(le(20, 2), le(0x0800, 2), le(0, 2), le(0, 2), le(0x5A21, 2), le(s, 4), le(d.length, 4), le(d.length, 4), le(nm.length, 2), le(0, 2)); push([0x50, 0x4B, 3, 4].concat(head)); push(nm); push(d); dir.push([nm, head, at]); });
+    var start = pos; dir.forEach(function (x) { push([0x50, 0x4B, 1, 2].concat(le(20, 2), x[1], le(0, 2), le(0, 2), le(0, 2), le(0, 4), le(x[2], 4))); push(x[0]); }); var len = pos - start; push([0x50, 0x4B, 5, 6].concat(le(0, 2), le(0, 2), le(dir.length, 2), le(dir.length, 2), le(len, 4), le(start, 4), le(0, 2)));
+    return new Blob(out, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  function saveBlob(name, blob) { var u = URL.createObjectURL(blob), l = h('a', { href: u, download: name }); document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
+  function excelBtn(name, get, label) { return h('button', { type: 'button', cls: 'sm', text: label || 'Save as Excel file', on: { click: function () { saveBlob(name, xlsx(get())); } } }); }
+  function csv(R) { return '\ufeff' + R.map(function (r) { return r.map(function (v) { v = clean(v); if (/^[=@]/.test(v)) { v = "'" + v; } return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n'); }
+  // bring the answer into view after a button press, but not while somebody types
+  function reveal(e) { if (!e || !e.firstChild) { return; } var t = e.getBoundingClientRect().top; if (t > window.innerHeight * 0.55 || t < 0) { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  // redraw a part of the page and put the keyboard back where it was. Elements are found again by data-k
+  function keep(fn) { var a = document.activeElement, k = a && a.getAttribute && a.getAttribute('data-k'), y = window.pageYOffset, p = null; try { p = a && a.selectionStart; } catch (e) { p = null; } fn(); if (k) { var b = document.querySelector('[data-k="' + k.replace(/"/g, '') + '"]'); if (b && b !== document.activeElement) { b.focus({ preventScroll: true }); if (p !== null && p !== undefined && b.setSelectionRange) { try { b.setSelectionRange(p, p); } catch (e) { /* not a text field */ } } } window.scrollTo(window.pageXOffset, y); } }
+  function guard(out, fn) { return function () { try { fn.apply(null, arguments); } catch (e) { clear(out); out.appendChild(verdict('bad', 'I could not read this text', 'Something in it surprised me, so I show nothing rather than something wrong. Check that you pasted the complete text. (' + String(e && e.message || e).slice(0, 120) + ')')); } }; }
+  function lock(e) { e.appendChild(icon('lock')); e.appendChild(document.createTextNode('Stays in your browser. Nothing is uploaded.')); }
+  return { copyTable: copyTable, excelBtn: excelBtn, xlsx: xlsx, csv: csv, reveal: reveal, keep: keep, guard: guard, pasteBtn: pasteBtn, files: files, save: save, saveBtn: saveBtn, code: code, lock: lock, h: h, s: s, add: add, icon: icon, rich: rich, copyBtn: copyBtn, verdict: verdict, row: row, card: card, tag: tag, clear: clear, input: input };
+}());
+var DIAL_EX="voice service voip\n ip address trusted list\n  ipv4 192.0.2.10\n  ipv4 203.0.113.20\n allow-connections sip to sip\n sip\n!\nvoice class uri CUCM sip\n host ipv4:192.0.2.10\n!\nvoice class uri PROVIDER sip\n host ipv4:203.0.113.20\n!\nvoice class codec 1\n codec preference 1 g711ulaw\n codec preference 2 g729r8\n!\nvoice translation-rule 1\n rule 1 /^9\\(1..........\\)$/ /+\\1/\n rule 2 /^9\\(..........\\)$/ /+1\\1/\n!\nvoice translation-profile OUT-E164\n translate called 1\n!\ndial-peer voice 100 voip\n description Inbound from CUCM\n translation-profile incoming OUT-E164\n session protocol sipv2\n incoming uri via CUCM\n voice-class codec 1\n voice-class sip bind control source-interface GigabitEthernet1\n voice-class sip bind media source-interface GigabitEthernet1\n dtmf-relay rtp-nte sip-kpml\n!\ndial-peer voice 200 voip\n description Provider main\n destination-pattern +1[2-9]..[2-9]......$\n session protocol sipv2\n session target ipv4:203.0.113.20\n incoming uri via PROVIDER\n voice-class codec 1\n voice-class sip bind control source-interface GigabitEthernet2\n voice-class sip bind media source-interface GigabitEthernet2\n dtmf-relay rtp-nte\n!\ndial-peer voice 201 voip\n description Provider backup\n preference 1\n destination-pattern +1[2-9]..[2-9]......$\n session protocol sipv2\n session target ipv4:203.0.113.21\n voice-class codec 1\n voice-class sip bind control source-interface GigabitEthernet2\n dtmf-relay rtp-nte\n!\ndial-peer voice 210 voip\n description Old route for area code 408\n destination-pattern +1408.......\n session protocol sipv2\n session target ipv4:198.51.100.9\n!\ndial-peer voice 300 voip\n description To CUCM\n destination-pattern 1...$\n session protocol sipv2\n session target ipv4:192.0.2.10\n voice-class codec 1\n dtmf-relay rtp-nte sip-kpml\n!";
+(function () {
+  'use strict';
+  var h = TK.h, $ = function (i) { return document.getElementById('dp-' + i); }, box = $('in'), out = $('out'); if (!box) { return; }
+  var G = { dp: ['Dial-peer guide', 'cube-matches-wrong-dial-peer-488-or'], tf: ['Toll fraud guide', 'cube-toll-fraud-rejection-cause-21'], '488': ['CUBE 488 guide', 'cube-488-not-acceptable-media-codec'], aud: ['One-way audio guide', 'cube-one-way-audio-wrong-sip-bind-media'], opt: ['OPTIONS guide', 'cube-dial-peer-busied-out-after-one'], sg: ['Server-group guide', 'cube-no-audio-after-server-group'], tls: ['TLS guide', 'cube-sip-tls-handshake-failure-find'] };
+  function guide(k) { return G[k] ? h('a', { href: 'https://iptbuzz.blogspot.com/2026/12/' + G[k][1] + '.html', target: '_blank', rel: 'noopener', text: G[k][0] }) : null; }
+  function where(p, cfg) { if (p.type === 'pots') { return 'POTS port ' + (p.port || 'not set'); } if (p.target) { return p.target; } if (p.group) { var g = cfg.groups[p.group]; return 'server-group ' + p.group + (g && g.length ? ' (' + g.map(function (x) { return x.host; }).join(', ') + ')' : ''); } return 'no session target'; }
+  function peerName(p) { return 'Dial-peer ' + p.tag + (p.desc ? ', ' + p.desc : ''); }
+  function cfgLines(p) { return h('details', { style: 'margin-top:.5rem' }, h('summary', { style: 'padding:.4rem .7rem;font-size:.82rem', text: 'Show its config' }), h('div', { style: 'padding:0 .7rem .7rem' }, h('pre', { cls: 'tk-raw', text: 'dial-peer voice ' + p.tag + ' ' + p.type + '\n ' + p.lines.map(function (l) { return l.replace(/(password|secret|key)\s+(\d\s+)?\S+/ig, '$1 ***'); }).join('\n ') }))); }
+  function run() {
+    TK.clear(out); var t = box.value; if (!t.trim()) { return; } var cfg = DialTool.parse(t), voip = cfg.peers.length;
+    if (!voip) { out.appendChild(TK.verdict('warn', 'No dial-peers found', 'I look for lines that start with `dial-peer voice`. Paste the output of `show run`, or of `show run | section dial-peer`.')); return; }
+    var called = $('called').value.trim(), checks = DialTool.check(cfg);
+    if (DialTool.secrets(t)) { out.appendChild(h('p', { cls: 'tk-foot' }, TK.rich('Your paste seems to hold a password or key. It stays in this tab, but this tool does not need it. Take it out before you share the text anywhere else.'))); }
+    if (!called) { out.appendChild(TK.verdict('info', 'Found ' + voip + ' dial-peer' + (voip > 1 ? 's' : ''), 'Enter a called number above to see where the call goes. The configuration checks are below.')); }
+    else if (/[^0-9A-D+*#]/i.test(DialTool.dialed(called))) { out.appendChild(TK.verdict('warn', 'That does not look like a phone number', 'Use digits, and + * # or A to D if needed. This tool does not test calls to names, such as a SIP address.')); }
+    else {
+      var r = DialTool.simulate(cfg, { called: called, calling: $('calling').value, via: $('via').value, requestHost: $('req').value, toUser: $('to').value, fromHost: $('from').value }), L = r.outbound.list, live = L.filter(function (e) { return !e.blocked; }), top = L[0], bot = r.inbound;
+      var early = r.needs.filter(function (x) { return x.rule !== bot.rule; });
+      if (early.length) { out.appendChild(TK.verdict('warn', 'One more detail is needed', early.slice(0, 3).map(function (x) { return x.text; }).join(' ') + ' Fill it in above' + (early.some(function (x) { return x.rule !== 'via'; }) ? ' (open "More SIP headers")' : '') + ', or the result below may be wrong.')); }
+      if (r.blocked) { out.appendChild(TK.verdict('bad', 'CUBE blocks this call', r.blocked + (r.inbound.peer && r.inbound.peer.blockCause ? ' The caller gets the answer set by `call-block disconnect-cause` (' + r.inbound.peer.blockCause + ').' : ' On my router the caller got 500 Internal Server Error.'))); }
+      else if (r.other.length) { out.appendChild(TK.verdict('warn', 'This config also routes by URI or policy, which I do not test', 'Dial-peer ' + r.other.map(function (p) { return p.tag; }).slice(0, 8).join(', ') + ' uses `' + r.other[0].other + '`. The real result may differ from the list below.' + (top ? ' By number alone, the call goes to dial-peer ' + top.peer.tag + '.' : ' By number alone, nothing matches.'))); }
+      else if (top) {
+        var tie = live.filter(function (e) { return e.digits === top.digits && e.pref === top.pref; }).length > 1 && top.tie;
+        out.appendChild(TK.verdict(tie || !bot.peer ? 'warn' : 'ok', tie ? 'The router will choose between ' + live.filter(function (e) { return e.digits === top.digits && e.pref === top.pref; }).map(function (e) { return e.peer.tag; }).join(' and ') + (r.outbound.order[2] === 'u' || r.outbound.order[0] === 'u' ? ', the least recently used first' : ' at random') : 'The call goes out on dial-peer ' + top.peer.tag, (tie ? 'They match equally well and have the same preference.' : 'It goes to ' + where(top.peer, cfg) + '.') + (top.sendCalled !== r.call.called ? (top.sendCalled ? ' The called number is sent as ' + top.sendCalled + '.' : ' It sends no digits at all, so the call fails. Add `forward-digits all`.') : '') + (live.length > 1 ? ' ' + (live.length - 1) + ' more dial-peer' + (live.length > 2 ? 's' : '') + ' can be tried if that fails, but by default not when the called party is busy or does not answer.' : ' There is no backup if it fails.')));
+      } else if (r.outbound.unknown.length) { out.appendChild(TK.verdict('warn', 'I cannot tell where this call goes', r.outbound.unknown.slice(0, 3).join(' ') + ' Paste the whole config, or test on the router with `show dialplan number ' + r.called + ' timeout`.'));
+      } else { out.appendChild(TK.verdict('bad', 'No outbound dial-peer matches ' + r.called, 'CUBE answers the caller with 404 Not Found and the warning "No matching outgoing dial-peer".' + (r.steps.length ? ' Note that the number was changed before this step.' : ''))); }
+      if (top && r.outbound.unknown.length) { out.appendChild(TK.verdict('info', 'Part of the routing is missing', r.outbound.unknown.slice(0, 3).join(' ') + ' The real result may differ.')); }
+      var ib = bot.peer ? 'Matched by ' + bot.ruleText + '.' : 'Nothing matched, so CUBE uses its built-in dial-peer 0. Your codec, DTMF and bind settings do not apply to this side of the call.';
+      if (bot.rule === 'origin') { ib = 'Careful: it matched only because its destination-pattern fits the CALLING number. This is probably an outbound route, not the inbound dial-peer you meant.'; }
+      if (bot.tie) { ib += ' Dial-peer ' + bot.others[0].tag + ' matches equally well. On a tie CUBE takes the one that comes first in the config and ignores preference.'; }
+      var steps = h('ul', { cls: 'tk-list' });
+      steps.appendChild(TK.row(bot.peer && bot.rule !== 'origin' ? 'ok' : 'warn', 'Inbound: ' + (bot.peer ? peerName(bot.peer) : 'dial-peer 0'), ib, bot.peer ? cfgLines(bot.peer) : guide('dp')));
+      r.steps.forEach(function (x) { steps.appendChild(TK.row(x.what === 'reject-unused' ? 'warn' : 'info', x.what === 'reject-unused' ? 'A reject rule that does not block' : 'The ' + x.what + ' number changes', x.what === 'reject-unused' ? x.by : '`' + (x.from || 'empty') + '` becomes `' + (x.to || 'empty') + '`, by ' + x.by + '.')); });
+      out.appendChild(TK.card('How the call comes in', null, steps));
+      if (L.length) {
+        var heads = ['Try', 'Dial-peer', 'Why it matches', 'Exact digits', 'Preference', 'Sends the call to'];
+        out.appendChild(TK.card('Where it can go, in order', r.outbound.dpg ? 'The inbound dial-peer names destination dpg ' + r.outbound.dpg + ', so patterns are ignored.' : 'For the number ' + r.called + '.', h('div', { cls: 'tk-wrap' }, h('table', { cls: 'tk-t stack' }, h('thead', null, h('tr', null, heads.map(function (x) { return h('th', { text: x }); }))), h('tbody', null, L.map(function (e, i) { var c = [e.blocked ? TK.tag('bad', 'never') : h('strong', { text: String(i + 1) }), h('span', null, h('strong', { text: String(e.peer.tag) }), e.peer.desc ? ' ' + e.peer.desc : '', e.tie && !e.blocked ? h('span', null, ' ', TK.tag('warn', 'tie')) : null, e.peer.huntstop ? h('span', null, ' ', TK.tag('info', 'huntstop')) : null), h('code', { text: e.why }), String(e.digits), String(e.pref), h('span', null, h('span', { cls: 'mono', text: where(e.peer, cfg) }), e.sendCalled !== r.called || e.sendCalling !== r.calling ? h('div', { cls: 'tk-sub', text: 'as ' + e.sendCalled + (e.sendCalling !== r.calling ? ', from ' + e.sendCalling : '') }) : null, e.blocked ? h('div', { cls: 'tk-sub', text: 'dial-peer ' + e.blocked + ' has huntstop' }) : null)]; return h('tr', null, c.map(function (x, j) { return h('td', { 'data-l': heads[j] }, x); })); }))))));
+      }
+      if (r.outbound.out.length) { out.appendChild(h('details', null, h('summary', { text: r.outbound.out.length + ' dial-peer' + (r.outbound.out.length > 1 ? 's' : '') + ' not used for this number' }), h('div', null, h('ul', { cls: 'tk-list' }, r.outbound.out.slice(0, 60).map(function (e) { return TK.row('info', peerName(e.peer), (e.off ? e.why.charAt(0).toUpperCase() + e.why.slice(1) + (/\.$/.test(e.why) ? '' : '.') : e.shutdown || e.peer.shutdown ? 'It is shut down.' : e.peer.dest ? '`' + e.peer.dest + '` does not fit ' + r.called + '.' : 'Its pattern map has no entry that fits.')); }))))); }
+    }
+    var bad = checks.filter(function (c) { return c.level === 'bad'; }).length, wn = checks.filter(function (c) { return c.level === 'warn'; }).length;
+    out.appendChild(TK.card('Configuration checks', checks.length ? (bad ? bad + ' to fix' : '') + (bad && wn ? ', ' : '') + (wn ? wn + ' to look at' : '') + (!bad && !wn ? 'Notes only' : '') + '.' : null, checks.length ? h('ul', { cls: 'tk-list' }, checks.slice(0, 40).map(function (c) { return TK.row(c.level, c.title, c.why + (c.fix ? ' ' + c.fix : ''), guide(c.guide)); })) : TK.row('ok', 'Nothing stands out', 'I found none of the mistakes this tool knows.')));
+  }
+  TK.input(box, run); ['called', 'calling', 'via', 'req', 'to', 'from'].forEach(function (i) { var t; $(i).addEventListener('input', function () { clearTimeout(t); t = setTimeout(run, 250); }); $(i).addEventListener('keydown', function (e) { if (e.key === 'Enter') { run(); } }); });
+  $('go').addEventListener('click', run); $('clr').addEventListener('click', function () { box.value = ''; ['called', 'calling', 'via', 'req', 'to', 'from'].forEach(function (i) { $(i).value = ''; }); TK.clear(out); box.focus(); });
+  $('ex').addEventListener('click', function () { box.value = DIAL_EX; $('called').value = '914085551234'; $('calling').value = '1001'; $('via').value = '192.0.2.10'; run(); });
+  $('priv').appendChild(TK.icon('lock')); $('priv').appendChild(document.createTextNode('Stays in your browser. Nothing is uploaded.'));
+}());
+//]]></script>
+
+</main><footer><p>Free, with no ads, no tracking and no sign-up. What you paste stays in your browser.</p><p>Made by <a href="https://iptbuzz.blogspot.com/">IPT Buzz</a>, a blog with lab-tested fixes for CUBE, CUCM and Expressway. Found a wrong answer? <a href="https://github.com/iptbuzz/iptbuzz.github.io/issues">Open an issue</a>, and leave out real names, numbers and addresses. Not affiliated with or endorsed by Cisco.</p></footer></body></html>
