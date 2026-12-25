@@ -1,6 +1,6 @@
 # Free Cisco voice tools
 
-Source of https://iptbuzz.github.io/ : ten browser tools for Cisco CUBE and CUCM. No ads, no tracking, no sign-up. What you paste stays in your browser.
+Source of https://iptbuzz.github.io/ : eleven browser tools for Cisco CUBE, CUCM and Unified CCX. No ads, no tracking, no sign-up. What you paste stays in your browser.
 
 - [Voice Translation Rule Tester](https://iptbuzz.github.io/cisco-voice-translation-rule-tester/): Test rules against a list of numbers. See which rule matches, the new number, and why the others did not match.
 - [CUBE SIP Profile Tester](https://iptbuzz.github.io/cube-sip-profile-tester/): Paste a SIP profile and a SIP message. See the message before and after, and why a rule did nothing.
@@ -12,6 +12,7 @@ Source of https://iptbuzz.github.io/ : ten browser tools for Cisco CUBE and CUCM
 - [CUCM SQL Query Builder](https://iptbuzz.github.io/cucm-sql-query-builder/): Copy one of 46 reports or build your own run sql command. It only builds queries that read.
 - [CUCM Replication Status Reader](https://iptbuzz.github.io/cucm-dbreplication-runtimestate/): Paste utils dbreplication runtimestate. See what each state means and the safe next step.
 - [Cisco UC Certificate Checker](https://iptbuzz.github.io/cisco-uc-certificate-checker/): Check a certificate for CUCM, CUBE, Expressway or Unity: usages, names, chain and dates.
+- [Finesse Desktop Layout Simulator](https://iptbuzz.github.io/finesse-desktop-layout-simulator/): See a UCCX desktop layout before you save it, for agents and supervisors. Check the XML, try calls, and see what happens when a server fails.
 
 Each page is one self-contained HTML file. Save it and it works offline.
 

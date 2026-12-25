@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://iptbuzz.github.io/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://iptbuzz.github.io/cisco-voice-translation-rule-tester/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://iptbuzz.github.io/cube-sip-profile-tester/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://iptbuzz.github.io/cube-sip-error-cause-code-lookup/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://iptbuzz.github.io/cube-sip-debug-analyzer/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://iptbuzz.github.io/cube-dial-peer-tester/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://iptbuzz.github.io/cube-config-health-check/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://iptbuzz.github.io/cucm-cdr-cause-codes/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://iptbuzz.github.io/cucm-sql-query-builder/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://iptbuzz.github.io/cucm-dbreplication-runtimestate/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://iptbuzz.github.io/cisco-uc-certificate-checker/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://iptbuzz.github.io/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/cisco-voice-translation-rule-tester/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/cube-sip-profile-tester/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/cube-sip-error-cause-code-lookup/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/cube-sip-debug-analyzer/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/cube-dial-peer-tester/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/cube-config-health-check/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/cucm-cdr-cause-codes/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/cucm-sql-query-builder/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/cucm-dbreplication-runtimestate/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/cisco-uc-certificate-checker/</loc><lastmod>2026-12-25</lastmod></url>
+<url><loc>https://iptbuzz.github.io/finesse-desktop-layout-simulator/</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

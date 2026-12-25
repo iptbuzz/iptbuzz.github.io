@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Cisco Voice Tools for CUBE and CUCM</title><meta name="description" content="Free browser tools for Cisco CUBE and CUCM: voice translation rule tester, SIP profile tester, SIP debug analyzer, error lookup, dial-peer tester, config check, CDR reader and SQL builder."><meta name="google-site-verification" content="YrThl0XDvG5XOpCZ0H9d6J6q7ALSQ1S-w8YmGI6cGh4"><link rel="canonical" href="https://iptbuzz.github.io/">
-<meta property="og:type" content="website"><meta property="og:title" content="Free Cisco Voice Tools for CUBE and CUCM"><meta property="og:description" content="Free browser tools for Cisco CUBE and CUCM: voice translation rule tester, SIP profile tester, SIP debug analyzer, error lookup, dial-peer tester, config check, CDR reader and SQL builder."><meta property="og:url" content="https://iptbuzz.github.io/"><meta property="og:image" content="https://iptbuzz.github.io/logo.png"><meta name="twitter:card" content="summary">
+<title>Free Cisco Voice Tools for CUBE and CUCM</title><meta name="description" content="Free browser tools for Cisco CUBE and CUCM: voice translation rule tester, SIP profile tester, SIP debug analyzer, error lookup, dial-peer tester, config check, CDR reader, SQL builder and a Finesse layout simulator."><meta name="google-site-verification" content="YrThl0XDvG5XOpCZ0H9d6J6q7ALSQ1S-w8YmGI6cGh4"><link rel="canonical" href="https://iptbuzz.github.io/">
+<meta property="og:type" content="website"><meta property="og:title" content="Free Cisco Voice Tools for CUBE and CUCM"><meta property="og:description" content="Free browser tools for Cisco CUBE and CUCM: voice translation rule tester, SIP profile tester, SIP debug analyzer, error lookup, dial-peer tester, config check, CDR reader, SQL builder and a Finesse layout simulator."><meta property="og:url" content="https://iptbuzz.github.io/"><meta property="og:image" content="https://iptbuzz.github.io/logo.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/logo.png"><style>:root{--night2:#10243a;--line:#dbe3eb;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#1b2836;font:400 1.04rem/1.65 var(--sans)}
 .top{background:#0a1424}.top div,main,footer{max-width:900px;margin:0 auto;padding:0 1.1rem}
@@ -16,10 +16,10 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
 .callout{border-left:4px solid #0b6e75;background:#fff;padding:.8rem 1rem;margin:1.2rem 0}.callout p{margin:.4rem 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:.9rem;padding:0;list-style:none}.cards li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
 .cards a{font-weight:700;display:block;margin-bottom:.25rem}footer{border-top:1px solid var(--line);color:#516273;font-size:.92rem;padding-top:1rem;padding-bottom:2rem}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Cisco Voice Tools", "url": "https://iptbuzz.github.io/", "description": "Free browser tools for Cisco CUBE and CUCM: voice translation rule tester, SIP profile tester, SIP debug analyzer, error lookup, dial-peer tester, config check, CDR reader and SQL builder.", "publisher": {"@type": "Organization", "name": "IPT Buzz", "url": "https://iptbuzz.blogspot.com/"}}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Cisco Voice Tools", "url": "https://iptbuzz.github.io/", "description": "Free browser tools for Cisco CUBE and CUCM: voice translation rule tester, SIP profile tester, SIP debug analyzer, error lookup, dial-peer tester, config check, CDR reader, SQL builder and a Finesse layout simulator.", "publisher": {"@type": "Organization", "name": "IPT Buzz", "url": "https://iptbuzz.blogspot.com/"}}</script></head>
 <body><header class="top"><div><a href="/">Cisco Voice Tools</a><a href="https://iptbuzz.blogspot.com/p/guides.html">Guides</a><a href="https://github.com/iptbuzz/iptbuzz.github.io">Source</a></div></header>
 <main><h1>Free Cisco Voice Tools for CUBE and CUCM</h1>
-<p>Ten browser tools for people who run Cisco CUBE and CUCM. Paste text from your router or server and get an answer in plain words. Nothing to install, and nothing you paste is sent anywhere.</p>
+<p>Eleven browser tools for people who run Cisco CUBE, CUCM and Unified CCX. Paste text from your router or server and get an answer in plain words. Nothing to install, and nothing you paste is sent anywhere.</p>
 <ul class="cards">
 <li><a href="/cisco-voice-translation-rule-tester/">Voice Translation Rule Tester</a>Test rules against a list of numbers. See which rule matches, the new number, and why the others did not match.</li>
 <li><a href="/cube-sip-profile-tester/">CUBE SIP Profile Tester</a>Paste a SIP profile and a SIP message. See the message before and after, and why a rule did nothing.</li>
@@ -31,11 +31,12 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
 <li><a href="/cucm-sql-query-builder/">CUCM SQL Query Builder</a>Copy one of 46 reports or build your own run sql command. It only builds queries that read.</li>
 <li><a href="/cucm-dbreplication-runtimestate/">CUCM Replication Status Reader</a>Paste utils dbreplication runtimestate. See what each state means and the safe next step.</li>
 <li><a href="/cisco-uc-certificate-checker/">Cisco UC Certificate Checker</a>Check a certificate for CUCM, CUBE, Expressway or Unity: usages, names, chain and dates.</li>
+<li><a href="/finesse-desktop-layout-simulator/">Finesse Desktop Layout Simulator</a>See a UCCX desktop layout before you save it, for agents and supervisors. Check the XML, try calls, and see what happens when a server fails.</li>
 </ul>
 <h2>Only know the symptom?</h2>
 <p>The <a href="https://github.com/iptbuzz/cisco-voice-tools">CUBE cheat sheet</a> starts from what the caller hears, and comes with a small Python script that checks a saved log offline.</p>
 <h2>How the answers are checked</h2>
-<p>I compare them with real devices in my lab: a CUBE on IOS XE 17.12 and a CUCM 15 cluster. Each page says what I tested and what the tool cannot see.</p>
+<p>I compare them with real devices in my lab: a CUBE on IOS XE 17.12, a CUCM 15 cluster and two Unified CCX 15.0(1) servers. Each page says what I tested and what the tool cannot see.</p>
 <h2>Fixes, step by step</h2>
 <ul>
 <li><a href="https://iptbuzz.blogspot.com/2026/12/cube-one-way-audio-wrong-sip-bind-media.html">CUBE one-way audio</a></li>
