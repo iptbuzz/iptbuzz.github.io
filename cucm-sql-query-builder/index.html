@@ -66,6 +66,7 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
 <div class="tk" id="sq"><div class="tk-app">
   <div class="tk-head"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b6e75"/><g fill="none" stroke="#fff" stroke-width="2.5"><ellipse cx="18" cy="13" rx="9" ry="4"/><path d="M9 13v19c0 2.2 4 4 9 4M27 13v7M9 22.500c0 2.200 4 4 9 4"/></g><circle cx="31" cy="30" r="6.500" stroke="#2dd4bf" stroke-width="3" fill="none"/><path d="m36 35 5 5" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/></svg><div><strong>CUCM SQL Query Builder</strong><span>Pick a report, copy one line, paste it into CUCM.</span></div></div>
   <div class="tk-in">
+    <style>#sq-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr));overflow:visible}#sq-tabs button{min-width:0;max-width:none}</style>
     <div class="tk-tabs" role="tablist" aria-label="What do you want to do?" id="sq-tabs"></div>
     <div id="sq-pane" style="margin-top:1rem"></div>
   </div>
@@ -132,7 +133,7 @@ No valid command entered</code></pre>
 <pre><code>show risdb query phone</code></pre>
 <p>It comes back as a wall of commas. Paste that into step 3 above and it turns into a normal table too, with the address, status, model number and firmware of every registered phone.</p>
 <h2>CUCM database tables you will need</h2>
-<p>CUCM 15 has 785 tables, and you can ignore nearly all of them. These few answer most questions. For anything else, open <em>Fix a query</em> in the tool and choose <em>Look up a table or column name</em>.</p>
+<p>CUCM 15 has 785 tables, and you can ignore nearly all of them. These are the ones I keep coming back to. For anything else, open <em>Fix a query</em> in the tool and choose <em>Look up a table or column name</em>.</p>
 <div style="overflow-x:auto" tabindex="0"><table class="ib-table"><thead><tr><th>Table</th><th>What it holds</th><th>Columns you will use</th></tr></thead><tbody>
 <tr><td><code>device</code></td><td>Phones, trunks, gateways, device profiles and more</td><td><code>name</code>, <code>description</code>, <code>tkclass</code>, <code>tkmodel</code>, <code>fkdevicepool</code>, <code>fkenduser</code></td></tr>
 <tr><td><code>numplan</code></td><td>Directory numbers, route patterns, hunt pilots</td><td><code>dnorpattern</code>, <code>tkpatternusage</code>, <code>fkroutepartition</code>, <code>alertingname</code></td></tr>
