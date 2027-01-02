@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cisco Dial-Peer Matching Tester: Which Dial Peer Takes the Call?</title><meta name="description" content="Paste your CUBE dial-peers and a number. Test which inbound and outbound dial peer matches, in what order, and why the others do not."><link rel="canonical" href="https://iptbuzz.github.io/cube-dial-peer-tester/">
-<meta property="og:type" content="website"><meta property="og:title" content="Cisco Dial-Peer Matching Tester: Which Dial Peer Takes the Call?"><meta property="og:description" content="Paste your CUBE dial-peers and a number. Test which inbound and outbound dial peer matches, in what order, and why the others do not."><meta property="og:url" content="https://iptbuzz.github.io/cube-dial-peer-tester/"><meta property="og:image" content="https://iptbuzz.github.io/cards/cube-dial-peer-tester.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<title>Cisco Dial-Peer Matching Order: Inbound and Outbound Tester</title><meta name="description" content="Paste your CUBE dial-peers and a number. Test which inbound and outbound dial peer matches, in what order, and why the others do not."><link rel="canonical" href="https://iptbuzz.github.io/cube-dial-peer-tester/">
+<meta property="og:type" content="website"><meta property="og:title" content="Cisco Dial-Peer Matching Order: Inbound and Outbound Tester"><meta property="og:description" content="Paste your CUBE dial-peers and a number. Test which inbound and outbound dial peer matches, in what order, and why the others do not."><meta property="og:url" content="https://iptbuzz.github.io/cube-dial-peer-tester/"><meta property="og:image" content="https://iptbuzz.github.io/cards/cube-dial-peer-tester.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/logo.png"><style>:root{--night2:#10243a;--line:#dbe3eb;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#1b2836;font:400 1.04rem/1.65 var(--sans)}
 .top{background:#0a1424}.top div,main,footer{max-width:900px;margin:0 auto;padding:0 1.1rem}
@@ -18,7 +18,7 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
 .cards a{font-weight:700;display:block;margin-bottom:.25rem}footer{border-top:1px solid var(--line);color:#516273;font-size:.92rem;padding-top:1rem;padding-bottom:2rem}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CUBE Dial-Peer Tester", "url": "https://iptbuzz.github.io/cube-dial-peer-tester/", "description": "Paste your CUBE dial-peers and a number. Test which inbound and outbound dial peer matches, in what order, and why the others do not.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "IPT Buzz", "url": "https://iptbuzz.blogspot.com/"}}</script></head>
 <body><header class="top"><div><a href="/">Cisco Voice Tools</a><a href="https://iptbuzz.blogspot.com/p/guides.html">Guides</a><a href="https://github.com/iptbuzz/iptbuzz.github.io">Source</a></div></header>
-<main><h1>Cisco Dial-Peer Matching Tester: Which Dial Peer Takes the Call?</h1>
+<main><h1>Cisco Dial-Peer Matching Order: Inbound and Outbound Tester</h1>
 <style>.tk{--g:#0b7a53;--gb:#e9f8f1;--gl:#a9dfc7;--r:#b42318;--rb:#fef1f0;--rl:#f6c1bc;--y:#9a4a04;--yb:#fff7ea;--yl:#f2d19c;--b:#1d4f91;--bb:#eef5fd;--bl:#bcd5f2;font:400 1rem/1.6 var(--sans,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);color:#1b2836;margin:0 0 2rem}
 .tk *{box-sizing:border-box}.tk p{margin:.35rem 0}.tk h3,.tk h4{margin:0;color:#14202e;letter-spacing:-.01em}.tk h3{font-size:1.08rem}.tk h4{font-size:.95rem}
 .tk-app{border:1px solid #d3dde7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,36,58,.06),0 12px 32px -18px rgba(16,36,58,.35);overflow:hidden}
@@ -81,7 +81,7 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
   </div>
   <div class="tk-out" id="dp-out" aria-live="polite"></div>
 </div></div>
-<h2>How CUBE chooses the outbound dial-peer</h2>
+<h2>Outbound dial-peer matching order</h2>
 <p>If the inbound dial-peer has <code>destination dpg</code>, CUBE uses that list and ignores patterns. Otherwise every dial-peer whose pattern matches the start of the number is a candidate. Then CUBE sorts them:</p>
 <ol><li><strong>Longest match first.</strong> It counts the exact digits in the pattern, not the dots.</li><li><strong>Then the lowest <code>preference</code>.</strong> 0 is the default and the best.</li><li><strong>Then random,</strong> if two are still equal.</li></ol>
 <p>If the first one fails, CUBE usually tries the next. By default it stops when the called party is busy (cause 17) or does not answer (cause 19), and after a dial-peer with <code>huntstop</code>. The <code>voice hunt</code> command changes this.</p>
@@ -92,11 +92,32 @@ main>p code,main>ul code,td code{background:#e6edf4;padding:.08em .3em;border-ra
   <li>A group such as <code>[2-5]</code> counts as one digit. Digits inside <code>( )</code> count as none.</li>
   <li>A dot also matches a leading <code>+</code>.</li>
 </ul>
-<h2>How CUBE chooses the inbound dial-peer</h2>
+<h2>Inbound dial-peer matching order</h2>
 <p>It checks these in order and stops at the first that matches:</p>
 <ol><li><code>incoming uri via</code></li><li><code>incoming uri request</code></li><li><code>incoming uri to</code></li><li><code>incoming uri from</code></li><li><code>incoming called-number</code> or <code>incoming called e164-pattern-map</code>, whichever matches more digits</li><li><code>answer-address</code> or <code>incoming calling e164-pattern-map</code>, whichever matches more digits</li><li><code>destination-pattern</code>, compared with the <strong>calling</strong> number</li><li>Nothing matches: dial-peer 0, with default settings</li></ol>
 <p>Number 7 is the trap. An ordinary outbound route can catch an inbound call. My <a href="https://iptbuzz.blogspot.com/2026/12/cube-matches-wrong-dial-peer-488-or.html">dial-peer guide</a> shows what that looks like. In my tests a <code>destination e164-pattern-map</code> did not have this problem.</p>
 <p><strong><code>preference</code> does nothing here.</strong> When two inbound dial-peers matched equally well, my router always took the one that comes first in the running config, even when the other had the better preference. Cisco's general hunting text says preference, then random.</p>
+<h2>How to read debug voip dialpeer inout</h2>
+<p>Turn it on for one test call on a quiet router, then run <code>undebug all</code>. For a single call it prints many lookups, and most of them aren't the one you want. These lines are from my router. Extension 1001 called 5557001.</p>
+<p><strong>The inbound dial-peer.</strong> Find the lookup where the calling and the called number are both filled in:</p>
+<pre><code>dpAssociateIncomingPeerCore:
+   Calling Number=1001, Called Number=5557001, Voice-Interface=0x0,
+dpAssociateIncomingPeerCore:
+   Result=Success(0) after DP_MATCH_VIA_URI; Incoming Dial-peer=7701</code></pre>
+<p>Ignore the ones with an empty <code>Called Number=</code>. They can name a different dial-peer, and that isn't the one the call uses. The word after <code>DP_MATCH_</code> tells you which step of the list above matched:</p>
+<ul>
+  <li><code>DP_MATCH_VIA_URI</code>: <code>incoming uri via</code> matched, step 1.</li>
+  <li><code>DP_MATCH_ORIGINATE</code>: the calling number matched a <code>destination-pattern</code>, step 7. If you didn't plan that, it is the trap.</li>
+  <li><code>NO_MATCH(-1) After All Match Rules Attempt</code>: nothing matched, so the call comes in on dial-peer 0.</li>
+</ul>
+<p><strong>The outbound dial-peers.</strong> The list names every match, best one first:</p>
+<pre><code>dpMatchPeersMoreArg:
+   Result=SUCCESS(0)
+   List of Matched Outgoing Dial-peer(s):
+     1: Dial-peer Tag=7710
+     2: Dial-peer Tag=7702</code></pre>
+<p>Here 7710 came first because its pattern <code>55570..</code> has more exact digits than <code>555....</code> on 7702. The list only shows what matched. With <code>huntstop</code> on 7710 the debug still printed both, but CUBE stopped after the first one failed.</p>
+<p>On a true tie, with the same number of digits and the same <code>preference</code>, don't trust the order. In my test it changed from one lookup to the next within a single call. <code>show voip trace</code> names the dial-peer that was really used.</p>
 <h2>How I tested it</h2>
 <p>I loaded the same dial-peers on my own CUBE (Catalyst 8000V, IOS XE 17.12.5a) and compared the tool with <code>show dialplan number</code>, <code>test voice translation-rule</code> and real calls until they agreed. Your config may do something mine doesn't, so check anything important on the router.</p>
 <h2>What else I saw on the router</h2>

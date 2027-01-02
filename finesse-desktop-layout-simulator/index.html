@@ -124,6 +124,9 @@ table.fdo{margin:1rem 0}table.fdo th{width:22%}table.fdo tr:first-child th+th{wi
 <p>Unified CCE uses the same kind of layout but other reports, and I only tested Unified CCX. The Cisco logo is left out on purpose. Load your own under <b>Header</b> to see how it fits.</p>
 
 <h2>Questions</h2>
+<h3>Where do I change the desktop layout in Finesse?</h3>
+<p>In Finesse Administration, <code>https://your-server:8445/cfadmin</code>. You need the administrator account; an agent or supervisor login doesn't work there. Open <b>Desktop Layout</b> for the layout everyone gets. For one team, open <b>Team Resources</b>, pick the team, go to its <b>Desktop Layout</b> tab and tick <b>Override System Default</b>.</p>
+<p>Before you change anything, copy the XML that is there into a text file, so you can put it back. After you save, people who are signed in have to sign out and in again to see the new layout.</p>
 <h3>Can I use it for a 12.5(1) server?</h3>
 <p>For the preview, yes. For the checks, partly: I have no 12.5(1) to test on, so they use the rules of my 15.0(1) and the 12.5(1) version number from Cisco's sample, 1250.03. Later 12.5(1) updates may want another number. Your own layout has the right one in its version line.</p>
 <h3>I'm moving from 12.5 to 15.0. What about my old layout?</h3>
